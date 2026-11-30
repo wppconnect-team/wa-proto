@@ -2,6 +2,8 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 
 const {
+  collectEnumAliases,
+  collectExportAssignments,
   discoverBundleUrls,
   downloadAllBundles,
   getNumericEnumValue,
@@ -66,4 +68,49 @@ test('parses bundles independently to avoid declaration collisions', () => {
   ]);
 
   assert.equal(modules.length, 2);
+});
+
+test('extracts enum aliases without treating other call arguments as enum maps', () => {
+  const [mod] = parseBundleSources([
+    `register('Example', function () {
+      var direct = { UNKNOWN: 0, RETRY: -1 };
+      var fromFactory = makeEnum({ FIRST: 1, SECOND: 2 });
+      var options = configure(direct, { enabled: true });
+      configure({ timestamp: 1 });
+    });`,
+  ]);
+
+  assert.deepEqual(collectEnumAliases(mod), {
+    direct: [
+      { name: 'UNKNOWN', id: 0 },
+      { name: 'RETRY', id: -1 },
+    ],
+    fromFactory: [
+      { name: 'FIRST', id: 1 },
+      { name: 'SECOND', id: 2 },
+    ],
+  });
+});
+
+test('skips plain function exports while keeping schema and unresolved exports', () => {
+  const [mod] = parseBundleSources([
+    `register('Example', function (exports) {
+      function utility() {}
+      function message() {}
+      function unknown() {}
+      function reassigned() {}
+      reassigned = other;
+      message.internalSpec = {};
+      exports.writeValue = utility, exports.MessageSpec = message;
+      exports.OtherMessage = message;
+      exports.UnknownSpec = unknown;
+      exports.ExportedAlias = reassigned;
+      exports.Unresolved = notDeclared;
+    });`,
+  ]);
+
+  assert.deepEqual(
+    collectExportAssignments(mod, {}).map((node) => node.property.name),
+    ['MessageSpec', 'OtherMessage', 'UnknownSpec', 'ExportedAlias', 'Unresolved']
+  );
 });
