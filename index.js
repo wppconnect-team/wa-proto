@@ -183,6 +183,61 @@ function collectEnumAliases(mod) {
   return enumAliases;
 }
 
+function collectExportAssignments(mod, enumAliases) {
+  const assignments = [];
+  const schemaAliases = new Set();
+  const reassigned = new Set();
+  const declaredFunctions = new WeakMap();
+  const isFunction = (node) =>
+    node?.type === 'FunctionDeclaration' ||
+    node?.type === 'FunctionExpression' ||
+    node?.type === 'ArrowFunctionExpression';
+
+  walk.ancestor(mod, {
+    FunctionDeclaration(node, ancestors) {
+      const body = ancestors.at(-2);
+      const scope = ancestors.at(-3);
+      if (!node.id || !isFunction(scope) || scope.body !== body) return;
+
+      const declared = declaredFunctions.get(scope) || new Set();
+      declared.add(node.id.name);
+      declaredFunctions.set(scope, declared);
+    },
+    AssignmentExpression(node, ancestors) {
+      const { left } = node;
+      if (left.type === 'Identifier') {
+        reassigned.add(left.name);
+        return;
+      }
+
+      const property = left.property?.name;
+      if (property === 'internalSpec') {
+        schemaAliases.add(left.object?.name);
+        return;
+      }
+      if (!property || property === 'internalDefaults' || property === 'name') {
+        return;
+      }
+
+      assignments.push({ node, scope: ancestors.findLast(isFunction) });
+    },
+  });
+
+  return assignments
+    .filter(({ node, scope }) => {
+      const alias = node.right.name;
+      return (
+        node.right.type !== 'Identifier' ||
+        node.left.property.name.endsWith('Spec') ||
+        !declaredFunctions.get(scope)?.has(alias) ||
+        schemaAliases.has(alias) ||
+        reassigned.has(alias) ||
+        Object.hasOwn(enumAliases, alias)
+      );
+    })
+    .map(({ node }) => node.left);
+}
+
 function parseBundleSources(bundleSources) {
   return bundleSources.flatMap((source, index) => {
     const patchedSource = source.replaceAll(
@@ -367,21 +422,8 @@ async function main() {
     const modInfo = modulesInfo[mod.expression.arguments[0].value];
     const rename = makeRenameFunc();
 
-    const assignments = []
-    walk.simple(mod, {
-      AssignmentExpression(node) {
-        const left = node.left;
-        if(
-            left.property?.name &&
-            left.property?.name !== 'internalSpec' &&
-            left.property?.name !== 'internalDefaults' &&
-            left.property?.name !== 'name'
-        ) {
-          assignments.push(left);
-        }
-      },
-    });
-
+    const enumAliases = collectEnumAliases(mod);
+    const assignments = collectExportAssignments(mod, enumAliases);
 
     const makeBlankIdent = (a) => {
       const key = rename(a?.property?.name);
@@ -405,7 +447,6 @@ async function main() {
     modInfo.identifiers = Object.fromEntries(
       assignments.map(makeBlankIdent).reverse()
     );
-    const enumAliases = collectEnumAliases(mod);
     walk.simple(mod, {
       AssignmentExpression(node) {
         if (
@@ -725,6 +766,7 @@ if (require.main === module) {
 
 module.exports = {
   collectEnumAliases,
+  collectExportAssignments,
   discoverBundleUrls,
   downloadAllBundles,
   getNumericEnumValue,

@@ -3,6 +3,7 @@ const test = require('node:test');
 
 const {
   collectEnumAliases,
+  collectExportAssignments,
   discoverBundleUrls,
   downloadAllBundles,
   getNumericEnumValue,
@@ -89,4 +90,27 @@ test('extracts enum aliases without treating other call arguments as enum maps',
       { name: 'SECOND', id: 2 },
     ],
   });
+});
+
+test('skips plain function exports while keeping schema and unresolved exports', () => {
+  const [mod] = parseBundleSources([
+    `register('Example', function (exports) {
+      function utility() {}
+      function message() {}
+      function unknown() {}
+      function reassigned() {}
+      reassigned = other;
+      message.internalSpec = {};
+      exports.writeValue = utility, exports.MessageSpec = message;
+      exports.OtherMessage = message;
+      exports.UnknownSpec = unknown;
+      exports.ExportedAlias = reassigned;
+      exports.Unresolved = notDeclared;
+    });`,
+  ]);
+
+  assert.deepEqual(
+    collectExportAssignments(mod, {}).map((node) => node.property.name),
+    ['MessageSpec', 'OtherMessage', 'UnknownSpec', 'ExportedAlias', 'Unresolved']
+  );
 });
