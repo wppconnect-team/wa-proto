@@ -136,6 +136,53 @@ function getNumericEnumValue(node) {
   return undefined;
 }
 
+function collectEnumAliases(mod) {
+  const enumAliases = {};
+  // enums are defined directly, and both enums and messages get a one-letter alias
+  walk.ancestor(mod, {
+    Property(node, ancestors) {
+      const object = ancestors.at(-2);
+      const parent = ancestors.at(-3);
+      const binding = ancestors.at(-4);
+
+      if (
+        parent?.type === 'AssignmentExpression' &&
+        parent.left?.property?.name === 'internalSpec' &&
+        parent.right?.type === 'ObjectExpression' &&
+        parent.right.properties.length
+      ) {
+        enumAliases[parent.left.name] = parent.right.properties.map((p) => ({
+          name: p.key.name,
+          id: p.value.value,
+        }));
+      } else if (
+        parent?.type === 'VariableDeclarator' &&
+        parent.init?.type === 'ObjectExpression' &&
+        parent.init.properties.length &&
+        parent.init.properties.every((p) => getNumericEnumValue(p.value) !== undefined)
+      ) {
+        enumAliases[parent.id.name] = parent.init.properties.map((p) => ({
+          name: p.key.name || p.key.value,
+          id: getNumericEnumValue(p.value),
+        }));
+      } else if (
+        node.key?.name &&
+        object?.type === 'ObjectExpression' &&
+        parent?.arguments?.[0] === object
+      ) {
+        const alias = binding?.left?.name || binding?.id?.name;
+        if (!alias) return;
+
+        enumAliases[alias] = object.properties.map((p) => ({
+          name: p.key.name,
+          id: p.value.value,
+        }));
+      }
+    },
+  });
+  return enumAliases;
+}
+
 function parseBundleSources(bundleSources) {
   return bundleSources.flatMap((source, index) => {
     const patchedSource = source.replaceAll(
@@ -358,48 +405,7 @@ async function main() {
     modInfo.identifiers = Object.fromEntries(
       assignments.map(makeBlankIdent).reverse()
     );
-    const enumAliases = {};
-    // enums are defined directly, and both enums and messages get a one-letter alias
-    walk.ancestor(mod, {
-      Property(node, anc) {
-        const fatherNode = anc[anc.length - 3];
-        const fatherFather = anc[anc.length - 4];
-        if(
-          fatherNode?.type === 'AssignmentExpression' &&
-          fatherNode?.left?.property?.name == 'internalSpec'
-          && fatherNode?.right?.properties.length
-        ) {
-          const values = fatherNode?.right?.properties.map((p) => ({
-            name: p.key.name,
-            id: p.value.value,
-          }));
-          const nameAlias = fatherNode?.left?.name;
-          enumAliases[nameAlias] = values;
-        }
-        else if (
-          fatherNode?.type === 'VariableDeclarator' &&
-          fatherNode?.init?.type === 'ObjectExpression' &&
-          fatherNode.init.properties.length &&
-          fatherNode.init.properties.every(
-            (p) => getNumericEnumValue(p.value) !== undefined
-          )
-        ) {
-          const values = fatherNode.init.properties.map((p) => ({
-            name: p.key.name || p.key.value,
-            id: getNumericEnumValue(p.value),
-          }));
-          enumAliases[fatherNode.id.name] = values;
-        }
-        else if (node?.key && node?.key?.name && fatherNode.arguments?.length > 0) {
-          const values = fatherNode.arguments?.[0]?.properties.map((p) => ({
-            name: p.key.name,
-            id: p.value.value,
-          }));
-          const nameAlias = fatherFather?.left?.name || fatherFather.id.name;
-          enumAliases[nameAlias] = values;
-        }
-      },
-    });
+    const enumAliases = collectEnumAliases(mod);
     walk.simple(mod, {
       AssignmentExpression(node) {
         if (
@@ -718,6 +724,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  collectEnumAliases,
   discoverBundleUrls,
   downloadAllBundles,
   getNumericEnumValue,
