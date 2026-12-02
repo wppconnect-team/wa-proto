@@ -1,7 +1,7 @@
 syntax = "proto3";
 package waproto;
 
-/// WhatsApp Version: 2.3000.1056795695
+/// WhatsApp Version: 2.3000.1056942037
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -50,34 +50,6 @@ message ADVSignedKeyIndexList {
     optional bytes accountSignatureKey = 3;
 }
 
-enum AIAgentsChatDestination {
-    OPEN = 0;
-    TEE = 1;
-}
-message AIAgentsChatRequest {
-    optional string message = 1;
-    optional PSIConversationContext conversationContext = 2;
-    optional PSIToolQueryData toolResponse = 3;
-    optional bytes psiChatRequestMetadata = 4;
-    optional AIAgentsChatDestination previousTurnDestination = 5;
-    optional bool enableSuggestedPrompts = 6;
-    optional AIConfigOverrides configOverrides = 7;
-}
-
-message AIAgentsChatResponse {
-    optional string response = 1;
-    optional PSIMetadata psiMetadata = 2;
-    optional TEEResponseStatus status = 3;
-    optional bytes psiChatResponseMetadata = 4;
-    optional AIRichResponseUnifiedResponse unifiedResponse = 5;
-}
-
-message AIConfigOverrides {
-    optional string useCase = 1;
-    optional bool callQp = 2;
-    optional bool enableWebSearch = 3;
-}
-
 message AIHomeState {
     optional int64 lastFetchTime = 1;
     repeated AIHomeOption capabilityOptions = 2;
@@ -117,13 +89,6 @@ message AIMediaCollectionMetadata {
 message AIMetadataOperation {
     optional HatchMetadataSync hatchMetadataSync = 1;
     optional BizAIMetadataSync bizAiMetadataSync = 2;
-}
-
-message AIPersonaMetadata {
-    optional string botFbid = 1;
-    optional string personaId = 2;
-    optional string displayName = 3;
-    optional string descriptionText = 4;
 }
 
 message AIProvenance {
@@ -318,21 +283,6 @@ message AISubscriptionUpsellMetadata {
     optional AISubscriptionRequestType requestType = 1;
 }
 
-message AISuggestedPromptsRequest {
-    repeated ConversationContext conversations = 1;
-    map<string, ConfigOverrideValue> config_overrides = 2;
-    optional string quotedMessageId = 3;
-    optional ConversationContext conversationHistory = 4;
-    optional TeeChatContext additionalContext = 5;
-    optional string senderName = 6;
-}
-
-message AISuggestedPromptsResponse {
-    repeated SuggestedPrompt suggestedPrompts = 1;
-    optional AIRichResponseUnifiedResponse additionalResponse = 2;
-    map<string, ConfigOverrideValue> config_overrides = 3;
-}
-
 message AIThreadInfo {
     optional AIThreadServerInfo serverInfo = 1;
     optional AIThreadClientInfo clientInfo = 2;
@@ -379,18 +329,6 @@ message ActionLink {
     optional string buttonTitle = 2;
 }
 
-message ActionSuggestionsRequest {
-    repeated TEEMessage messages = 1;
-    repeated ClientAction actionsShown = 2;
-    optional string viewerName = 3;
-    optional string currentTime = 4;
-}
-
-message ActionSuggestionsResponse {
-    optional TEEResponseStatus status = 1;
-    repeated ClientAction actions = 2;
-}
-
 message AddDeviceKeysOutput {
     required bytes devicePublicKey = 1;
     required bytes epochAuthPublicKey = 2;
@@ -407,62 +345,6 @@ message AddDeviceSyncEpochInput {
     optional bytes encryptedEpochKey = 3;
     required bytes senderAuthPubKey = 4;
     optional uint64 nextEpochId = 5;
-}
-
-enum AgeStatus {
-    AGE_UNKNOWN = 0;
-    AGE_OVER_18 = 1;
-    AGE_UNDER_18 = 2;
-}
-message AggregationData {
-    optional bytes key = 1;
-    optional int32 value = 2;
-}
-
-message AggregationRequest {
-    optional AggregationData aggregationData = 1;
-}
-
-message AletheiaRequest {
-    repeated AletheiaUserRequest userRequests = 1;
-    optional bool mockSoteriaLookup = 2;
-    optional int32 loadTestQps = 3;
-    optional int32 loadTestRunningPeriodInSec = 4;
-}
-
-message AletheiaResponse {
-    repeated ValidationResult results = 1;
-    message ValidationResult {
-        optional string requestId = 1;
-        optional bool success = 2;
-        optional string failureReason = 3;
-        optional uint64 timestamp = 4;
-        optional ResultCode resultCode = 5;
-        enum ResultCode {
-            RESULT_CODE_UNSPECIFIED = 0;
-            SUCCEEDED = 1;
-            ROOT_HASH = 2;
-            LOOKUP_PROOF = 3;
-            CLIENT_IDENTITY = 4;
-            KEY_MISMATCH = 5;
-            SOTERIA_LOOKUP = 6;
-            INVALID_REQUEST = 7;
-            AUDITOR_SIGNATURE_MISSING = 8;
-            AUDITOR_SIGNATURE_INVALID = 9;
-        }
-    }
-    
-}
-
-message AletheiaUserRequest {
-    optional string requestId = 1;
-    optional string userId = 2;
-    optional bytes cikPub = 3;
-}
-
-message AskMetaAIAction {
-    required string prompt = 1;
-    required string title = 2;
 }
 
 message AutoDownloadSettings {
@@ -1336,34 +1218,6 @@ message ChatLockSettings {
     optional UserPassword secretCode = 2;
 }
 
-message ChatMessage {
-    optional ChatRole role = 1;
-    optional string content = 2;
-}
-
-message ChatParticipationRequest {
-    optional TeeChatRequest teeChatRequest = 1;
-    optional AIPersonaMetadata aiPersonaMetadata = 2;
-    optional string chatJid = 3;
-    optional string senderJid = 4;
-    optional bytes messageSecret = 5;
-    optional bytes deviceIdentityToken = 6;
-    optional uint32 senderDeviceId = 7;
-    optional uint32 expiration = 8;
-    optional DisappearingMode disappearingMode = 9;
-    optional string threadKey = 10;
-    optional AIThreadInfo aiThreadInfo = 11;
-    optional uint32 afterReadDuration = 12;
-    optional string responseStanzaIdOverride = 13;
-    optional bytes teeClientRoutingSecret = 14;
-    optional string meLocalizedString = 15;
-    optional TEELabyrinthContext labyrinthContext = 16;
-}
-
-enum ChatRole {
-    USER = 0;
-    ASSISTANT = 1;
-}
 message ChatRowOpaqueData {
     optional DraftMessage draftMessage = 1;
     message DraftMessage {
@@ -1403,28 +1257,11 @@ message ChatRowOpaqueData {
     
 }
 
-message CheckIntegrityRequest {
-    repeated TEEMessage messages = 1;
-}
-
-message CheckIntegrityResponse {
-    optional string text = 1;
-    optional TEEResponseStatus status = 2;
-}
-
 message Citation {
     required string title = 1;
     required string subtitle = 2;
     required string cmsId = 3;
     required string imageUrl = 4;
-}
-
-message ClientAction {
-    oneof action {
-        AskMetaAIAction askMetaAiAction = 1;
-        CreateATaskAction createATaskAction = 2;
-        CreateAPollAction createAPollAction = 3;
-    }
 }
 
 message ClientPairingProps {
@@ -1765,15 +1602,6 @@ message ComputeClientSealTokenSuccess {
 
 message Config {
     map<uint32, Field> field = 1;
-}
-
-message ConfigOverrideValue {
-    oneof value {
-        int64 longConfigValue = 1;
-        bool boolConfigValue = 2;
-        string stringConfigValue = 3;
-        bytes bytesConfigValue = 4;
-    }
 }
 
 message ContextInfo {
@@ -2175,41 +2003,10 @@ message Conversation {
     }
 }
 
-message ConversationContext {
-    optional ConversationType type = 1;
-    optional string conversationName = 2;
-    repeated TEEMessage messages = 3;
-    optional bool isAgentConversation = 4;
-    optional string chatJid = 5;
-    optional TEEChatInfo chatInfo = 6;
-}
-
 message ConversationDraft {
     optional Message content = 1;
     optional int64 editTimestampMs = 2;
     optional uint32 editorDeviceId = 3;
-}
-
-enum ConversationType {
-    CONVERSATION_TYPE_UNKNOWN = 0;
-    CONVERSATION_TYPE_INDIVIDUAL = 1;
-    CONVERSATION_TYPE_GROUP = 2;
-    CONVERSATION_TYPE_OTHER = 3;
-}
-message CreateAPollAction {
-    required string title = 1;
-    repeated string options = 2;
-}
-
-message CreateATaskAction {
-    required string title = 1;
-    required string datetime = 2;
-    optional Repeat repeat = 3;
-    enum Repeat {
-        NEVER = 0;
-        DAILY = 1;
-        WEEKLY = 2;
-    }
 }
 
 message CreateBackupInput {
@@ -2561,11 +2358,6 @@ message DraftMessageSync {
     }
 }
 
-message DynamicArtifactDigest {
-    optional string rawDigest = 1;
-    optional string namespace = 2;
-}
-
 message EmbeddedContent {
     oneof content {
         EmbeddedMessage embeddedMessage = 1;
@@ -2675,11 +2467,6 @@ message EpochKey {
     required bytes epochRootKey = 3;
 }
 
-message EpochRoot {
-    optional string epochId = 1;
-    optional bytes rootKey = 2;
-}
-
 message EventAdditionalMetadata {
     optional bool isStale = 1;
 }
@@ -2752,39 +2539,6 @@ message ForwardedAIBotMessageInfo {
     optional string botName = 1;
     optional string botJid = 2;
     optional string creatorName = 3;
-}
-
-message GaiaRequest {
-    optional ChatParticipationRequest chatParticipationRequest = 1;
-    optional GaiaRequestV1 gaiaRequestV1 = 2;
-}
-
-message GaiaRequestV1 {
-    optional string chatJid = 1;
-    repeated WAMessage messages = 2;
-    optional WAConversation conversation = 3;
-    repeated WAConversation additionalConversations = 4;
-    optional bytes deviceIdentityToken = 5;
-    map<string, ConfigOverrideValue> config_overrides = 6;
-    optional AIPersonaMetadata aiPersonaMetadata = 7;
-    repeated TEEClientToolSpec clientToolSpecs = 8;
-    repeated TEEClientSkill clientSkills = 9;
-    repeated TEEClientToolResponse clientToolResponses = 10;
-    optional PersonalizationInfo personalizationInfo = 11;
-    optional TEELabyrinthContext labyrinthContext = 12;
-    optional string responseStanzaIdOverride = 13;
-    optional bytes teeClientRoutingSecret = 14;
-    optional string meLocalizedString = 15;
-    optional string anchorMessageId = 16;
-    optional bytes messageSecret = 17;
-}
-
-message GenericRequest {
-    optional bytes requestData = 1;
-}
-
-message GenericResponse {
-    optional string responseData = 1;
 }
 
 message GlobalSettings {
@@ -2883,61 +2637,6 @@ message GroupParticipant {
         REGULAR = 0;
         ADMIN = 1;
         SUPERADMIN = 2;
-    }
-}
-
-message GroupParticipationInferenceRequest {
-    optional TEEMessage message = 1;
-    optional ConversationContext conversationHistory = 2;
-    map<string, ConfigOverrideValue> config_overrides = 3;
-    optional AIPersonaMetadata aiPersonaMetadata = 4;
-    optional TeeChatRequest teeChatRequest = 5;
-}
-
-message GroupParticipationInferenceResponse {
-    optional string response = 1;
-    optional AIRichResponseUnifiedResponse unifiedResponse = 2;
-    optional GroupParticipationResponse groupParticipationResponse = 3;
-    repeated GroupParticipationReactionResponse reaction = 4;
-    optional TeeChatResponse teeChatResponse = 5;
-}
-
-message GroupParticipationReactionResponse {
-    optional string reaction = 1;
-    optional string targetMessageId = 2;
-}
-
-message GroupParticipationRequest {
-    optional GroupParticipationInferenceRequest inferenceRequest = 1;
-    optional string groupJid = 2;
-    optional string senderJid = 3;
-    optional bytes messageSecret = 4;
-    optional bytes deviceIdentityToken = 5;
-    optional uint32 senderDeviceId = 6;
-    optional uint32 expiration = 25;
-    optional DisappearingMode disappearingMode = 32;
-}
-
-message GroupParticipationResponse {
-    oneof value {
-        GroupParticipationResponse.TriggeredReason triggeredReason = 1;
-        GroupParticipationResponse.NotTriggeredReason notTriggeredReason = 2;
-    }
-    enum NotTriggeredReason {
-        NOT_TRIGGERED_REASON_UNKNOWN = 0;
-        NOT_MENTIONED = 1;
-        LISTENING_MODE_TIMEOUT = 2;
-        NO_VALUE = 3;
-        NOT_ENOUGH_CONTEXT = 4;
-        NOT_AUTHORIZED = 5;
-    }
-    enum TriggeredReason {
-        TRIGGERED_REASON_UNKNOWN = 0;
-        EXPLICIT_MENTION = 1;
-        IMPLICIT_MENTION = 2;
-        LISTENING_MODE = 3;
-        WELCOME_MESSAGE = 4;
-        DIRECT_MESSAGE = 5;
     }
 }
 
@@ -3101,12 +2800,6 @@ message IdentityKeyPairStructure {
     optional bytes privateKey = 2;
 }
 
-message IdentityToken {
-    optional string senderJid = 1;
-    optional bytes deviceIdentityToken = 2;
-    optional uint32 senderDeviceId = 3;
-}
-
 message IdentityVerificationState {
     optional bool verified = 1;
     optional uint64 actionSeq = 2;
@@ -3263,10 +2956,6 @@ message Location {
 
 message MediaData {
     optional string localPath = 1;
-}
-
-message MediaDigestsResponse {
-    repeated TEEMessage messages = 1;
 }
 
 message MediaDomainInfo {
@@ -5849,72 +5538,6 @@ message OrfThreadIdSuccess {
     required bytes orfThreadId = 1;
 }
 
-message PSIConversation {
-    repeated TEEMessage messages = 1;
-    optional string conversationName = 2;
-    optional PSIConversationType conversationType = 3;
-    enum PSIConversationType {
-        UNKNOWN = 0;
-        INDIVIDUAL = 1;
-        GROUP = 2;
-        OTHER = 3;
-    }
-}
-
-message PSIConversationContext {
-    repeated ChatMessage messages = 1;
-}
-
-message PSIMetadata {
-    optional PSIToolRequest toolRequest = 1;
-    optional AIAgentsChatDestination nextTurnDestination = 2;
-    optional bool skipReplayPrompt = 3;
-    repeated SuggestedPrompt suggestedPrompts = 4;
-}
-
-message PSIToolQueryData {
-    repeated PSIConversation conversations = 1;
-}
-
-message PSIToolQueryPlan {
-    repeated string conversations = 1;
-    optional string timeStart = 2;
-    optional string timeEnd = 3;
-    repeated string queries = 4;
-    optional int32 maxRelevant = 5;
-    optional int32 minRelevantPerQuery = 6;
-    optional int32 maxRelevantPerQuery = 7;
-    optional double distanceThreshold = 8;
-    optional int32 windowAbove = 9;
-    optional int32 windowBelow = 10;
-    optional int32 includeLastNMessages = 11;
-    optional int32 maxTotal = 12;
-    optional PSIToolQueryPlanScope queryScope = 13;
-    optional bool unreadOnly = 14;
-    optional PSIToolQueryPlanSearchStrategy searchStrategy = 15;
-    optional int32 rrfK = 16;
-    optional int32 rrfListDepth = 17;
-    optional PSIToolQueryPlanLastNScope includeLastNScope = 18;
-    optional double recencyTimeRankWeight = 22;
-    optional int32 recencyTimeRankPool = 23;
-    enum PSIToolQueryPlanLastNScope {
-        EVERY_CONVERSATION = 0;
-        CONVERSATIONS_WITH_HITS = 1;
-    }
-    enum PSIToolQueryPlanScope {
-        INDIVIDUAL_CHATS_ONLY = 0;
-        INDIVIDUAL_AND_GROUP_CHATS = 1;
-    }
-    enum PSIToolQueryPlanSearchStrategy {
-        SEMANTIC_ONLY = 0;
-        HYBRID = 1;
-    }
-}
-
-message PSIToolRequest {
-    repeated PSIToolQueryPlan queryPlan = 1;
-}
-
 message PairingRequest {
     optional bytes companionPublicKey = 1;
     optional bytes companionIdentityKey = 2;
@@ -6084,11 +5707,6 @@ message PaymentInfo {
         REVERSAL_PENDING = 30;
         REFUND_PENDING = 31;
     }
-}
-
-message PersonalizationInfo {
-    optional bytes identityToken = 1;
-    optional bool useTomm = 2;
 }
 
 message PhoneNumberToLIDMapping {
@@ -6703,30 +6321,6 @@ message StickerMetadata {
     optional string imageHash = 13;
     optional bool isAvatarSticker = 14;
     optional StickerAudio audio = 15;
-}
-
-message SuggestedPrompt {
-    optional string prompt = 1;
-    optional SuggestedPromptAction category = 2;
-}
-
-enum SuggestedPromptAction {
-    SUGGESTED_PROMPT_ACTION_UNSPECIFIED = 0;
-    SUGGESTED_PROMPT_ACTION_SUMMARY = 1;
-    SUGGESTED_PROMPT_ACTION_WRITE = 2;
-    SUGGESTED_PROMPT_ACTION_SEARCH = 3;
-}
-message SummaryRequest {
-    repeated TEEMessage messages = 1;
-    optional bool addAttribution = 2;
-    map<string, ConfigOverrideValue> config_overrides = 3;
-    repeated ConversationContext conversations = 4;
-}
-
-message SummaryResponse {
-    optional string text = 1;
-    optional TEEResponseStatus status = 2;
-    optional AIRichResponseUnifiedResponse unifiedResponse = 3;
 }
 
 message SyncActionData {
@@ -7654,345 +7248,9 @@ message SyncdVersion {
     optional uint64 version = 1;
 }
 
-message TEEChatInfo {
-    optional string description = 1;
-    repeated TEEChatParticipantInfo participants = 2;
-    optional uint32 participantCount = 3;
-}
-
-message TEEChatParticipantInfo {
-    optional string name = 1;
-    optional string userId = 2;
-    optional bool isAdmin = 3;
-}
-
-message TEEClientSkill {
-    optional string name = 1;
-    optional string content = 2;
-    optional string version = 3;
-}
-
-enum TEEClientSurface {
-    TEE_CLIENT_UNKNOWN = 0;
-    TEE_CLIENT_WA = 1;
-    TEE_CLIENT_MSGR = 2;
-    TEE_CLIENT_IG = 3;
-    TEE_CLIENT_FB = 4;
-    TEE_CLIENT_SILVERSTONE = 5;
-}
-message TEEClientToolResponse {
-    optional string toolCallId = 1;
-    optional string toolName = 2;
-    optional string responseJson = 3;
-    optional string error = 4;
-    optional string errorMessage = 5;
-    repeated PlanStatus planStatuses = 6;
-    enum PlanStatus {
-        UNSPECIFIED = 0;
-        OK = 1;
-        NOT_FOUND = 2;
-        FAILED = 3;
-        EXCLUDED = 4;
-    }
-}
-
-message TEEClientToolSpec {
-    optional string name = 1;
-    optional string description = 2;
-    optional string argsSchemaJson = 3;
-}
-
-message TEEEncryptedMediaInfo {
-    optional TEEMessage.TEEMessageType type = 1;
-    optional string mimetype = 2;
-    optional bytes fileSha256 = 3;
-    optional uint64 fileLength = 4;
-    optional bytes fileEncSha256 = 5;
-    optional string directPath = 6;
-    optional bytes mediaKey = 7;
-    optional int64 mediaKeyTimestamp = 8;
-    optional bytes mediaDigest = 9;
-    optional string fileName = 10;
-}
-
-message TEEFetchPrekeyBundleRequest {
-    optional IdentityToken identityToken = 1;
-    optional string identifier = 2;
-}
-
-message TEEFetchPrekeyBundleResponse {
-    optional bytes identityKey = 1;
-    optional bytes signedPrekeyPublic = 2;
-    optional bytes signedPrekeySignature = 3;
-    optional uint32 signedPrekeyId = 4;
-    optional uint32 registrationId = 5;
-    optional uint32 deviceId = 6;
-    optional string identifier = 7;
-    optional TEEResponseStatus status = 8;
-}
-
-message TEELabyrinthContext {
-    optional TEELabyrinthReadBundle labyrinthReadBundle = 1;
-    repeated string labyrinthDeletedMessageIds = 2;
-}
-
-message TEELabyrinthReadBundle {
-    optional bytes graphqlAccessToken = 1;
-    repeated TEELabyrinthThreadKeys threadKeys = 2;
-    optional uint64 backupDeviceId = 3;
-    repeated EpochRoot epochs = 4;
-    optional bytes orfClientKey = 5;
-}
-
-message TEELabyrinthThreadKeys {
-    optional string chatJid = 1;
-    optional bytes orfThreadId = 2;
-    map<uint64, bytes> message_keys = 3;
-    optional string threadKey = 4;
-}
-
-message TEEMediaInfo {
-    optional string mimetype = 1;
-    optional bytes data = 2;
-    optional bytes mediaDigest = 3;
-    optional bytes fileSha256 = 4;
-    optional string directPath = 5;
-    optional string fileName = 6;
-}
-
-message TEEMessage {
-    optional TEEMessageType type = 1;
-    optional string text = 2;
-    optional string senderName = 3;
-    optional int64 timestampSeconds = 4;
-    optional int32 timezoneOffsetHour = 5;
-    repeated double distances = 6;
-    optional string messageId = 7;
-    repeated string expandedFromMessageIds = 8;
-    optional ChatRole role = 9;
-    repeated TEEMessageAddon messageAddOns = 10;
-    optional string senderJid = 11;
-    optional string quotedMessageId = 12;
-    optional bool isUnreadMessage = 13;
-    repeated TEEEncryptedMediaInfo mediaInfo = 14;
-    repeated TEEMediaInfo teeMediaInfo = 15;
-    repeated TEEToolCallInfo toolCallInfo = 16;
-    optional bytes e2EMessage = 17;
-    optional int32 retrievalRank = 19;
-    enum TEEMessageType {
-        DEFAULT = 0;
-        TEXT = 1;
-        IMAGE = 2;
-        VIDEO = 3;
-        AUDIO = 4;
-        CONTACT = 5;
-        LOCATION = 6;
-        LINK = 7;
-        DOCUMENT = 8;
-        GIF = 9;
-        STICKER = 10;
-        PAYMENT_REQUEST = 11;
-        POLL = 12;
-        EVENT = 13;
-        MEDIA_ALBUM = 14;
-        PRODUCT = 15;
-        PTT = 16;
-        REQUEST_WELCOME_MESSAGE = 17;
-        REACTION = 18;
-        KG_BUILD = 19;
-    }
-}
-
-message TEEMessageAddon {
-    required string targetMessageId = 1;
-    optional int64 timestampMs = 2;
-    optional string senderName = 3;
-    oneof addon {
-        TeeChatReaction reaction = 4;
-    }
-}
-
-message TEEModelConfig {
-    optional int64 promptId = 1;
-    optional int64 modelId = 2;
-}
-
-message TEEPrefixCacheContext {
-    optional bytes cacheSalt = 1;
-    optional bytes routingKey = 2;
-}
-
-message TEERequest {
-    optional TEERequestMetadata commonMetadata = 1;
-    oneof request {
-        SummaryRequest summaryRequest = 2;
-        AIAgentsChatRequest chatRequest = 3;
-        WriteWithAIRequest wwaiRequest = 4;
-        TestRequest testRequest = 5;
-        VoiceSessionRequest voiceSessionRequest = 6;
-        ActionSuggestionsRequest actionSuggestionsRequest = 7;
-        CheckIntegrityRequest checkIntegrityRequest = 8;
-        TeeLabRequest teeLabRequest = 9;
-        TeeChatRequest teeChatRequest = 10;
-        AISuggestedPromptsRequest suggestedPromptsRequest = 11;
-        GroupParticipationRequest groupParticipationRequest = 12;
-        GroupParticipationInferenceRequest groupParticipationInferenceRequest = 13;
-        AletheiaRequest aletheiaRequest = 14;
-        ChatParticipationRequest chatParticipationRequest = 15;
-        SummaryRequest attributionSummaryRequest = 16;
-        GaiaRequest gaiaRequest = 17;
-        UserDataAccessProvisioningRequest userDataAccessProvisioningRequest = 19;
-    }
-}
-
-message TEERequestKVStorageKeys {
-    optional bytes miStoreEncKey = 1;
-}
-
-message TEERequestMetadata {
-    optional string identifier = 1;
-    optional string locale = 2;
-    optional bytes serializedClientPolicy = 3;
-    optional bool enableTransparencyReporting = 4;
-    optional int32 timezoneOffsetHour = 5;
-    optional int32 timestampSeconds = 6;
-    optional string phoneNumberCountryCode = 7;
-    optional TEEClientSurface clientSurface = 8;
-    optional int32 requestFormatVersion = 9;
-    optional ViolationState violationState = 10;
-    optional AgeStatus ageStatus = 11;
-    optional string userAccountCountryCode = 12;
-    optional TEERequestKVStorageKeys kvStorageKeys = 13;
-    optional string timezoneName = 19;
-}
-
-message TEEResponse {
-    optional TEEResponseMetadata commonMetadata = 1;
-    optional MediaDigestsResponse mediaDigestsResponse = 15;
-    oneof response {
-        SummaryResponse summaryResponse = 2;
-        AIAgentsChatResponse chatResponse = 3;
-        WriteWithAIResponse wwaiResponse = 4;
-        TestResponse testResponse = 5;
-        VoiceSessionResponse voiceSessionResponse = 6;
-        ActionSuggestionsResponse actionSuggestionsResponse = 7;
-        CheckIntegrityResponse checkIntegrityResponse = 8;
-        TeeLabResponse teeLabResponse = 9;
-        TeeChatResponse teeChatResponse = 10;
-        AISuggestedPromptsResponse suggestedPromptsResponse = 11;
-        GroupParticipationResponse groupParticipationResponse = 12;
-        GroupParticipationInferenceResponse groupParticipationInferenceResponse = 13;
-        AletheiaResponse aletheiaResponse = 14;
-        UserDataAccessProvisioningResponse userDataAccessProvisioningResponse = 17;
-    }
-}
-
-message TEEResponseMetadata {
-    optional string identifier = 1;
-    repeated bytes attestationBundles = 2;
-    optional TEEModelConfig teeModelConfig = 3;
-    optional TEEResponseStatus status = 4;
-    repeated DynamicArtifactDigest dynamicArtifactDigests = 5;
-    optional ViolationSignal violationSignal = 6;
-    optional TEETelemetry telemetry = 7;
-    optional bool isLastChunk = 8;
-}
-
-enum TEEResponseStatus {
-    SUCCESS = 0;
-    FAILED_LOW_CONFIDENCE = 1;
-    FAILED_TOO_MANY_TOKENS = 2;
-    IN_PROGRESS = 3;
-    FAILED_VIOLATION = 4;
-    FAILED_UNKNOWN = 5;
-    SUCCESS_NO_RESPONSE = 6;
-    SUCCESS_RATE_LIMITED = 7;
-    FAILURE_NO_RESPONSE = 8;
-    FAILED_CANNED_RESPONSE = 9;
-    IN_PROGRESS_REASONING = 10;
-    FAILURE_INCOMPLETE_RESPONSE = 11;
-}
-message TEERoutingRT2DispatchPayload {
-    optional string teeIkId = 1;
-    optional bytes pkmsg = 2;
-    optional string messageId = 3;
-    optional string senderJid = 4;
-    optional uint32 senderDeviceId = 5;
-    optional string chatJid = 6;
-    optional string botFbid = 7;
-    optional int32 encCount = 8;
-    optional string threadKey = 9;
-}
-
-message TEETelemetry {
-    repeated TEEToolCallInfo toolCalls = 1;
-    map<string, string> extra_fields = 2;
-}
-
-message TEEToolCallInfo {
-    optional string name = 1;
-    map<string, string> extra_fields = 2;
-}
-
 message TapLinkAction {
     optional string title = 1;
     optional string tapUrl = 2;
-}
-
-message TeeChatContext {
-    repeated ConversationContext conversationContext = 1;
-    optional string anchorMessageId = 2;
-}
-
-message TeeChatReaction {
-    optional string reaction = 1;
-    optional string targetMessageId = 2;
-}
-
-message TeeChatRequest {
-    optional TEEMessage message = 1;
-    optional ConversationContext conversationHistory = 2;
-    optional TeeChatContext additionalContext = 3;
-    map<string, ConfigOverrideValue> config_overrides = 4;
-    optional AIPersonaMetadata aiPersonaMetadata = 5;
-    repeated TEEClientToolSpec clientToolSpecs = 6;
-    repeated TEEClientSkill clientSkills = 7;
-    repeated TEEClientToolResponse clientToolResponses = 8;
-    optional PersonalizationInfo personalizationInfo = 9;
-    optional TEEPrefixCacheContext prefixCacheContext = 18;
-}
-
-message TeeChatResponse {
-    optional string response = 1;
-    optional AIRichResponseUnifiedResponse unifiedResponse = 2;
-    map<string, ConfigOverrideValue> config_overrides = 3;
-    optional TeeClientToolRequest clientToolRequest = 4;
-    repeated TeeClientToolRequest clientToolRequests = 10;
-    optional string messageId = 5;
-    optional TeeChatReaction reaction = 6;
-    repeated TEEMessageAddon messageAddOns = 7;
-    repeated TEEToolCallInfo toolCalls = 8;
-    repeated TEEClientSkill skillUpdates = 9;
-}
-
-message TeeClientToolRequest {
-    optional PSIToolRequest psiRequest = 1;
-    optional string toolName = 2;
-    optional string toolCallId = 3;
-    optional string argumentsJson = 4;
-}
-
-message TeeLabRequest {
-    oneof request {
-        GenericRequest genericRequest = 1;
-        AggregationRequest aggregationRequest = 2;
-    }
-}
-
-message TeeLabResponse {
-    oneof response {
-        GenericResponse genericResponse = 1;
-    }
 }
 
 message TemplateButton {
@@ -8017,17 +7275,6 @@ message TemplateButton {
         optional Message.HighlyStructuredMessage url = 2;
     }
     
-}
-
-message TestRequest {
-    optional string message = 1;
-    optional int32 maxTokens = 2;
-    map<string, ConfigOverrideValue> config_overrides = 3;
-}
-
-message TestResponse {
-    optional string response = 1;
-    optional TEEResponseStatus status = 2;
 }
 
 message ThreadID {
@@ -8060,23 +7307,6 @@ message UrlTrackingMap {
         optional uint32 cardIndex = 4;
     }
     
-}
-
-message UserDataAccessProvisioningRequest {
-    optional string userJid = 1;
-    optional TEELabyrinthReadBundle labyrinthReadBundle = 2;
-    optional bytes userRootKey = 3;
-}
-
-message UserDataAccessProvisioningResponse {
-    optional Status status = 1;
-    enum Status {
-        STATUS_UNKNOWN = 0;
-        STORED = 1;
-        INVALID = 2;
-        AUTH_REQUIRED = 3;
-        RETRY = 4;
-    }
 }
 
 message UserPassword {
@@ -8130,25 +7360,6 @@ message VerifiedNameCertificate {
     
 }
 
-message ViolationRecord {
-    optional int64 violationTsMs = 1;
-    optional ViolationStatus status = 2;
-}
-
-message ViolationSignal {
-    required ViolationStatus status = 1;
-}
-
-message ViolationState {
-    repeated ViolationRecord violations = 1;
-}
-
-enum ViolationStatus {
-    VIOLATION_STATUS_UNKNOWN = 0;
-    NO_VIOLATION = 1;
-    VIOLATION = 2;
-    VIOLATION_CYS = 3;
-}
 message VirtualDeviceOutput {
     required bytes vdId = 1;
     required bytes vdPublicKey = 2;
@@ -8157,48 +7368,6 @@ message VirtualDeviceOutput {
     required bytes ocmfRotationToken = 5;
     required bytes deviceEpochHmac = 6;
     required EncryptedSecretValuesOutput encryptedSecretValues = 7;
-}
-
-message VoiceSessionRequest {
-    optional bytes requestBytes = 1;
-}
-
-message VoiceSessionResponse {
-    optional bytes responseBytes = 1;
-}
-
-message WAConversation {
-    optional ConversationType type = 1;
-    optional string conversationName = 2;
-    optional bool isAgentConversation = 3;
-    optional string chatJid = 4;
-    optional TEEChatInfo chatInfo = 5;
-    repeated WAMessage messages = 6;
-}
-
-message WAMessage {
-    optional bytes webMessageInfo = 1;
-    optional WAMessageAdditionalInfo additionalInfo = 2;
-}
-
-message WAMessageAdditionalInfo {
-    optional string messageId = 1;
-    optional string senderJid = 2;
-    optional uint32 senderDeviceId = 3;
-    optional int64 timestampSeconds = 4;
-    optional bool isUnreadMessage = 5;
-    repeated double distances = 6;
-    repeated string expandedFromMessageIds = 7;
-    repeated TEEToolCallInfo toolCallInfo = 8;
-    optional bytes mediaDigest = 9;
-    optional ChatRole role = 10;
-    optional int32 retrievalRank = 11;
-    optional MediaDigestSource mediaDigestSource = 12;
-    enum MediaDigestSource {
-        MEDIA_DIGEST_SOURCE_UNSPECIFIED = 0;
-        SERVER = 1;
-        CLIENT_TRANSCRIPT = 2;
-    }
 }
 
 message WallpaperSettings {
@@ -8638,18 +7807,4 @@ message WebNotificationsInfo {
     optional uint32 unreadChats = 3;
     optional uint32 notifyMessageCount = 4;
     repeated WebMessageInfo notifyMessages = 5;
-}
-
-message WriteWithAIRequest {
-    required string text = 1;
-    required string tone = 2;
-    optional int32 numSuggestions = 3;
-    optional TEEMessage quotedMessage = 4;
-    optional ConversationContext conversationContext = 5;
-    map<string, ConfigOverrideValue> config_overrides = 6;
-}
-
-message WriteWithAIResponse {
-    repeated string suggestions = 1;
-    optional TEEResponseStatus status = 2;
 }
