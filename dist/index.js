@@ -234858,6 +234858,7 @@ $root.waproto = (function() {
          * @property {string|null} [sharableEventInviteCoverImageHandle] MsgOpaqueData sharableEventInviteCoverImageHandle
          * @property {number|Long|null} [sharableEventInviteLastUpdatedTsUsec] MsgOpaqueData sharableEventInviteLastUpdatedTsUsec
          * @property {waproto.MsgOpaqueData.ReportingTokenContentInfo.$Properties|null} [reportingTokenContentInfo] MsgOpaqueData reportingTokenContentInfo
+         * @property {boolean|null} [pollShuffleOptions] MsgOpaqueData pollShuffleOptions
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -235402,6 +235403,14 @@ $root.waproto = (function() {
          */
         MsgOpaqueData.prototype.reportingTokenContentInfo = null;
 
+        /**
+         * MsgOpaqueData pollShuffleOptions.
+         * @member {boolean|null|undefined} pollShuffleOptions
+         * @memberof waproto.MsgOpaqueData
+         * @instance
+         */
+        MsgOpaqueData.prototype.pollShuffleOptions = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -235783,6 +235792,12 @@ $root.waproto = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MsgOpaqueData.prototype, "_pollShuffleOptions", {
+            get: $util.oneOfGetter($oneOfFields = ["pollShuffleOptions"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new MsgOpaqueData instance using the specified properties.
          * @function create
@@ -235944,6 +235959,8 @@ $root.waproto = (function() {
                 writer.uint32(/* id 68, wireType 0 =*/544).int64(message.sharableEventInviteLastUpdatedTsUsec);
             if (message.reportingTokenContentInfo != null && $Object.hasOwnProperty.call(message, "reportingTokenContentInfo"))
                 $root.waproto.MsgOpaqueData.ReportingTokenContentInfo.encode(message.reportingTokenContentInfo, writer.uint32(/* id 69, wireType 2 =*/554).fork(), _depth + 1).ldelim();
+            if (message.pollShuffleOptions != null && $Object.hasOwnProperty.call(message, "pollShuffleOptions"))
+                writer.uint32(/* id 70, wireType 0 =*/560).bool(message.pollShuffleOptions);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -236450,6 +236467,13 @@ $root.waproto = (function() {
                         message._reportingTokenContentInfo = "reportingTokenContentInfo";
                         continue;
                     }
+                case 70: {
+                        if (wireType !== 0)
+                            break;
+                        message.pollShuffleOptions = reader.bool();
+                        message._pollShuffleOptions = "pollShuffleOptions";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -236838,6 +236862,11 @@ $root.waproto = (function() {
                         return "reportingTokenContentInfo." + error;
                 }
             }
+            if (message.pollShuffleOptions != null && $Object.hasOwnProperty.call(message, "pollShuffleOptions")) {
+                properties._pollShuffleOptions = 1;
+                if (typeof message.pollShuffleOptions !== "boolean")
+                    return "pollShuffleOptions: boolean expected";
+            }
             return null;
         };
 
@@ -237112,6 +237141,8 @@ $root.waproto = (function() {
                     throw $TypeError(".waproto.MsgOpaqueData.reportingTokenContentInfo: object expected");
                 message.reportingTokenContentInfo = $root.waproto.MsgOpaqueData.ReportingTokenContentInfo.fromObject(object.reportingTokenContentInfo, _depth + 1);
             }
+            if (object.pollShuffleOptions != null)
+                message.pollShuffleOptions = $Boolean(object.pollShuffleOptions);
             return message;
         };
 
@@ -237300,6 +237331,8 @@ $root.waproto = (function() {
                     object.sharableEventInviteLastUpdatedTsUsec = options.longs === $String ? $util.Long.prototype.toString.call(message.sharableEventInviteLastUpdatedTsUsec) : options.longs === $Number ? new $util.LongBits(message.sharableEventInviteLastUpdatedTsUsec.low >>> 0, message.sharableEventInviteLastUpdatedTsUsec.high >>> 0).toNumber() : message.sharableEventInviteLastUpdatedTsUsec;
             if (message.reportingTokenContentInfo != null && $Object.hasOwnProperty.call(message, "reportingTokenContentInfo"))
                 object.reportingTokenContentInfo = $root.waproto.MsgOpaqueData.ReportingTokenContentInfo.toObject(message.reportingTokenContentInfo, options, _depth + 1);
+            if (message.pollShuffleOptions != null && $Object.hasOwnProperty.call(message, "pollShuffleOptions"))
+                object.pollShuffleOptions = message.pollShuffleOptions;
             return object;
         };
 
@@ -239539,6 +239572,7 @@ $root.waproto = (function() {
              * @property {string|null} [addOptionMsgKey] PollOption addOptionMsgKey
              * @property {number|null} [localId] PollOption localId
              * @property {number|null} [addOptionMsgT] PollOption addOptionMsgT
+             * @property {number|null} [authoredIndex] PollOption authoredIndex
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -239610,6 +239644,14 @@ $root.waproto = (function() {
              */
             PollOption.prototype.addOptionMsgT = null;
 
+            /**
+             * PollOption authoredIndex.
+             * @member {number|null|undefined} authoredIndex
+             * @memberof waproto.MsgOpaqueData.PollOption
+             * @instance
+             */
+            PollOption.prototype.authoredIndex = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -239640,6 +239682,12 @@ $root.waproto = (function() {
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(PollOption.prototype, "_addOptionMsgT", {
                 get: $util.oneOfGetter($oneOfFields = ["addOptionMsgT"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(PollOption.prototype, "_authoredIndex", {
+                get: $util.oneOfGetter($oneOfFields = ["authoredIndex"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -239685,6 +239733,8 @@ $root.waproto = (function() {
                     writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.localId);
                 if (message.addOptionMsgT != null && $Object.hasOwnProperty.call(message, "addOptionMsgT"))
                     writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.addOptionMsgT);
+                if (message.authoredIndex != null && $Object.hasOwnProperty.call(message, "authoredIndex"))
+                    writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.authoredIndex);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -239777,6 +239827,13 @@ $root.waproto = (function() {
                             message._addOptionMsgT = "addOptionMsgT";
                             continue;
                         }
+                    case 6: {
+                            if (wireType !== 0)
+                                break;
+                            message.authoredIndex = reader.uint32();
+                            message._authoredIndex = "authoredIndex";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -239851,6 +239908,11 @@ $root.waproto = (function() {
                     if (!$util.isInteger(message.addOptionMsgT))
                         return "addOptionMsgT: integer expected";
                 }
+                if (message.authoredIndex != null && $Object.hasOwnProperty.call(message, "authoredIndex")) {
+                    properties._authoredIndex = 1;
+                    if (!$util.isInteger(message.authoredIndex))
+                        return "authoredIndex: integer expected";
+                }
                 return null;
             };
 
@@ -239882,6 +239944,8 @@ $root.waproto = (function() {
                     message.localId = object.localId >>> 0;
                 if (object.addOptionMsgT != null)
                     message.addOptionMsgT = object.addOptionMsgT >>> 0;
+                if (object.authoredIndex != null)
+                    message.authoredIndex = object.authoredIndex >>> 0;
                 return message;
             };
 
@@ -239912,6 +239976,8 @@ $root.waproto = (function() {
                     object.localId = message.localId;
                 if (message.addOptionMsgT != null && $Object.hasOwnProperty.call(message, "addOptionMsgT"))
                     object.addOptionMsgT = message.addOptionMsgT;
+                if (message.authoredIndex != null && $Object.hasOwnProperty.call(message, "authoredIndex"))
+                    object.authoredIndex = message.authoredIndex;
                 return object;
             };
 

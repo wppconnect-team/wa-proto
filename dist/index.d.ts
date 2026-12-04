@@ -79089,6 +79089,9 @@ export namespace waproto {
         /** MsgOpaqueData reportingTokenContentInfo. */
         reportingTokenContentInfo?: (waproto.MsgOpaqueData.ReportingTokenContentInfo.$Properties|null);
 
+        /** MsgOpaqueData pollShuffleOptions. */
+        pollShuffleOptions?: (boolean|null);
+
         /**
          * Creates a new MsgOpaqueData instance using the specified properties.
          * @param [properties] Properties to set
@@ -79364,6 +79367,9 @@ export namespace waproto {
 
             /** MsgOpaqueData reportingTokenContentInfo */
             reportingTokenContentInfo?: (waproto.MsgOpaqueData.ReportingTokenContentInfo.$Properties|null);
+
+            /** MsgOpaqueData pollShuffleOptions */
+            pollShuffleOptions?: (boolean|null);
 
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
@@ -80067,6 +80073,9 @@ export namespace waproto {
             /** PollOption addOptionMsgT. */
             addOptionMsgT?: (number|null);
 
+            /** PollOption authoredIndex. */
+            authoredIndex?: (number|null);
+
             /**
              * Creates a new PollOption instance using the specified properties.
              * @param [properties] Properties to set
@@ -80165,6 +80174,9 @@ export namespace waproto {
 
                 /** PollOption addOptionMsgT */
                 addOptionMsgT?: (number|null);
+
+                /** PollOption authoredIndex */
+                authoredIndex?: (number|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
