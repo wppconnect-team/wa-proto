@@ -1,7 +1,7 @@
 syntax = "proto3";
 package waproto;
 
-/// WhatsApp Version: 2.3000.1057671794
+/// WhatsApp Version: 2.3000.1057788672
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -2988,6 +2988,13 @@ message GroupRootKey {
     optional string keyId = 1;
     optional bytes rootKey = 2;
     optional bool isCurrent = 3;
+    optional int64 createdTimestampMs = 4;
+    optional KeySource keySource = 5;
+    enum KeySource {
+        UNKNOWN = 0;
+        TRUSTED = 1;
+        MEMBER = 2;
+    }
 }
 
 message GroupRootKeyRequest {
@@ -3001,7 +3008,6 @@ message GroupRootKeyShare {
 message GroupRootKeyShareEntry {
     optional bytes groupRootKey = 1;
     optional string keyId = 2;
-    optional int64 expiryTimestampMs = 3;
     optional int64 createdTimestampMs = 4;
 }
 
@@ -5685,6 +5691,7 @@ message MsgOpaqueData {
     optional int64 sharableEventInviteLastUpdatedTsUsec = 68;
     optional ReportingTokenContentInfo reportingTokenContentInfo = 69;
     optional bool pollShuffleOptions = 70;
+    optional OpeningEncryptionNoticeOrigin openingEncryptionNoticeOrigin = 71;
     message EventLocation {
         optional double degreesLatitude = 1;
         optional double degreesLongitude = 2;
@@ -5731,6 +5738,11 @@ message MsgOpaqueData {
         
     }
     
+    enum OpeningEncryptionNoticeOrigin {
+        UNKNOWN = 0;
+        WEB = 1;
+        OMITTED_HISTORY = 2;
+    }
     enum PollContentType {
         UNKNOWN = 0;
         TEXT = 1;
