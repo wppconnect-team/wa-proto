@@ -294890,7 +294890,7 @@ $root.waproto = (function() {
                 case 0:
                     message.preference = 0;
                     break;
-                case "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC":
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_NONE":
                 case 1:
                     message.preference = 1;
                     break;
@@ -294961,14 +294961,14 @@ $root.waproto = (function() {
              * @name waproto.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference
              * @enum {number}
              * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN=0 BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN value
-             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC=1 BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC value
+             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_NONE=1 BUSINESS_FOLDER_CHAT_PREFERENCE_NONE value
              * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX=2 BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX value
              * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS=3 BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS value
              */
             BusinessFolderChatPreferenceAction.BusinessFolderChatPreference = (function() {
                 var valuesById = $Object.create(null), values = $Object.create(valuesById);
                 values[valuesById[0] = "BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN"] = 0;
-                values[valuesById[1] = "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC"] = 1;
+                values[valuesById[1] = "BUSINESS_FOLDER_CHAT_PREFERENCE_NONE"] = 1;
                 values[valuesById[2] = "BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX"] = 2;
                 values[valuesById[3] = "BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS"] = 3;
                 return values;
@@ -347754,6 +347754,7 @@ $root.waproto = (function() {
          * @property {string|null} [userJid] UserDataAccessProvisioningRequest userJid
          * @property {waproto.TEELabyrinthReadBundle.$Properties|null} [labyrinthReadBundle] UserDataAccessProvisioningRequest labyrinthReadBundle
          * @property {Uint8Array|null} [userRootKey] UserDataAccessProvisioningRequest userRootKey
+         * @property {waproto.IdentityToken.$Properties|null} [identityToken] UserDataAccessProvisioningRequest identityToken
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -347809,6 +347810,14 @@ $root.waproto = (function() {
          */
         UserDataAccessProvisioningRequest.prototype.userRootKey = null;
 
+        /**
+         * UserDataAccessProvisioningRequest identityToken.
+         * @member {waproto.IdentityToken.$Properties|null|undefined} identityToken
+         * @memberof waproto.UserDataAccessProvisioningRequest
+         * @instance
+         */
+        UserDataAccessProvisioningRequest.prototype.identityToken = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -347827,6 +347836,12 @@ $root.waproto = (function() {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(UserDataAccessProvisioningRequest.prototype, "_userRootKey", {
             get: $util.oneOfGetter($oneOfFields = ["userRootKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(UserDataAccessProvisioningRequest.prototype, "_identityToken", {
+            get: $util.oneOfGetter($oneOfFields = ["identityToken"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -347868,6 +347883,8 @@ $root.waproto = (function() {
                 $root.waproto.TEELabyrinthReadBundle.encode(message.labyrinthReadBundle, writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
             if (message.userRootKey != null && $Object.hasOwnProperty.call(message, "userRootKey"))
                 writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.userRootKey);
+            if (message.identityToken != null && $Object.hasOwnProperty.call(message, "identityToken"))
+                $root.waproto.IdentityToken.encode(message.identityToken, writer.uint32(/* id 4, wireType 2 =*/34).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -347946,6 +347963,13 @@ $root.waproto = (function() {
                         message._userRootKey = "userRootKey";
                         continue;
                     }
+                case 4: {
+                        if (wireType !== 2)
+                            break;
+                        message.identityToken = $root.waproto.IdentityToken.decode(reader, reader.size(), $undefined, _depth + 1, message.identityToken);
+                        message._identityToken = "identityToken";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -348013,6 +348037,14 @@ $root.waproto = (function() {
                 if (!(message.userRootKey && typeof message.userRootKey.length === "number" || $util.isString(message.userRootKey)))
                     return "userRootKey: buffer expected";
             }
+            if (message.identityToken != null && $Object.hasOwnProperty.call(message, "identityToken")) {
+                properties._identityToken = 1;
+                {
+                    var error = $root.waproto.IdentityToken.verify(message.identityToken, _depth + 1);
+                    if (error)
+                        return "identityToken." + error;
+                }
+            }
             return null;
         };
 
@@ -348046,6 +348078,11 @@ $root.waproto = (function() {
                     $util.base64.decode(object.userRootKey, message.userRootKey = $util.newBuffer($util.base64.length(object.userRootKey)), 0);
                 else if (object.userRootKey.length >= 0)
                     message.userRootKey = object.userRootKey;
+            if (object.identityToken != null) {
+                if (!$util.isObject(object.identityToken))
+                    throw $TypeError(".waproto.UserDataAccessProvisioningRequest.identityToken: object expected");
+                message.identityToken = $root.waproto.IdentityToken.fromObject(object.identityToken, _depth + 1);
+            }
             return message;
         };
 
@@ -348072,6 +348109,8 @@ $root.waproto = (function() {
                 object.labyrinthReadBundle = $root.waproto.TEELabyrinthReadBundle.toObject(message.labyrinthReadBundle, options, _depth + 1);
             if (message.userRootKey != null && $Object.hasOwnProperty.call(message, "userRootKey"))
                 object.userRootKey = options.bytes === $String ? $util.base64.encode(message.userRootKey, 0, message.userRootKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.userRootKey) : message.userRootKey;
+            if (message.identityToken != null && $Object.hasOwnProperty.call(message, "identityToken"))
+                object.identityToken = $root.waproto.IdentityToken.toObject(message.identityToken, options, _depth + 1);
             return object;
         };
 

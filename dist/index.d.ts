@@ -99176,8 +99176,8 @@ export namespace waproto {
                 /** BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN value */
                 BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0,
 
-                /** BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC value */
-                BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC = 1,
+                /** BUSINESS_FOLDER_CHAT_PREFERENCE_NONE value */
+                BUSINESS_FOLDER_CHAT_PREFERENCE_NONE = 1,
 
                 /** BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX value */
                 BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX = 2,
@@ -117887,6 +117887,9 @@ export namespace waproto {
         /** UserDataAccessProvisioningRequest userRootKey. */
         userRootKey?: (Uint8Array|null);
 
+        /** UserDataAccessProvisioningRequest identityToken. */
+        identityToken?: (waproto.IdentityToken.$Properties|null);
+
         /**
          * Creates a new UserDataAccessProvisioningRequest instance using the specified properties.
          * @param [properties] Properties to set
@@ -117979,6 +117982,9 @@ export namespace waproto {
 
             /** UserDataAccessProvisioningRequest userRootKey */
             userRootKey?: (Uint8Array|null);
+
+            /** UserDataAccessProvisioningRequest identityToken */
+            identityToken?: (waproto.IdentityToken.$Properties|null);
 
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
