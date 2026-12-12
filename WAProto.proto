@@ -1,7 +1,7 @@
 syntax = "proto3";
 package waproto;
 
-/// WhatsApp Version: 2.3000.1058617510
+/// WhatsApp Version: 2.3000.1058736836
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -320,7 +320,7 @@ message AISubscriptionUpsellMetadata {
 
 message AISuggestedPromptsRequest {
     repeated ConversationContext conversations = 1;
-    map<string, ConfigOverrideValue> config_overrides = 2;
+    map<string, ConfigOverrideValue> configOverrides = 2;
     optional string quotedMessageId = 3;
     optional ConversationContext conversationHistory = 4;
     optional TeeChatContext additionalContext = 5;
@@ -330,7 +330,7 @@ message AISuggestedPromptsRequest {
 message AISuggestedPromptsResponse {
     repeated SuggestedPrompt suggestedPrompts = 1;
     optional AIRichResponseUnifiedResponse additionalResponse = 2;
-    map<string, ConfigOverrideValue> config_overrides = 3;
+    map<string, ConfigOverrideValue> configOverrides = 3;
 }
 
 message AIThreadInfo {
@@ -2800,7 +2800,7 @@ message GaiaRequestV1 {
     optional WAConversation conversation = 3;
     repeated WAConversation additionalConversations = 4;
     optional bytes deviceIdentityToken = 5;
-    map<string, ConfigOverrideValue> config_overrides = 6;
+    map<string, ConfigOverrideValue> configOverrides = 6;
     optional AIPersonaMetadata aiPersonaMetadata = 7;
     repeated TEEClientToolSpec clientToolSpecs = 8;
     repeated TEEClientSkill clientSkills = 9;
@@ -2924,7 +2924,7 @@ message GroupParticipant {
 message GroupParticipationInferenceRequest {
     optional TEEMessage message = 1;
     optional ConversationContext conversationHistory = 2;
-    map<string, ConfigOverrideValue> config_overrides = 3;
+    map<string, ConfigOverrideValue> configOverrides = 3;
     optional AIPersonaMetadata aiPersonaMetadata = 4;
     optional TeeChatRequest teeChatRequest = 5;
 }
@@ -6829,7 +6829,7 @@ enum SuggestedPromptAction {
 message SummaryRequest {
     repeated TEEMessage messages = 1;
     optional bool addAttribution = 2;
-    map<string, ConfigOverrideValue> config_overrides = 3;
+    map<string, ConfigOverrideValue> configOverrides = 3;
     repeated ConversationContext conversations = 4;
 }
 
@@ -7326,7 +7326,7 @@ message SyncActionValue {
     
     message MusicUserIdAction {
         optional string musicUserId = 1;
-        map<string, string> music_user_id_map = 2;
+        map<string, string> musicUserIdMap = 2;
     }
     
     message MuteAction {
@@ -7865,7 +7865,7 @@ message TEELabyrinthReadBundle {
 message TEELabyrinthThreadKeys {
     optional string chatJid = 1;
     optional bytes orfThreadId = 2;
-    map<uint64, bytes> message_keys = 3;
+    map<uint64, bytes> messageKeys = 3;
     optional string threadKey = 4;
 }
 
@@ -8081,12 +8081,12 @@ message TEEServerInitiatedSendResponse {
 
 message TEETelemetry {
     repeated TEEToolCallInfo toolCalls = 1;
-    map<string, string> extra_fields = 2;
+    map<string, string> extraFields = 2;
 }
 
 message TEEToolCallInfo {
     optional string name = 1;
-    map<string, string> extra_fields = 2;
+    map<string, string> extraFields = 2;
 }
 
 message TapLinkAction {
@@ -8108,7 +8108,7 @@ message TeeChatRequest {
     optional TEEMessage message = 1;
     optional ConversationContext conversationHistory = 2;
     optional TeeChatContext additionalContext = 3;
-    map<string, ConfigOverrideValue> config_overrides = 4;
+    map<string, ConfigOverrideValue> configOverrides = 4;
     optional AIPersonaMetadata aiPersonaMetadata = 5;
     repeated TEEClientToolSpec clientToolSpecs = 6;
     repeated TEEClientSkill clientSkills = 7;
@@ -8120,7 +8120,7 @@ message TeeChatRequest {
 message TeeChatResponse {
     optional string response = 1;
     optional AIRichResponseUnifiedResponse unifiedResponse = 2;
-    map<string, ConfigOverrideValue> config_overrides = 3;
+    map<string, ConfigOverrideValue> configOverrides = 3;
     optional TeeClientToolRequest clientToolRequest = 4;
     repeated TeeClientToolRequest clientToolRequests = 10;
     optional string messageId = 5;
@@ -8177,7 +8177,7 @@ message TemplateButton {
 message TestRequest {
     optional string message = 1;
     optional int32 maxTokens = 2;
-    map<string, ConfigOverrideValue> config_overrides = 3;
+    map<string, ConfigOverrideValue> configOverrides = 3;
 }
 
 message TestResponse {
@@ -8802,7 +8802,7 @@ message WriteWithAIRequest {
     optional int32 numSuggestions = 3;
     optional TEEMessage quotedMessage = 4;
     optional ConversationContext conversationContext = 5;
-    map<string, ConfigOverrideValue> config_overrides = 6;
+    map<string, ConfigOverrideValue> configOverrides = 6;
 }
 
 message WriteWithAIResponse {
