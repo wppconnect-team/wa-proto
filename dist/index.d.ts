@@ -6924,6 +6924,274 @@ export namespace waproto {
     }
 
     /**
+     * Properties of an AgentStateRootProvisioningRequest.
+     * @deprecated Use waproto.AgentStateRootProvisioningRequest.$Properties instead.
+     */
+    interface IAgentStateRootProvisioningRequest extends waproto.AgentStateRootProvisioningRequest.$Properties {
+    }
+
+    /** Represents an AgentStateRootProvisioningRequest. */
+    class AgentStateRootProvisioningRequest {
+
+        /**
+         * Constructs a new AgentStateRootProvisioningRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.AgentStateRootProvisioningRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AgentStateRootProvisioningRequest agentStateRootKey. */
+        agentStateRootKey?: (Uint8Array|null);
+
+        /** AgentStateRootProvisioningRequest identityToken. */
+        identityToken?: (waproto.IdentityToken.$Properties|null);
+
+        /**
+         * Creates a new AgentStateRootProvisioningRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AgentStateRootProvisioningRequest instance
+         */
+        static create(properties: waproto.AgentStateRootProvisioningRequest.$Shape): waproto.AgentStateRootProvisioningRequest & waproto.AgentStateRootProvisioningRequest.$Shape;
+        static create(properties?: waproto.AgentStateRootProvisioningRequest.$Properties): waproto.AgentStateRootProvisioningRequest;
+
+        /**
+         * Encodes the specified AgentStateRootProvisioningRequest message. Does not implicitly {@link waproto.AgentStateRootProvisioningRequest.verify|verify} messages.
+         * @param message AgentStateRootProvisioningRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.AgentStateRootProvisioningRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AgentStateRootProvisioningRequest message, length delimited. Does not implicitly {@link waproto.AgentStateRootProvisioningRequest.verify|verify} messages.
+         * @param message AgentStateRootProvisioningRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.AgentStateRootProvisioningRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AgentStateRootProvisioningRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.AgentStateRootProvisioningRequest & waproto.AgentStateRootProvisioningRequest.$Shape} AgentStateRootProvisioningRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.AgentStateRootProvisioningRequest & waproto.AgentStateRootProvisioningRequest.$Shape;
+
+        /**
+         * Decodes an AgentStateRootProvisioningRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.AgentStateRootProvisioningRequest & waproto.AgentStateRootProvisioningRequest.$Shape} AgentStateRootProvisioningRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.AgentStateRootProvisioningRequest & waproto.AgentStateRootProvisioningRequest.$Shape;
+
+        /**
+         * Verifies an AgentStateRootProvisioningRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AgentStateRootProvisioningRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AgentStateRootProvisioningRequest
+         */
+        static fromObject(object: { [k: string]: any }): waproto.AgentStateRootProvisioningRequest;
+
+        /**
+         * Creates a plain object from an AgentStateRootProvisioningRequest message. Also converts values to other types if specified.
+         * @param message AgentStateRootProvisioningRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.AgentStateRootProvisioningRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AgentStateRootProvisioningRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AgentStateRootProvisioningRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AgentStateRootProvisioningRequest {
+
+        /** Properties of an AgentStateRootProvisioningRequest. */
+        interface $Properties {
+
+            /** AgentStateRootProvisioningRequest agentStateRootKey */
+            agentStateRootKey?: (Uint8Array|null);
+
+            /** AgentStateRootProvisioningRequest identityToken */
+            identityToken?: (waproto.IdentityToken.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AgentStateRootProvisioningRequest. */
+        type $Shape = waproto.AgentStateRootProvisioningRequest.$Properties;
+    }
+
+    /**
+     * Properties of an AgentStateRootProvisioningResponse.
+     * @deprecated Use waproto.AgentStateRootProvisioningResponse.$Properties instead.
+     */
+    interface IAgentStateRootProvisioningResponse extends waproto.AgentStateRootProvisioningResponse.$Properties {
+    }
+
+    /** Represents an AgentStateRootProvisioningResponse. */
+    class AgentStateRootProvisioningResponse {
+
+        /**
+         * Constructs a new AgentStateRootProvisioningResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.AgentStateRootProvisioningResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AgentStateRootProvisioningResponse status. */
+        status?: (waproto.AgentStateRootProvisioningResponse.Status|null);
+
+        /**
+         * Creates a new AgentStateRootProvisioningResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AgentStateRootProvisioningResponse instance
+         */
+        static create(properties: waproto.AgentStateRootProvisioningResponse.$Shape): waproto.AgentStateRootProvisioningResponse & waproto.AgentStateRootProvisioningResponse.$Shape;
+        static create(properties?: waproto.AgentStateRootProvisioningResponse.$Properties): waproto.AgentStateRootProvisioningResponse;
+
+        /**
+         * Encodes the specified AgentStateRootProvisioningResponse message. Does not implicitly {@link waproto.AgentStateRootProvisioningResponse.verify|verify} messages.
+         * @param message AgentStateRootProvisioningResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.AgentStateRootProvisioningResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AgentStateRootProvisioningResponse message, length delimited. Does not implicitly {@link waproto.AgentStateRootProvisioningResponse.verify|verify} messages.
+         * @param message AgentStateRootProvisioningResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.AgentStateRootProvisioningResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AgentStateRootProvisioningResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.AgentStateRootProvisioningResponse & waproto.AgentStateRootProvisioningResponse.$Shape} AgentStateRootProvisioningResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.AgentStateRootProvisioningResponse & waproto.AgentStateRootProvisioningResponse.$Shape;
+
+        /**
+         * Decodes an AgentStateRootProvisioningResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.AgentStateRootProvisioningResponse & waproto.AgentStateRootProvisioningResponse.$Shape} AgentStateRootProvisioningResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.AgentStateRootProvisioningResponse & waproto.AgentStateRootProvisioningResponse.$Shape;
+
+        /**
+         * Verifies an AgentStateRootProvisioningResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AgentStateRootProvisioningResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AgentStateRootProvisioningResponse
+         */
+        static fromObject(object: { [k: string]: any }): waproto.AgentStateRootProvisioningResponse;
+
+        /**
+         * Creates a plain object from an AgentStateRootProvisioningResponse message. Also converts values to other types if specified.
+         * @param message AgentStateRootProvisioningResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.AgentStateRootProvisioningResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AgentStateRootProvisioningResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AgentStateRootProvisioningResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AgentStateRootProvisioningResponse {
+
+        /** Properties of an AgentStateRootProvisioningResponse. */
+        interface $Properties {
+
+            /** AgentStateRootProvisioningResponse status */
+            status?: (waproto.AgentStateRootProvisioningResponse.Status|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AgentStateRootProvisioningResponse. */
+        type $Shape = waproto.AgentStateRootProvisioningResponse.$Properties;
+
+        /** Status enum. */
+        enum Status {
+
+            /** STATUS_UNSPECIFIED value */
+            STATUS_UNSPECIFIED = 0,
+
+            /** STATUS_STORED value */
+            STATUS_STORED = 2,
+
+            /** STATUS_INVALID_REQUEST value */
+            STATUS_INVALID_REQUEST = 3,
+
+            /** STATUS_AUTH_REQUIRED value */
+            STATUS_AUTH_REQUIRED = 4,
+
+            /** STATUS_INVALID_PROOF value */
+            STATUS_INVALID_PROOF = 6,
+
+            /** STATUS_NO_CLUSTER value */
+            STATUS_NO_CLUSTER = 8,
+
+            /** STATUS_CONFLICT value */
+            STATUS_CONFLICT = 9,
+
+            /** STATUS_RETRY value */
+            STATUS_RETRY = 10
+        }
+    }
+
+    /**
      * Properties of an AggregationData.
      * @deprecated Use waproto.AggregationData.$Properties instead.
      */
@@ -13524,6 +13792,9 @@ export namespace waproto {
         /** BotMetadata responsePartMetadata. */
         responsePartMetadata?: (waproto.BotResponsePartMetadata.$Properties|null);
 
+        /** BotMetadata promptTemplateMetadata. */
+        promptTemplateMetadata?: (waproto.BotPromptTemplateMetadata.$Properties|null);
+
         /** BotMetadata internalMetadata. */
         internalMetadata?: (Uint8Array|null);
 
@@ -13745,6 +14016,9 @@ export namespace waproto {
 
             /** BotMetadata responsePartMetadata */
             responsePartMetadata?: (waproto.BotResponsePartMetadata.$Properties|null);
+
+            /** BotMetadata promptTemplateMetadata */
+            promptTemplateMetadata?: (waproto.BotPromptTemplateMetadata.$Properties|null);
 
             /** BotMetadata internalMetadata */
             internalMetadata?: (Uint8Array|null);
@@ -15662,6 +15936,123 @@ export namespace waproto {
 
         /** Shape of a BotPromptSuggestions. */
         type $Shape = waproto.BotPromptSuggestions.$Properties;
+    }
+
+    /**
+     * Properties of a BotPromptTemplateMetadata.
+     * @deprecated Use waproto.BotPromptTemplateMetadata.$Properties instead.
+     */
+    interface IBotPromptTemplateMetadata extends waproto.BotPromptTemplateMetadata.$Properties {
+    }
+
+    /** Represents a BotPromptTemplateMetadata. */
+    class BotPromptTemplateMetadata {
+
+        /**
+         * Constructs a new BotPromptTemplateMetadata.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.BotPromptTemplateMetadata.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** BotPromptTemplateMetadata promptKey. */
+        promptKey?: (string|null);
+
+        /**
+         * Creates a new BotPromptTemplateMetadata instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns BotPromptTemplateMetadata instance
+         */
+        static create(properties: waproto.BotPromptTemplateMetadata.$Shape): waproto.BotPromptTemplateMetadata & waproto.BotPromptTemplateMetadata.$Shape;
+        static create(properties?: waproto.BotPromptTemplateMetadata.$Properties): waproto.BotPromptTemplateMetadata;
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message. Does not implicitly {@link waproto.BotPromptTemplateMetadata.verify|verify} messages.
+         * @param message BotPromptTemplateMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.BotPromptTemplateMetadata.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message, length delimited. Does not implicitly {@link waproto.BotPromptTemplateMetadata.verify|verify} messages.
+         * @param message BotPromptTemplateMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.BotPromptTemplateMetadata.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.BotPromptTemplateMetadata & waproto.BotPromptTemplateMetadata.$Shape} BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.BotPromptTemplateMetadata & waproto.BotPromptTemplateMetadata.$Shape;
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.BotPromptTemplateMetadata & waproto.BotPromptTemplateMetadata.$Shape} BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.BotPromptTemplateMetadata & waproto.BotPromptTemplateMetadata.$Shape;
+
+        /**
+         * Verifies a BotPromptTemplateMetadata message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a BotPromptTemplateMetadata message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns BotPromptTemplateMetadata
+         */
+        static fromObject(object: { [k: string]: any }): waproto.BotPromptTemplateMetadata;
+
+        /**
+         * Creates a plain object from a BotPromptTemplateMetadata message. Also converts values to other types if specified.
+         * @param message BotPromptTemplateMetadata
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.BotPromptTemplateMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this BotPromptTemplateMetadata to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for BotPromptTemplateMetadata
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace BotPromptTemplateMetadata {
+
+        /** Properties of a BotPromptTemplateMetadata. */
+        interface $Properties {
+
+            /** BotPromptTemplateMetadata promptKey */
+            promptKey?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a BotPromptTemplateMetadata. */
+        type $Shape = waproto.BotPromptTemplateMetadata.$Properties;
     }
 
     /**
@@ -111910,6 +112301,16 @@ export namespace waproto {
         type $Shape = waproto.SyncdVersion.$Properties;
     }
 
+    /** TEEAdmissionRefusalReason enum. */
+    enum TEEAdmissionRefusalReason {
+
+        /** TEE_ADMISSION_REFUSAL_REASON_UNSPECIFIED value */
+        TEE_ADMISSION_REFUSAL_REASON_UNSPECIFIED = 0,
+
+        /** TEE_ADMISSION_REFUSAL_REASON_ROOT_NOT_PROVISIONED value */
+        TEE_ADMISSION_REFUSAL_REASON_ROOT_NOT_PROVISIONED = 1
+    }
+
     /**
      * Properties of a TEEChatInfo.
      * @deprecated Use waproto.TEEChatInfo.$Properties instead.
@@ -115173,6 +115574,9 @@ export namespace waproto {
         /** TEEResponseMetadata isLastChunk. */
         isLastChunk?: (boolean|null);
 
+        /** TEEResponseMetadata admissionRefusalReason. */
+        admissionRefusalReason?: (waproto.TEEAdmissionRefusalReason|null);
+
         /**
          * Creates a new TEEResponseMetadata instance using the specified properties.
          * @param [properties] Properties to set
@@ -115280,6 +115684,9 @@ export namespace waproto {
 
             /** TEEResponseMetadata isLastChunk */
             isLastChunk?: (boolean|null);
+
+            /** TEEResponseMetadata admissionRefusalReason */
+            admissionRefusalReason?: (waproto.TEEAdmissionRefusalReason|null);
 
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
@@ -118778,6 +119185,9 @@ export namespace waproto {
         /** UserDataAccessProvisioningRequest identityToken. */
         identityToken?: (waproto.IdentityToken.$Properties|null);
 
+        /** UserDataAccessProvisioningRequest agentStateRootEnrollment. */
+        agentStateRootEnrollment?: (waproto.AgentStateRootProvisioningRequest.$Properties|null);
+
         /**
          * Creates a new UserDataAccessProvisioningRequest instance using the specified properties.
          * @param [properties] Properties to set
@@ -118874,6 +119284,9 @@ export namespace waproto {
             /** UserDataAccessProvisioningRequest identityToken */
             identityToken?: (waproto.IdentityToken.$Properties|null);
 
+            /** UserDataAccessProvisioningRequest agentStateRootEnrollment */
+            agentStateRootEnrollment?: (waproto.AgentStateRootProvisioningRequest.$Properties|null);
+
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
         }
@@ -118903,6 +119316,9 @@ export namespace waproto {
 
         /** UserDataAccessProvisioningResponse status. */
         status?: (waproto.UserDataAccessProvisioningResponse.Status|null);
+
+        /** UserDataAccessProvisioningResponse agentStateRootEnrollment. */
+        agentStateRootEnrollment?: (waproto.AgentStateRootProvisioningResponse.$Properties|null);
 
         /**
          * Creates a new UserDataAccessProvisioningResponse instance using the specified properties.
@@ -118990,6 +119406,9 @@ export namespace waproto {
 
             /** UserDataAccessProvisioningResponse status */
             status?: (waproto.UserDataAccessProvisioningResponse.Status|null);
+
+            /** UserDataAccessProvisioningResponse agentStateRootEnrollment */
+            agentStateRootEnrollment?: (waproto.AgentStateRootProvisioningResponse.$Properties|null);
 
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];

@@ -19805,6 +19805,673 @@ $root.waproto = (function() {
         return values;
     })();
 
+    waproto.AgentStateRootProvisioningRequest = (function() {
+
+        /**
+         * Properties of an AgentStateRootProvisioningRequest.
+         * @typedef {Object} waproto.AgentStateRootProvisioningRequest.$Properties
+         * @property {Uint8Array|null} [agentStateRootKey] AgentStateRootProvisioningRequest agentStateRootKey
+         * @property {waproto.IdentityToken.$Properties|null} [identityToken] AgentStateRootProvisioningRequest identityToken
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of an AgentStateRootProvisioningRequest.
+         * @memberof waproto
+         * @interface IAgentStateRootProvisioningRequest
+         * @augments waproto.AgentStateRootProvisioningRequest.$Properties
+         * @deprecated Use waproto.AgentStateRootProvisioningRequest.$Properties instead.
+         */
+
+        /**
+         * Shape of an AgentStateRootProvisioningRequest.
+         * @typedef {waproto.AgentStateRootProvisioningRequest.$Properties} waproto.AgentStateRootProvisioningRequest.$Shape
+         */
+
+        /**
+         * Constructs a new AgentStateRootProvisioningRequest.
+         * @memberof waproto
+         * @classdesc Represents an AgentStateRootProvisioningRequest.
+         * @constructor
+         * @param {waproto.AgentStateRootProvisioningRequest.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var AgentStateRootProvisioningRequest = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * AgentStateRootProvisioningRequest agentStateRootKey.
+         * @member {Uint8Array|null|undefined} agentStateRootKey
+         * @memberof waproto.AgentStateRootProvisioningRequest
+         * @instance
+         */
+        AgentStateRootProvisioningRequest.prototype.agentStateRootKey = null;
+
+        /**
+         * AgentStateRootProvisioningRequest identityToken.
+         * @member {waproto.IdentityToken.$Properties|null|undefined} identityToken
+         * @memberof waproto.AgentStateRootProvisioningRequest
+         * @instance
+         */
+        AgentStateRootProvisioningRequest.prototype.identityToken = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(AgentStateRootProvisioningRequest.prototype, "_agentStateRootKey", {
+            get: $util.oneOfGetter($oneOfFields = ["agentStateRootKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(AgentStateRootProvisioningRequest.prototype, "_identityToken", {
+            get: $util.oneOfGetter($oneOfFields = ["identityToken"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new AgentStateRootProvisioningRequest instance using the specified properties.
+         * @function create
+         * @memberof waproto.AgentStateRootProvisioningRequest
+         * @static
+         * @param {waproto.AgentStateRootProvisioningRequest.$Properties=} [properties] Properties to set
+         * @returns {waproto.AgentStateRootProvisioningRequest} AgentStateRootProvisioningRequest instance
+         * @type {{
+         *   (properties: waproto.AgentStateRootProvisioningRequest.$Shape): waproto.AgentStateRootProvisioningRequest & waproto.AgentStateRootProvisioningRequest.$Shape;
+         *   (properties?: waproto.AgentStateRootProvisioningRequest.$Properties): waproto.AgentStateRootProvisioningRequest;
+         * }}
+         */
+        AgentStateRootProvisioningRequest.create = function(properties) {
+            return new AgentStateRootProvisioningRequest(properties);
+        };
+
+        /**
+         * Encodes the specified AgentStateRootProvisioningRequest message. Does not implicitly {@link waproto.AgentStateRootProvisioningRequest.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.AgentStateRootProvisioningRequest
+         * @static
+         * @param {waproto.AgentStateRootProvisioningRequest.$Properties} message AgentStateRootProvisioningRequest message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        AgentStateRootProvisioningRequest.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.agentStateRootKey != null && $Object.hasOwnProperty.call(message, "agentStateRootKey"))
+                writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.agentStateRootKey);
+            if (message.identityToken != null && $Object.hasOwnProperty.call(message, "identityToken"))
+                $root.waproto.IdentityToken.encode(message.identityToken, writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified AgentStateRootProvisioningRequest message, length delimited. Does not implicitly {@link waproto.AgentStateRootProvisioningRequest.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.AgentStateRootProvisioningRequest
+         * @static
+         * @param {waproto.AgentStateRootProvisioningRequest.$Properties} message AgentStateRootProvisioningRequest message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        AgentStateRootProvisioningRequest.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes an AgentStateRootProvisioningRequest message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.AgentStateRootProvisioningRequest
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.AgentStateRootProvisioningRequest & waproto.AgentStateRootProvisioningRequest.$Shape} AgentStateRootProvisioningRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        AgentStateRootProvisioningRequest.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.AgentStateRootProvisioningRequest();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.agentStateRootKey = reader.bytes();
+                        message._agentStateRootKey = "agentStateRootKey";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.identityToken = $root.waproto.IdentityToken.decode(reader, reader.size(), $undefined, _depth + 1, message.identityToken);
+                        message._identityToken = "identityToken";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes an AgentStateRootProvisioningRequest message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.AgentStateRootProvisioningRequest
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.AgentStateRootProvisioningRequest & waproto.AgentStateRootProvisioningRequest.$Shape} AgentStateRootProvisioningRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        AgentStateRootProvisioningRequest.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies an AgentStateRootProvisioningRequest message.
+         * @function verify
+         * @memberof waproto.AgentStateRootProvisioningRequest
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        AgentStateRootProvisioningRequest.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.agentStateRootKey != null && $Object.hasOwnProperty.call(message, "agentStateRootKey")) {
+                properties._agentStateRootKey = 1;
+                if (!(message.agentStateRootKey && typeof message.agentStateRootKey.length === "number" || $util.isString(message.agentStateRootKey)))
+                    return "agentStateRootKey: buffer expected";
+            }
+            if (message.identityToken != null && $Object.hasOwnProperty.call(message, "identityToken")) {
+                properties._identityToken = 1;
+                {
+                    var error = $root.waproto.IdentityToken.verify(message.identityToken, _depth + 1);
+                    if (error)
+                        return "identityToken." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates an AgentStateRootProvisioningRequest message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.AgentStateRootProvisioningRequest
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.AgentStateRootProvisioningRequest} AgentStateRootProvisioningRequest
+         */
+        AgentStateRootProvisioningRequest.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.AgentStateRootProvisioningRequest)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.AgentStateRootProvisioningRequest: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.AgentStateRootProvisioningRequest();
+            if (object.agentStateRootKey != null)
+                if (typeof object.agentStateRootKey === "string")
+                    $util.base64.decode(object.agentStateRootKey, message.agentStateRootKey = $util.newBuffer($util.base64.length(object.agentStateRootKey)), 0);
+                else if (object.agentStateRootKey.length >= 0)
+                    message.agentStateRootKey = object.agentStateRootKey;
+            if (object.identityToken != null) {
+                if (!$util.isObject(object.identityToken))
+                    throw $TypeError(".waproto.AgentStateRootProvisioningRequest.identityToken: object expected");
+                message.identityToken = $root.waproto.IdentityToken.fromObject(object.identityToken, _depth + 1);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an AgentStateRootProvisioningRequest message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.AgentStateRootProvisioningRequest
+         * @static
+         * @param {waproto.AgentStateRootProvisioningRequest} message AgentStateRootProvisioningRequest
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        AgentStateRootProvisioningRequest.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.agentStateRootKey != null && $Object.hasOwnProperty.call(message, "agentStateRootKey"))
+                object.agentStateRootKey = options.bytes === $String ? $util.base64.encode(message.agentStateRootKey, 0, message.agentStateRootKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.agentStateRootKey) : message.agentStateRootKey;
+            if (message.identityToken != null && $Object.hasOwnProperty.call(message, "identityToken"))
+                object.identityToken = $root.waproto.IdentityToken.toObject(message.identityToken, options, _depth + 1);
+            return object;
+        };
+
+        /**
+         * Converts this AgentStateRootProvisioningRequest to JSON.
+         * @function toJSON
+         * @memberof waproto.AgentStateRootProvisioningRequest
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        AgentStateRootProvisioningRequest.prototype.toJSON = function() {
+            return AgentStateRootProvisioningRequest.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for AgentStateRootProvisioningRequest
+         * @function getTypeUrl
+         * @memberof waproto.AgentStateRootProvisioningRequest
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        AgentStateRootProvisioningRequest.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.AgentStateRootProvisioningRequest";
+        };
+
+        return AgentStateRootProvisioningRequest;
+    })();
+
+    waproto.AgentStateRootProvisioningResponse = (function() {
+
+        /**
+         * Properties of an AgentStateRootProvisioningResponse.
+         * @typedef {Object} waproto.AgentStateRootProvisioningResponse.$Properties
+         * @property {waproto.AgentStateRootProvisioningResponse.Status|null} [status] AgentStateRootProvisioningResponse status
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of an AgentStateRootProvisioningResponse.
+         * @memberof waproto
+         * @interface IAgentStateRootProvisioningResponse
+         * @augments waproto.AgentStateRootProvisioningResponse.$Properties
+         * @deprecated Use waproto.AgentStateRootProvisioningResponse.$Properties instead.
+         */
+
+        /**
+         * Shape of an AgentStateRootProvisioningResponse.
+         * @typedef {waproto.AgentStateRootProvisioningResponse.$Properties} waproto.AgentStateRootProvisioningResponse.$Shape
+         */
+
+        /**
+         * Constructs a new AgentStateRootProvisioningResponse.
+         * @memberof waproto
+         * @classdesc Represents an AgentStateRootProvisioningResponse.
+         * @constructor
+         * @param {waproto.AgentStateRootProvisioningResponse.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var AgentStateRootProvisioningResponse = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * AgentStateRootProvisioningResponse status.
+         * @member {waproto.AgentStateRootProvisioningResponse.Status|null|undefined} status
+         * @memberof waproto.AgentStateRootProvisioningResponse
+         * @instance
+         */
+        AgentStateRootProvisioningResponse.prototype.status = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(AgentStateRootProvisioningResponse.prototype, "_status", {
+            get: $util.oneOfGetter($oneOfFields = ["status"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new AgentStateRootProvisioningResponse instance using the specified properties.
+         * @function create
+         * @memberof waproto.AgentStateRootProvisioningResponse
+         * @static
+         * @param {waproto.AgentStateRootProvisioningResponse.$Properties=} [properties] Properties to set
+         * @returns {waproto.AgentStateRootProvisioningResponse} AgentStateRootProvisioningResponse instance
+         * @type {{
+         *   (properties: waproto.AgentStateRootProvisioningResponse.$Shape): waproto.AgentStateRootProvisioningResponse & waproto.AgentStateRootProvisioningResponse.$Shape;
+         *   (properties?: waproto.AgentStateRootProvisioningResponse.$Properties): waproto.AgentStateRootProvisioningResponse;
+         * }}
+         */
+        AgentStateRootProvisioningResponse.create = function(properties) {
+            return new AgentStateRootProvisioningResponse(properties);
+        };
+
+        /**
+         * Encodes the specified AgentStateRootProvisioningResponse message. Does not implicitly {@link waproto.AgentStateRootProvisioningResponse.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.AgentStateRootProvisioningResponse
+         * @static
+         * @param {waproto.AgentStateRootProvisioningResponse.$Properties} message AgentStateRootProvisioningResponse message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        AgentStateRootProvisioningResponse.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.status != null && $Object.hasOwnProperty.call(message, "status"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.status);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified AgentStateRootProvisioningResponse message, length delimited. Does not implicitly {@link waproto.AgentStateRootProvisioningResponse.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.AgentStateRootProvisioningResponse
+         * @static
+         * @param {waproto.AgentStateRootProvisioningResponse.$Properties} message AgentStateRootProvisioningResponse message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        AgentStateRootProvisioningResponse.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes an AgentStateRootProvisioningResponse message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.AgentStateRootProvisioningResponse
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.AgentStateRootProvisioningResponse & waproto.AgentStateRootProvisioningResponse.$Shape} AgentStateRootProvisioningResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        AgentStateRootProvisioningResponse.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message, value;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.AgentStateRootProvisioningResponse();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 0)
+                            break;
+                        message.status = reader.int32();
+                        message._status = "status";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes an AgentStateRootProvisioningResponse message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.AgentStateRootProvisioningResponse
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.AgentStateRootProvisioningResponse & waproto.AgentStateRootProvisioningResponse.$Shape} AgentStateRootProvisioningResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        AgentStateRootProvisioningResponse.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies an AgentStateRootProvisioningResponse message.
+         * @function verify
+         * @memberof waproto.AgentStateRootProvisioningResponse
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        AgentStateRootProvisioningResponse.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.status != null && $Object.hasOwnProperty.call(message, "status")) {
+                properties._status = 1;
+                if (typeof message.status !== "number" || (message.status | 0) !== message.status)
+                    return "status: enum value expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates an AgentStateRootProvisioningResponse message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.AgentStateRootProvisioningResponse
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.AgentStateRootProvisioningResponse} AgentStateRootProvisioningResponse
+         */
+        AgentStateRootProvisioningResponse.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.AgentStateRootProvisioningResponse)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.AgentStateRootProvisioningResponse: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.AgentStateRootProvisioningResponse();
+            switch (object.status) {
+            case "STATUS_UNSPECIFIED":
+            case 0:
+                message.status = 0;
+                break;
+            case "STATUS_STORED":
+            case 2:
+                message.status = 2;
+                break;
+            case "STATUS_INVALID_REQUEST":
+            case 3:
+                message.status = 3;
+                break;
+            case "STATUS_AUTH_REQUIRED":
+            case 4:
+                message.status = 4;
+                break;
+            case "STATUS_INVALID_PROOF":
+            case 6:
+                message.status = 6;
+                break;
+            case "STATUS_NO_CLUSTER":
+            case 8:
+                message.status = 8;
+                break;
+            case "STATUS_CONFLICT":
+            case 9:
+                message.status = 9;
+                break;
+            case "STATUS_RETRY":
+            case 10:
+                message.status = 10;
+                break;
+            default:
+                if (typeof object.status === "number" && (object.status | 0) === object.status)
+                    message.status = object.status;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an AgentStateRootProvisioningResponse message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.AgentStateRootProvisioningResponse
+         * @static
+         * @param {waproto.AgentStateRootProvisioningResponse} message AgentStateRootProvisioningResponse
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        AgentStateRootProvisioningResponse.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.status != null && $Object.hasOwnProperty.call(message, "status"))
+                object.status = options.enums === $String ? $root.waproto.AgentStateRootProvisioningResponse.Status[message.status] === $undefined ? message.status : $root.waproto.AgentStateRootProvisioningResponse.Status[message.status] : message.status;
+            return object;
+        };
+
+        /**
+         * Converts this AgentStateRootProvisioningResponse to JSON.
+         * @function toJSON
+         * @memberof waproto.AgentStateRootProvisioningResponse
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        AgentStateRootProvisioningResponse.prototype.toJSON = function() {
+            return AgentStateRootProvisioningResponse.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for AgentStateRootProvisioningResponse
+         * @function getTypeUrl
+         * @memberof waproto.AgentStateRootProvisioningResponse
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        AgentStateRootProvisioningResponse.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.AgentStateRootProvisioningResponse";
+        };
+
+        /**
+         * Status enum.
+         * @name waproto.AgentStateRootProvisioningResponse.Status
+         * @enum {number}
+         * @property {number} STATUS_UNSPECIFIED=0 STATUS_UNSPECIFIED value
+         * @property {number} STATUS_STORED=2 STATUS_STORED value
+         * @property {number} STATUS_INVALID_REQUEST=3 STATUS_INVALID_REQUEST value
+         * @property {number} STATUS_AUTH_REQUIRED=4 STATUS_AUTH_REQUIRED value
+         * @property {number} STATUS_INVALID_PROOF=6 STATUS_INVALID_PROOF value
+         * @property {number} STATUS_NO_CLUSTER=8 STATUS_NO_CLUSTER value
+         * @property {number} STATUS_CONFLICT=9 STATUS_CONFLICT value
+         * @property {number} STATUS_RETRY=10 STATUS_RETRY value
+         */
+        AgentStateRootProvisioningResponse.Status = (function() {
+            var valuesById = $Object.create(null), values = $Object.create(valuesById);
+            values[valuesById[0] = "STATUS_UNSPECIFIED"] = 0;
+            values[valuesById[2] = "STATUS_STORED"] = 2;
+            values[valuesById[3] = "STATUS_INVALID_REQUEST"] = 3;
+            values[valuesById[4] = "STATUS_AUTH_REQUIRED"] = 4;
+            values[valuesById[6] = "STATUS_INVALID_PROOF"] = 6;
+            values[valuesById[8] = "STATUS_NO_CLUSTER"] = 8;
+            values[valuesById[9] = "STATUS_CONFLICT"] = 9;
+            values[valuesById[10] = "STATUS_RETRY"] = 10;
+            return values;
+        })();
+
+        return AgentStateRootProvisioningResponse;
+    })();
+
     waproto.AggregationData = (function() {
 
         /**
@@ -37153,6 +37820,7 @@ $root.waproto = (function() {
          * @property {boolean|null} [responseStoppedByUser] BotMetadata responseStoppedByUser
          * @property {waproto.BotInterjectionMetadata.$Properties|null} [interjectionMetadata] BotMetadata interjectionMetadata
          * @property {waproto.BotResponsePartMetadata.$Properties|null} [responsePartMetadata] BotMetadata responsePartMetadata
+         * @property {waproto.BotPromptTemplateMetadata.$Properties|null} [promptTemplateMetadata] BotMetadata promptTemplateMetadata
          * @property {Uint8Array|null} [internalMetadata] BotMetadata internalMetadata
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
@@ -37546,6 +38214,14 @@ $root.waproto = (function() {
         BotMetadata.prototype.responsePartMetadata = null;
 
         /**
+         * BotMetadata promptTemplateMetadata.
+         * @member {waproto.BotPromptTemplateMetadata.$Properties|null|undefined} promptTemplateMetadata
+         * @memberof waproto.BotMetadata
+         * @instance
+         */
+        BotMetadata.prototype.promptTemplateMetadata = null;
+
+        /**
          * BotMetadata internalMetadata.
          * @member {Uint8Array|null|undefined} internalMetadata
          * @memberof waproto.BotMetadata
@@ -37827,6 +38503,12 @@ $root.waproto = (function() {
         });
 
         // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(BotMetadata.prototype, "_promptTemplateMetadata", {
+            get: $util.oneOfGetter($oneOfFields = ["promptTemplateMetadata"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
         $Object.defineProperty(BotMetadata.prototype, "_internalMetadata", {
             get: $util.oneOfGetter($oneOfFields = ["internalMetadata"]),
             set: $util.oneOfSetter($oneOfFields)
@@ -37954,6 +38636,8 @@ $root.waproto = (function() {
                 $root.waproto.BotInterjectionMetadata.encode(message.interjectionMetadata, writer.uint32(/* id 45, wireType 2 =*/362).fork(), _depth + 1).ldelim();
             if (message.responsePartMetadata != null && $Object.hasOwnProperty.call(message, "responsePartMetadata"))
                 $root.waproto.BotResponsePartMetadata.encode(message.responsePartMetadata, writer.uint32(/* id 46, wireType 2 =*/370).fork(), _depth + 1).ldelim();
+            if (message.promptTemplateMetadata != null && $Object.hasOwnProperty.call(message, "promptTemplateMetadata"))
+                $root.waproto.BotPromptTemplateMetadata.encode(message.promptTemplateMetadata, writer.uint32(/* id 47, wireType 2 =*/378).fork(), _depth + 1).ldelim();
             if (message.internalMetadata != null && $Object.hasOwnProperty.call(message, "internalMetadata"))
                 writer.uint32(/* id 999, wireType 2 =*/7994).bytes(message.internalMetadata);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
@@ -38326,6 +39010,13 @@ $root.waproto = (function() {
                             break;
                         message.responsePartMetadata = $root.waproto.BotResponsePartMetadata.decode(reader, reader.size(), $undefined, _depth + 1, message.responsePartMetadata);
                         message._responsePartMetadata = "responsePartMetadata";
+                        continue;
+                    }
+                case 47: {
+                        if (wireType !== 2)
+                            break;
+                        message.promptTemplateMetadata = $root.waproto.BotPromptTemplateMetadata.decode(reader, reader.size(), $undefined, _depth + 1, message.promptTemplateMetadata);
+                        message._promptTemplateMetadata = "promptTemplateMetadata";
                         continue;
                     }
                 case 999: {
@@ -38720,6 +39411,14 @@ $root.waproto = (function() {
                         return "responsePartMetadata." + error;
                 }
             }
+            if (message.promptTemplateMetadata != null && $Object.hasOwnProperty.call(message, "promptTemplateMetadata")) {
+                properties._promptTemplateMetadata = 1;
+                {
+                    var error = $root.waproto.BotPromptTemplateMetadata.verify(message.promptTemplateMetadata, _depth + 1);
+                    if (error)
+                        return "promptTemplateMetadata." + error;
+                }
+            }
             if (message.internalMetadata != null && $Object.hasOwnProperty.call(message, "internalMetadata")) {
                 properties._internalMetadata = 1;
                 if (!(message.internalMetadata && typeof message.internalMetadata.length === "number" || $util.isString(message.internalMetadata)))
@@ -38950,6 +39649,11 @@ $root.waproto = (function() {
                     throw $TypeError(".waproto.BotMetadata.responsePartMetadata: object expected");
                 message.responsePartMetadata = $root.waproto.BotResponsePartMetadata.fromObject(object.responsePartMetadata, _depth + 1);
             }
+            if (object.promptTemplateMetadata != null) {
+                if (!$util.isObject(object.promptTemplateMetadata))
+                    throw $TypeError(".waproto.BotMetadata.promptTemplateMetadata: object expected");
+                message.promptTemplateMetadata = $root.waproto.BotPromptTemplateMetadata.fromObject(object.promptTemplateMetadata, _depth + 1);
+            }
             if (object.internalMetadata != null)
                 if (typeof object.internalMetadata === "string")
                     $util.base64.decode(object.internalMetadata, message.internalMetadata = $util.newBuffer($util.base64.length(object.internalMetadata)), 0);
@@ -39065,6 +39769,8 @@ $root.waproto = (function() {
                 object.interjectionMetadata = $root.waproto.BotInterjectionMetadata.toObject(message.interjectionMetadata, options, _depth + 1);
             if (message.responsePartMetadata != null && $Object.hasOwnProperty.call(message, "responsePartMetadata"))
                 object.responsePartMetadata = $root.waproto.BotResponsePartMetadata.toObject(message.responsePartMetadata, options, _depth + 1);
+            if (message.promptTemplateMetadata != null && $Object.hasOwnProperty.call(message, "promptTemplateMetadata"))
+                object.promptTemplateMetadata = $root.waproto.BotPromptTemplateMetadata.toObject(message.promptTemplateMetadata, options, _depth + 1);
             if (message.internalMetadata != null && $Object.hasOwnProperty.call(message, "internalMetadata"))
                 object.internalMetadata = options.bytes === $String ? $util.base64.encode(message.internalMetadata, 0, message.internalMetadata.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.internalMetadata) : message.internalMetadata;
             return object;
@@ -44373,6 +45079,288 @@ $root.waproto = (function() {
         };
 
         return BotPromptSuggestions;
+    })();
+
+    waproto.BotPromptTemplateMetadata = (function() {
+
+        /**
+         * Properties of a BotPromptTemplateMetadata.
+         * @typedef {Object} waproto.BotPromptTemplateMetadata.$Properties
+         * @property {string|null} [promptKey] BotPromptTemplateMetadata promptKey
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a BotPromptTemplateMetadata.
+         * @memberof waproto
+         * @interface IBotPromptTemplateMetadata
+         * @augments waproto.BotPromptTemplateMetadata.$Properties
+         * @deprecated Use waproto.BotPromptTemplateMetadata.$Properties instead.
+         */
+
+        /**
+         * Shape of a BotPromptTemplateMetadata.
+         * @typedef {waproto.BotPromptTemplateMetadata.$Properties} waproto.BotPromptTemplateMetadata.$Shape
+         */
+
+        /**
+         * Constructs a new BotPromptTemplateMetadata.
+         * @memberof waproto
+         * @classdesc Represents a BotPromptTemplateMetadata.
+         * @constructor
+         * @param {waproto.BotPromptTemplateMetadata.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var BotPromptTemplateMetadata = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * BotPromptTemplateMetadata promptKey.
+         * @member {string|null|undefined} promptKey
+         * @memberof waproto.BotPromptTemplateMetadata
+         * @instance
+         */
+        BotPromptTemplateMetadata.prototype.promptKey = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(BotPromptTemplateMetadata.prototype, "_promptKey", {
+            get: $util.oneOfGetter($oneOfFields = ["promptKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new BotPromptTemplateMetadata instance using the specified properties.
+         * @function create
+         * @memberof waproto.BotPromptTemplateMetadata
+         * @static
+         * @param {waproto.BotPromptTemplateMetadata.$Properties=} [properties] Properties to set
+         * @returns {waproto.BotPromptTemplateMetadata} BotPromptTemplateMetadata instance
+         * @type {{
+         *   (properties: waproto.BotPromptTemplateMetadata.$Shape): waproto.BotPromptTemplateMetadata & waproto.BotPromptTemplateMetadata.$Shape;
+         *   (properties?: waproto.BotPromptTemplateMetadata.$Properties): waproto.BotPromptTemplateMetadata;
+         * }}
+         */
+        BotPromptTemplateMetadata.create = function(properties) {
+            return new BotPromptTemplateMetadata(properties);
+        };
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message. Does not implicitly {@link waproto.BotPromptTemplateMetadata.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.BotPromptTemplateMetadata
+         * @static
+         * @param {waproto.BotPromptTemplateMetadata.$Properties} message BotPromptTemplateMetadata message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        BotPromptTemplateMetadata.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.promptKey != null && $Object.hasOwnProperty.call(message, "promptKey"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.promptKey);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message, length delimited. Does not implicitly {@link waproto.BotPromptTemplateMetadata.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.BotPromptTemplateMetadata
+         * @static
+         * @param {waproto.BotPromptTemplateMetadata.$Properties} message BotPromptTemplateMetadata message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        BotPromptTemplateMetadata.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.BotPromptTemplateMetadata
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.BotPromptTemplateMetadata & waproto.BotPromptTemplateMetadata.$Shape} BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        BotPromptTemplateMetadata.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.BotPromptTemplateMetadata();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.promptKey = reader.stringVerify();
+                        message._promptKey = "promptKey";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.BotPromptTemplateMetadata
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.BotPromptTemplateMetadata & waproto.BotPromptTemplateMetadata.$Shape} BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        BotPromptTemplateMetadata.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a BotPromptTemplateMetadata message.
+         * @function verify
+         * @memberof waproto.BotPromptTemplateMetadata
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        BotPromptTemplateMetadata.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.promptKey != null && $Object.hasOwnProperty.call(message, "promptKey")) {
+                properties._promptKey = 1;
+                if (!$util.isString(message.promptKey))
+                    return "promptKey: string expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a BotPromptTemplateMetadata message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.BotPromptTemplateMetadata
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.BotPromptTemplateMetadata} BotPromptTemplateMetadata
+         */
+        BotPromptTemplateMetadata.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.BotPromptTemplateMetadata)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.BotPromptTemplateMetadata: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.BotPromptTemplateMetadata();
+            if (object.promptKey != null)
+                message.promptKey = $String(object.promptKey);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a BotPromptTemplateMetadata message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.BotPromptTemplateMetadata
+         * @static
+         * @param {waproto.BotPromptTemplateMetadata} message BotPromptTemplateMetadata
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        BotPromptTemplateMetadata.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.promptKey != null && $Object.hasOwnProperty.call(message, "promptKey"))
+                object.promptKey = message.promptKey;
+            return object;
+        };
+
+        /**
+         * Converts this BotPromptTemplateMetadata to JSON.
+         * @function toJSON
+         * @memberof waproto.BotPromptTemplateMetadata
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        BotPromptTemplateMetadata.prototype.toJSON = function() {
+            return BotPromptTemplateMetadata.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for BotPromptTemplateMetadata
+         * @function getTypeUrl
+         * @memberof waproto.BotPromptTemplateMetadata
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        BotPromptTemplateMetadata.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.BotPromptTemplateMetadata";
+        };
+
+        return BotPromptTemplateMetadata;
     })();
 
     waproto.BotPttPromptMetadata = (function() {
@@ -329260,6 +330248,20 @@ $root.waproto = (function() {
         return SyncdVersion;
     })();
 
+    /**
+     * TEEAdmissionRefusalReason enum.
+     * @name waproto.TEEAdmissionRefusalReason
+     * @enum {number}
+     * @property {number} TEE_ADMISSION_REFUSAL_REASON_UNSPECIFIED=0 TEE_ADMISSION_REFUSAL_REASON_UNSPECIFIED value
+     * @property {number} TEE_ADMISSION_REFUSAL_REASON_ROOT_NOT_PROVISIONED=1 TEE_ADMISSION_REFUSAL_REASON_ROOT_NOT_PROVISIONED value
+     */
+    waproto.TEEAdmissionRefusalReason = (function() {
+        var valuesById = $Object.create(null), values = $Object.create(valuesById);
+        values[valuesById[0] = "TEE_ADMISSION_REFUSAL_REASON_UNSPECIFIED"] = 0;
+        values[valuesById[1] = "TEE_ADMISSION_REFUSAL_REASON_ROOT_NOT_PROVISIONED"] = 1;
+        return values;
+    })();
+
     waproto.TEEChatInfo = (function() {
 
         /**
@@ -339709,6 +340711,7 @@ $root.waproto = (function() {
          * @property {waproto.ViolationSignal.$Properties|null} [violationSignal] TEEResponseMetadata violationSignal
          * @property {waproto.TEETelemetry.$Properties|null} [telemetry] TEEResponseMetadata telemetry
          * @property {boolean|null} [isLastChunk] TEEResponseMetadata isLastChunk
+         * @property {waproto.TEEAdmissionRefusalReason|null} [admissionRefusalReason] TEEResponseMetadata admissionRefusalReason
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -339806,6 +340809,14 @@ $root.waproto = (function() {
          */
         TEEResponseMetadata.prototype.isLastChunk = null;
 
+        /**
+         * TEEResponseMetadata admissionRefusalReason.
+         * @member {waproto.TEEAdmissionRefusalReason|null|undefined} admissionRefusalReason
+         * @memberof waproto.TEEResponseMetadata
+         * @instance
+         */
+        TEEResponseMetadata.prototype.admissionRefusalReason = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -339842,6 +340853,12 @@ $root.waproto = (function() {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(TEEResponseMetadata.prototype, "_isLastChunk", {
             get: $util.oneOfGetter($oneOfFields = ["isLastChunk"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TEEResponseMetadata.prototype, "_admissionRefusalReason", {
+            get: $util.oneOfGetter($oneOfFields = ["admissionRefusalReason"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -339895,6 +340912,8 @@ $root.waproto = (function() {
                 $root.waproto.TEETelemetry.encode(message.telemetry, writer.uint32(/* id 7, wireType 2 =*/58).fork(), _depth + 1).ldelim();
             if (message.isLastChunk != null && $Object.hasOwnProperty.call(message, "isLastChunk"))
                 writer.uint32(/* id 8, wireType 0 =*/64).bool(message.isLastChunk);
+            if (message.admissionRefusalReason != null && $Object.hasOwnProperty.call(message, "admissionRefusalReason"))
+                writer.uint32(/* id 9, wireType 0 =*/72).int32(message.admissionRefusalReason);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -340010,6 +341029,13 @@ $root.waproto = (function() {
                         message._isLastChunk = "isLastChunk";
                         continue;
                     }
+                case 9: {
+                        if (wireType !== 0)
+                            break;
+                        message.admissionRefusalReason = reader.int32();
+                        message._admissionRefusalReason = "admissionRefusalReason";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -340113,6 +341139,11 @@ $root.waproto = (function() {
                 properties._isLastChunk = 1;
                 if (typeof message.isLastChunk !== "boolean")
                     return "isLastChunk: boolean expected";
+            }
+            if (message.admissionRefusalReason != null && $Object.hasOwnProperty.call(message, "admissionRefusalReason")) {
+                properties._admissionRefusalReason = 1;
+                if (typeof message.admissionRefusalReason !== "number" || (message.admissionRefusalReason | 0) !== message.admissionRefusalReason)
+                    return "admissionRefusalReason: enum value expected";
             }
             return null;
         };
@@ -340227,6 +341258,19 @@ $root.waproto = (function() {
             }
             if (object.isLastChunk != null)
                 message.isLastChunk = $Boolean(object.isLastChunk);
+            switch (object.admissionRefusalReason) {
+            case "TEE_ADMISSION_REFUSAL_REASON_UNSPECIFIED":
+            case 0:
+                message.admissionRefusalReason = 0;
+                break;
+            case "TEE_ADMISSION_REFUSAL_REASON_ROOT_NOT_PROVISIONED":
+            case 1:
+                message.admissionRefusalReason = 1;
+                break;
+            default:
+                if (typeof object.admissionRefusalReason === "number" && (object.admissionRefusalReason | 0) === object.admissionRefusalReason)
+                    message.admissionRefusalReason = object.admissionRefusalReason;
+            }
             return message;
         };
 
@@ -340273,6 +341317,8 @@ $root.waproto = (function() {
                 object.telemetry = $root.waproto.TEETelemetry.toObject(message.telemetry, options, _depth + 1);
             if (message.isLastChunk != null && $Object.hasOwnProperty.call(message, "isLastChunk"))
                 object.isLastChunk = message.isLastChunk;
+            if (message.admissionRefusalReason != null && $Object.hasOwnProperty.call(message, "admissionRefusalReason"))
+                object.admissionRefusalReason = options.enums === $String ? $root.waproto.TEEAdmissionRefusalReason[message.admissionRefusalReason] === $undefined ? message.admissionRefusalReason : $root.waproto.TEEAdmissionRefusalReason[message.admissionRefusalReason] : message.admissionRefusalReason;
             return object;
         };
 
@@ -350240,6 +351286,7 @@ $root.waproto = (function() {
          * @property {waproto.TEELabyrinthReadBundle.$Properties|null} [labyrinthReadBundle] UserDataAccessProvisioningRequest labyrinthReadBundle
          * @property {Uint8Array|null} [userRootKey] UserDataAccessProvisioningRequest userRootKey
          * @property {waproto.IdentityToken.$Properties|null} [identityToken] UserDataAccessProvisioningRequest identityToken
+         * @property {waproto.AgentStateRootProvisioningRequest.$Properties|null} [agentStateRootEnrollment] UserDataAccessProvisioningRequest agentStateRootEnrollment
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -350303,6 +351350,14 @@ $root.waproto = (function() {
          */
         UserDataAccessProvisioningRequest.prototype.identityToken = null;
 
+        /**
+         * UserDataAccessProvisioningRequest agentStateRootEnrollment.
+         * @member {waproto.AgentStateRootProvisioningRequest.$Properties|null|undefined} agentStateRootEnrollment
+         * @memberof waproto.UserDataAccessProvisioningRequest
+         * @instance
+         */
+        UserDataAccessProvisioningRequest.prototype.agentStateRootEnrollment = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -350327,6 +351382,12 @@ $root.waproto = (function() {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(UserDataAccessProvisioningRequest.prototype, "_identityToken", {
             get: $util.oneOfGetter($oneOfFields = ["identityToken"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(UserDataAccessProvisioningRequest.prototype, "_agentStateRootEnrollment", {
+            get: $util.oneOfGetter($oneOfFields = ["agentStateRootEnrollment"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -350370,6 +351431,8 @@ $root.waproto = (function() {
                 writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.userRootKey);
             if (message.identityToken != null && $Object.hasOwnProperty.call(message, "identityToken"))
                 $root.waproto.IdentityToken.encode(message.identityToken, writer.uint32(/* id 4, wireType 2 =*/34).fork(), _depth + 1).ldelim();
+            if (message.agentStateRootEnrollment != null && $Object.hasOwnProperty.call(message, "agentStateRootEnrollment"))
+                $root.waproto.AgentStateRootProvisioningRequest.encode(message.agentStateRootEnrollment, writer.uint32(/* id 5, wireType 2 =*/42).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -350455,6 +351518,13 @@ $root.waproto = (function() {
                         message._identityToken = "identityToken";
                         continue;
                     }
+                case 5: {
+                        if (wireType !== 2)
+                            break;
+                        message.agentStateRootEnrollment = $root.waproto.AgentStateRootProvisioningRequest.decode(reader, reader.size(), $undefined, _depth + 1, message.agentStateRootEnrollment);
+                        message._agentStateRootEnrollment = "agentStateRootEnrollment";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -350530,6 +351600,14 @@ $root.waproto = (function() {
                         return "identityToken." + error;
                 }
             }
+            if (message.agentStateRootEnrollment != null && $Object.hasOwnProperty.call(message, "agentStateRootEnrollment")) {
+                properties._agentStateRootEnrollment = 1;
+                {
+                    var error = $root.waproto.AgentStateRootProvisioningRequest.verify(message.agentStateRootEnrollment, _depth + 1);
+                    if (error)
+                        return "agentStateRootEnrollment." + error;
+                }
+            }
             return null;
         };
 
@@ -350568,6 +351646,11 @@ $root.waproto = (function() {
                     throw $TypeError(".waproto.UserDataAccessProvisioningRequest.identityToken: object expected");
                 message.identityToken = $root.waproto.IdentityToken.fromObject(object.identityToken, _depth + 1);
             }
+            if (object.agentStateRootEnrollment != null) {
+                if (!$util.isObject(object.agentStateRootEnrollment))
+                    throw $TypeError(".waproto.UserDataAccessProvisioningRequest.agentStateRootEnrollment: object expected");
+                message.agentStateRootEnrollment = $root.waproto.AgentStateRootProvisioningRequest.fromObject(object.agentStateRootEnrollment, _depth + 1);
+            }
             return message;
         };
 
@@ -350596,6 +351679,8 @@ $root.waproto = (function() {
                 object.userRootKey = options.bytes === $String ? $util.base64.encode(message.userRootKey, 0, message.userRootKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.userRootKey) : message.userRootKey;
             if (message.identityToken != null && $Object.hasOwnProperty.call(message, "identityToken"))
                 object.identityToken = $root.waproto.IdentityToken.toObject(message.identityToken, options, _depth + 1);
+            if (message.agentStateRootEnrollment != null && $Object.hasOwnProperty.call(message, "agentStateRootEnrollment"))
+                object.agentStateRootEnrollment = $root.waproto.AgentStateRootProvisioningRequest.toObject(message.agentStateRootEnrollment, options, _depth + 1);
             return object;
         };
 
@@ -350633,6 +351718,7 @@ $root.waproto = (function() {
          * Properties of a UserDataAccessProvisioningResponse.
          * @typedef {Object} waproto.UserDataAccessProvisioningResponse.$Properties
          * @property {waproto.UserDataAccessProvisioningResponse.Status|null} [status] UserDataAccessProvisioningResponse status
+         * @property {waproto.AgentStateRootProvisioningResponse.$Properties|null} [agentStateRootEnrollment] UserDataAccessProvisioningResponse agentStateRootEnrollment
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -350672,12 +351758,26 @@ $root.waproto = (function() {
          */
         UserDataAccessProvisioningResponse.prototype.status = null;
 
+        /**
+         * UserDataAccessProvisioningResponse agentStateRootEnrollment.
+         * @member {waproto.AgentStateRootProvisioningResponse.$Properties|null|undefined} agentStateRootEnrollment
+         * @memberof waproto.UserDataAccessProvisioningResponse
+         * @instance
+         */
+        UserDataAccessProvisioningResponse.prototype.agentStateRootEnrollment = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(UserDataAccessProvisioningResponse.prototype, "_status", {
             get: $util.oneOfGetter($oneOfFields = ["status"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(UserDataAccessProvisioningResponse.prototype, "_agentStateRootEnrollment", {
+            get: $util.oneOfGetter($oneOfFields = ["agentStateRootEnrollment"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -350715,6 +351815,8 @@ $root.waproto = (function() {
                 throw $Error("max depth exceeded");
             if (message.status != null && $Object.hasOwnProperty.call(message, "status"))
                 writer.uint32(/* id 1, wireType 0 =*/8).int32(message.status);
+            if (message.agentStateRootEnrollment != null && $Object.hasOwnProperty.call(message, "agentStateRootEnrollment"))
+                $root.waproto.AgentStateRootProvisioningResponse.encode(message.agentStateRootEnrollment, writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -350779,6 +351881,13 @@ $root.waproto = (function() {
                         message._status = "status";
                         continue;
                     }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.agentStateRootEnrollment = $root.waproto.AgentStateRootProvisioningResponse.decode(reader, reader.size(), $undefined, _depth + 1, message.agentStateRootEnrollment);
+                        message._agentStateRootEnrollment = "agentStateRootEnrollment";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -350833,6 +351942,14 @@ $root.waproto = (function() {
                 if (typeof message.status !== "number" || (message.status | 0) !== message.status)
                     return "status: enum value expected";
             }
+            if (message.agentStateRootEnrollment != null && $Object.hasOwnProperty.call(message, "agentStateRootEnrollment")) {
+                properties._agentStateRootEnrollment = 1;
+                {
+                    var error = $root.waproto.AgentStateRootProvisioningResponse.verify(message.agentStateRootEnrollment, _depth + 1);
+                    if (error)
+                        return "agentStateRootEnrollment." + error;
+                }
+            }
             return null;
         };
 
@@ -350879,6 +351996,11 @@ $root.waproto = (function() {
                 if (typeof object.status === "number" && (object.status | 0) === object.status)
                     message.status = object.status;
             }
+            if (object.agentStateRootEnrollment != null) {
+                if (!$util.isObject(object.agentStateRootEnrollment))
+                    throw $TypeError(".waproto.UserDataAccessProvisioningResponse.agentStateRootEnrollment: object expected");
+                message.agentStateRootEnrollment = $root.waproto.AgentStateRootProvisioningResponse.fromObject(object.agentStateRootEnrollment, _depth + 1);
+            }
             return message;
         };
 
@@ -350901,6 +352023,8 @@ $root.waproto = (function() {
             var object = {};
             if (message.status != null && $Object.hasOwnProperty.call(message, "status"))
                 object.status = options.enums === $String ? $root.waproto.UserDataAccessProvisioningResponse.Status[message.status] === $undefined ? message.status : $root.waproto.UserDataAccessProvisioningResponse.Status[message.status] : message.status;
+            if (message.agentStateRootEnrollment != null && $Object.hasOwnProperty.call(message, "agentStateRootEnrollment"))
+                object.agentStateRootEnrollment = $root.waproto.AgentStateRootProvisioningResponse.toObject(message.agentStateRootEnrollment, options, _depth + 1);
             return object;
         };
 

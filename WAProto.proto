@@ -1,7 +1,7 @@
 syntax = "proto3";
 package waproto;
 
-/// WhatsApp Version: 2.3000.1058888057
+/// WhatsApp Version: 2.3000.1059074161
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -414,6 +414,25 @@ enum AgeStatus {
     AGE_OVER_18 = 1;
     AGE_UNDER_18 = 2;
 }
+message AgentStateRootProvisioningRequest {
+    optional bytes agentStateRootKey = 1;
+    optional IdentityToken identityToken = 2;
+}
+
+message AgentStateRootProvisioningResponse {
+    optional Status status = 1;
+    enum Status {
+        STATUS_UNSPECIFIED = 0;
+        STATUS_STORED = 2;
+        STATUS_INVALID_REQUEST = 3;
+        STATUS_AUTH_REQUIRED = 4;
+        STATUS_INVALID_PROOF = 6;
+        STATUS_NO_CLUSTER = 8;
+        STATUS_CONFLICT = 9;
+        STATUS_RETRY = 10;
+    }
+}
+
 message AggregationData {
     optional bytes key = 1;
     optional int32 value = 2;
@@ -930,6 +949,7 @@ message BotMetadata {
     optional bool responseStoppedByUser = 44;
     optional BotInterjectionMetadata interjectionMetadata = 45;
     optional BotResponsePartMetadata responsePartMetadata = 46;
+    optional BotPromptTemplateMetadata promptTemplateMetadata = 47;
     optional bytes internalMetadata = 999;
 }
 
@@ -1121,6 +1141,10 @@ message BotPromptSuggestion {
 
 message BotPromptSuggestions {
     repeated BotPromptSuggestion suggestions = 1;
+}
+
+message BotPromptTemplateMetadata {
+    optional string promptKey = 1;
 }
 
 message BotPttPromptMetadata {
@@ -7771,6 +7795,10 @@ message SyncdVersion {
     optional uint64 version = 1;
 }
 
+enum TEEAdmissionRefusalReason {
+    TEE_ADMISSION_REFUSAL_REASON_UNSPECIFIED = 0;
+    TEE_ADMISSION_REFUSAL_REASON_ROOT_NOT_PROVISIONED = 1;
+}
 message TEEChatInfo {
     optional string description = 1;
     repeated TEEChatParticipantInfo participants = 2;
@@ -8017,6 +8045,7 @@ message TEEResponseMetadata {
     optional ViolationSignal violationSignal = 6;
     optional TEETelemetry telemetry = 7;
     optional bool isLastChunk = 8;
+    optional TEEAdmissionRefusalReason admissionRefusalReason = 9;
 }
 
 enum TEEResponseStatus {
@@ -8222,10 +8251,12 @@ message UserDataAccessProvisioningRequest {
     optional TEELabyrinthReadBundle labyrinthReadBundle = 2;
     optional bytes userRootKey = 3;
     optional IdentityToken identityToken = 4;
+    optional AgentStateRootProvisioningRequest agentStateRootEnrollment = 5;
 }
 
 message UserDataAccessProvisioningResponse {
     optional Status status = 1;
+    optional AgentStateRootProvisioningResponse agentStateRootEnrollment = 2;
     enum Status {
         STATUS_UNKNOWN = 0;
         STORED = 1;
