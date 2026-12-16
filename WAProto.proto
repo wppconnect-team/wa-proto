@@ -1,7 +1,7 @@
 syntax = "proto3";
 package waproto;
 
-/// WhatsApp Version: 2.3000.1059265014
+/// WhatsApp Version: 2.3000.1059353698
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -5852,6 +5852,7 @@ enum MutationProps {
     BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102;
     TEE_CLUSTER_ASSIGNMENT_ACTION = 103;
     CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104;
+    LABEL_SCHEDULE_ACTION = 105;
     SHARE_OWN_PN = 10001;
     BUSINESS_BROADCAST_ACTION = 10002;
     AI_THREAD_DELETE_ACTION = 10003;
@@ -6934,6 +6935,7 @@ message SyncActionValue {
     optional BusinessFolderChatPreferenceAction businessFolderChatPreferenceAction = 102;
     optional TeeClusterAssignmentAction teeClusterAssignmentAction = 103;
     optional ChannelsFolderChatPreferenceAction channelsFolderChatPreferenceAction = 104;
+    optional LabelScheduleAction labelScheduleAction = 105;
     message AgentAction {
         optional string name = 1;
         optional int32 deviceId = 2;
@@ -7256,6 +7258,21 @@ message SyncActionValue {
     
     message LabelReorderingAction {
         repeated int32 sortedLabelIds = 1;
+    }
+    
+    message LabelScheduleAction {
+        optional bool notificationScheduleEnabled = 1;
+        repeated ScheduleWindow windows = 2;
+        optional bool muteOutside = 3;
+        optional bool hideOutside = 4;
+        optional int64 unmutedUntilMs = 5;
+        optional int64 unhiddenUntilMs = 6;
+        message ScheduleWindow {
+            optional int32 days = 1;
+            optional int32 startMinutes = 2;
+            optional int32 endMinutes = 3;
+        }
+        
     }
     
     message LabelSublistAction {
