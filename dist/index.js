@@ -27988,6 +27988,10 @@ $root.waproto = (function() {
                     case 99:
                         message.capabilities[message.capabilities.length] = 99;
                         break;
+                    case "AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED":
+                    case 100:
+                        message.capabilities[message.capabilities.length] = 100;
+                        break;
                     default:
                         if (typeof object.capabilities[i] === "number" && (object.capabilities[i] | 0) === object.capabilities[i])
                             message.capabilities[message.capabilities.length] = object.capabilities[i];
@@ -28152,6 +28156,7 @@ $root.waproto = (function() {
          * @property {number} RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING=97 RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING value
          * @property {number} AI_MUSE_WALLET_SETUP_UR_ENABLED=98 AI_MUSE_WALLET_SETUP_UR_ENABLED value
          * @property {number} AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED=99 AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED value
+         * @property {number} AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED=100 AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED value
          */
         BotCapabilityMetadata.BotCapabilityType = (function() {
             var valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -28255,6 +28260,7 @@ $root.waproto = (function() {
             values[valuesById[97] = "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING"] = 97;
             values[valuesById[98] = "AI_MUSE_WALLET_SETUP_UR_ENABLED"] = 98;
             values[valuesById[99] = "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED"] = 99;
+            values[valuesById[100] = "AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED"] = 100;
             return values;
         })();
 

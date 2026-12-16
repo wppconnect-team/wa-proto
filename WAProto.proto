@@ -1,7 +1,7 @@
 syntax = "proto3";
 package waproto;
 
-/// WhatsApp Version: 2.3000.1059353698
+/// WhatsApp Version: 2.3000.1059381131
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -690,6 +690,7 @@ message BotCapabilityMetadata {
         RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97;
         AI_MUSE_WALLET_SETUP_UR_ENABLED = 98;
         AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED = 99;
+        AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED = 100;
     }
 }
 

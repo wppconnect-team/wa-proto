@@ -10162,7 +10162,10 @@ export namespace waproto {
             AI_MUSE_WALLET_SETUP_UR_ENABLED = 98,
 
             /** AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED value */
-            AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED = 99
+            AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED = 99,
+
+            /** AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED value */
+            AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED = 100
         }
     }
 
