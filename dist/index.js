@@ -96447,6 +96447,7 @@ $root.waproto = (function() {
              * @property {boolean|null} [effectiveMigrated] NewsletterChatsMigration effectiveMigrated
              * @property {number|Long|null} [countdownEndsAt] NewsletterChatsMigration countdownEndsAt
              * @property {boolean|null} [rolledBack] NewsletterChatsMigration rolledBack
+             * @property {boolean|null} [channelsFolder] NewsletterChatsMigration channelsFolder
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -96502,6 +96503,14 @@ $root.waproto = (function() {
              */
             NewsletterChatsMigration.prototype.rolledBack = null;
 
+            /**
+             * NewsletterChatsMigration channelsFolder.
+             * @member {boolean|null|undefined} channelsFolder
+             * @memberof waproto.DeviceCapabilities.NewsletterChatsMigration
+             * @instance
+             */
+            NewsletterChatsMigration.prototype.channelsFolder = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -96520,6 +96529,12 @@ $root.waproto = (function() {
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(NewsletterChatsMigration.prototype, "_rolledBack", {
                 get: $util.oneOfGetter($oneOfFields = ["rolledBack"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(NewsletterChatsMigration.prototype, "_channelsFolder", {
+                get: $util.oneOfGetter($oneOfFields = ["channelsFolder"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -96561,6 +96576,8 @@ $root.waproto = (function() {
                     writer.uint32(/* id 2, wireType 0 =*/16).int64(message.countdownEndsAt);
                 if (message.rolledBack != null && $Object.hasOwnProperty.call(message, "rolledBack"))
                     writer.uint32(/* id 3, wireType 0 =*/24).bool(message.rolledBack);
+                if (message.channelsFolder != null && $Object.hasOwnProperty.call(message, "channelsFolder"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).bool(message.channelsFolder);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -96639,6 +96656,13 @@ $root.waproto = (function() {
                             message._rolledBack = "rolledBack";
                             continue;
                         }
+                    case 4: {
+                            if (wireType !== 0)
+                                break;
+                            message.channelsFolder = reader.bool();
+                            message._channelsFolder = "channelsFolder";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -96703,6 +96727,11 @@ $root.waproto = (function() {
                     if (typeof message.rolledBack !== "boolean")
                         return "rolledBack: boolean expected";
                 }
+                if (message.channelsFolder != null && $Object.hasOwnProperty.call(message, "channelsFolder")) {
+                    properties._channelsFolder = 1;
+                    if (typeof message.channelsFolder !== "boolean")
+                        return "channelsFolder: boolean expected";
+                }
                 return null;
             };
 
@@ -96737,6 +96766,8 @@ $root.waproto = (function() {
                         message.countdownEndsAt = new $util.LongBits(object.countdownEndsAt.low >>> 0, object.countdownEndsAt.high >>> 0).toNumber();
                 if (object.rolledBack != null)
                     message.rolledBack = $Boolean(object.rolledBack);
+                if (object.channelsFolder != null)
+                    message.channelsFolder = $Boolean(object.channelsFolder);
                 return message;
             };
 
@@ -96768,6 +96799,8 @@ $root.waproto = (function() {
                         object.countdownEndsAt = options.longs === $String ? $util.Long.prototype.toString.call(message.countdownEndsAt) : options.longs === $Number ? new $util.LongBits(message.countdownEndsAt.low >>> 0, message.countdownEndsAt.high >>> 0).toNumber() : message.countdownEndsAt;
                 if (message.rolledBack != null && $Object.hasOwnProperty.call(message, "rolledBack"))
                     object.rolledBack = message.rolledBack;
+                if (message.channelsFolder != null && $Object.hasOwnProperty.call(message, "channelsFolder"))
+                    object.channelsFolder = message.channelsFolder;
                 return object;
             };
 
@@ -137642,1682 +137675,6 @@ $root.waproto = (function() {
         };
 
         return MediaDomainInfo;
-    })();
-
-    waproto.MediaEntry = (function() {
-
-        /**
-         * Properties of a MediaEntry.
-         * @typedef {Object} waproto.MediaEntry.$Properties
-         * @property {Uint8Array|null} [fileSha256] MediaEntry fileSha256
-         * @property {Uint8Array|null} [mediaKey] MediaEntry mediaKey
-         * @property {Uint8Array|null} [fileEncSha256] MediaEntry fileEncSha256
-         * @property {string|null} [directPath] MediaEntry directPath
-         * @property {number|Long|null} [mediaKeyTimestamp] MediaEntry mediaKeyTimestamp
-         * @property {string|null} [serverMediaType] MediaEntry serverMediaType
-         * @property {Uint8Array|null} [uploadToken] MediaEntry uploadToken
-         * @property {Uint8Array|null} [validatedTimestamp] MediaEntry validatedTimestamp
-         * @property {Uint8Array|null} [sidecar] MediaEntry sidecar
-         * @property {string|null} [objectId] MediaEntry objectId
-         * @property {string|null} [fbid] MediaEntry fbid
-         * @property {waproto.MediaEntry.DownloadableThumbnail.$Properties|null} [downloadableThumbnail] MediaEntry downloadableThumbnail
-         * @property {string|null} [handle] MediaEntry handle
-         * @property {string|null} [filename] MediaEntry filename
-         * @property {waproto.MediaEntry.ProgressiveJpegDetails.$Properties|null} [progressiveJpegDetails] MediaEntry progressiveJpegDetails
-         * @property {number|Long|null} [size] MediaEntry size
-         * @property {number|Long|null} [lastDownloadAttemptTimestamp] MediaEntry lastDownloadAttemptTimestamp
-         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
-         */
-
-        /**
-         * Properties of a MediaEntry.
-         * @memberof waproto
-         * @interface IMediaEntry
-         * @augments waproto.MediaEntry.$Properties
-         * @deprecated Use waproto.MediaEntry.$Properties instead.
-         */
-
-        /**
-         * Shape of a MediaEntry.
-         * @typedef {waproto.MediaEntry.$Properties} waproto.MediaEntry.$Shape
-         */
-
-        /**
-         * Constructs a new MediaEntry.
-         * @memberof waproto
-         * @classdesc Represents a MediaEntry.
-         * @constructor
-         * @param {waproto.MediaEntry.$Properties=} [properties] Properties to set
-         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
-         */
-        var MediaEntry = function (properties) {
-            if (properties)
-                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
-                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
-                        this[keys[i]] = properties[keys[i]];
-        };
-
-        /**
-         * MediaEntry fileSha256.
-         * @member {Uint8Array|null|undefined} fileSha256
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.fileSha256 = null;
-
-        /**
-         * MediaEntry mediaKey.
-         * @member {Uint8Array|null|undefined} mediaKey
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.mediaKey = null;
-
-        /**
-         * MediaEntry fileEncSha256.
-         * @member {Uint8Array|null|undefined} fileEncSha256
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.fileEncSha256 = null;
-
-        /**
-         * MediaEntry directPath.
-         * @member {string|null|undefined} directPath
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.directPath = null;
-
-        /**
-         * MediaEntry mediaKeyTimestamp.
-         * @member {number|Long|null|undefined} mediaKeyTimestamp
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.mediaKeyTimestamp = null;
-
-        /**
-         * MediaEntry serverMediaType.
-         * @member {string|null|undefined} serverMediaType
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.serverMediaType = null;
-
-        /**
-         * MediaEntry uploadToken.
-         * @member {Uint8Array|null|undefined} uploadToken
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.uploadToken = null;
-
-        /**
-         * MediaEntry validatedTimestamp.
-         * @member {Uint8Array|null|undefined} validatedTimestamp
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.validatedTimestamp = null;
-
-        /**
-         * MediaEntry sidecar.
-         * @member {Uint8Array|null|undefined} sidecar
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.sidecar = null;
-
-        /**
-         * MediaEntry objectId.
-         * @member {string|null|undefined} objectId
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.objectId = null;
-
-        /**
-         * MediaEntry fbid.
-         * @member {string|null|undefined} fbid
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.fbid = null;
-
-        /**
-         * MediaEntry downloadableThumbnail.
-         * @member {waproto.MediaEntry.DownloadableThumbnail.$Properties|null|undefined} downloadableThumbnail
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.downloadableThumbnail = null;
-
-        /**
-         * MediaEntry handle.
-         * @member {string|null|undefined} handle
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.handle = null;
-
-        /**
-         * MediaEntry filename.
-         * @member {string|null|undefined} filename
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.filename = null;
-
-        /**
-         * MediaEntry progressiveJpegDetails.
-         * @member {waproto.MediaEntry.ProgressiveJpegDetails.$Properties|null|undefined} progressiveJpegDetails
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.progressiveJpegDetails = null;
-
-        /**
-         * MediaEntry size.
-         * @member {number|Long|null|undefined} size
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.size = null;
-
-        /**
-         * MediaEntry lastDownloadAttemptTimestamp.
-         * @member {number|Long|null|undefined} lastDownloadAttemptTimestamp
-         * @memberof waproto.MediaEntry
-         * @instance
-         */
-        MediaEntry.prototype.lastDownloadAttemptTimestamp = null;
-
-        // OneOf field names bound to virtual getters and setters
-        var $oneOfFields;
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_fileSha256", {
-            get: $util.oneOfGetter($oneOfFields = ["fileSha256"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_mediaKey", {
-            get: $util.oneOfGetter($oneOfFields = ["mediaKey"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_fileEncSha256", {
-            get: $util.oneOfGetter($oneOfFields = ["fileEncSha256"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_directPath", {
-            get: $util.oneOfGetter($oneOfFields = ["directPath"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_mediaKeyTimestamp", {
-            get: $util.oneOfGetter($oneOfFields = ["mediaKeyTimestamp"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_serverMediaType", {
-            get: $util.oneOfGetter($oneOfFields = ["serverMediaType"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_uploadToken", {
-            get: $util.oneOfGetter($oneOfFields = ["uploadToken"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_validatedTimestamp", {
-            get: $util.oneOfGetter($oneOfFields = ["validatedTimestamp"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_sidecar", {
-            get: $util.oneOfGetter($oneOfFields = ["sidecar"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_objectId", {
-            get: $util.oneOfGetter($oneOfFields = ["objectId"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_fbid", {
-            get: $util.oneOfGetter($oneOfFields = ["fbid"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_downloadableThumbnail", {
-            get: $util.oneOfGetter($oneOfFields = ["downloadableThumbnail"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_handle", {
-            get: $util.oneOfGetter($oneOfFields = ["handle"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_filename", {
-            get: $util.oneOfGetter($oneOfFields = ["filename"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_progressiveJpegDetails", {
-            get: $util.oneOfGetter($oneOfFields = ["progressiveJpegDetails"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_size", {
-            get: $util.oneOfGetter($oneOfFields = ["size"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(MediaEntry.prototype, "_lastDownloadAttemptTimestamp", {
-            get: $util.oneOfGetter($oneOfFields = ["lastDownloadAttemptTimestamp"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        /**
-         * Creates a new MediaEntry instance using the specified properties.
-         * @function create
-         * @memberof waproto.MediaEntry
-         * @static
-         * @param {waproto.MediaEntry.$Properties=} [properties] Properties to set
-         * @returns {waproto.MediaEntry} MediaEntry instance
-         * @type {{
-         *   (properties: waproto.MediaEntry.$Shape): waproto.MediaEntry & waproto.MediaEntry.$Shape;
-         *   (properties?: waproto.MediaEntry.$Properties): waproto.MediaEntry;
-         * }}
-         */
-        MediaEntry.create = function(properties) {
-            return new MediaEntry(properties);
-        };
-
-        /**
-         * Encodes the specified MediaEntry message. Does not implicitly {@link waproto.MediaEntry.verify|verify} messages.
-         * @function encode
-         * @memberof waproto.MediaEntry
-         * @static
-         * @param {waproto.MediaEntry.$Properties} message MediaEntry message or plain object to encode
-         * @param {$protobuf.Writer} [writer] Writer to encode to
-         * @returns {$protobuf.Writer} Writer
-         */
-        MediaEntry.encode = function (message, writer, _depth) {
-            if (!writer)
-                writer = $Writer.create();
-            if (_depth === $undefined)
-                _depth = 0;
-            if (_depth > $util.recursionLimit)
-                throw $Error("max depth exceeded");
-            if (message.fileSha256 != null && $Object.hasOwnProperty.call(message, "fileSha256"))
-                writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.fileSha256);
-            if (message.mediaKey != null && $Object.hasOwnProperty.call(message, "mediaKey"))
-                writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.mediaKey);
-            if (message.fileEncSha256 != null && $Object.hasOwnProperty.call(message, "fileEncSha256"))
-                writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.fileEncSha256);
-            if (message.directPath != null && $Object.hasOwnProperty.call(message, "directPath"))
-                writer.uint32(/* id 4, wireType 2 =*/34).string(message.directPath);
-            if (message.mediaKeyTimestamp != null && $Object.hasOwnProperty.call(message, "mediaKeyTimestamp"))
-                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.mediaKeyTimestamp);
-            if (message.serverMediaType != null && $Object.hasOwnProperty.call(message, "serverMediaType"))
-                writer.uint32(/* id 6, wireType 2 =*/50).string(message.serverMediaType);
-            if (message.uploadToken != null && $Object.hasOwnProperty.call(message, "uploadToken"))
-                writer.uint32(/* id 7, wireType 2 =*/58).bytes(message.uploadToken);
-            if (message.validatedTimestamp != null && $Object.hasOwnProperty.call(message, "validatedTimestamp"))
-                writer.uint32(/* id 8, wireType 2 =*/66).bytes(message.validatedTimestamp);
-            if (message.sidecar != null && $Object.hasOwnProperty.call(message, "sidecar"))
-                writer.uint32(/* id 9, wireType 2 =*/74).bytes(message.sidecar);
-            if (message.objectId != null && $Object.hasOwnProperty.call(message, "objectId"))
-                writer.uint32(/* id 10, wireType 2 =*/82).string(message.objectId);
-            if (message.fbid != null && $Object.hasOwnProperty.call(message, "fbid"))
-                writer.uint32(/* id 11, wireType 2 =*/90).string(message.fbid);
-            if (message.downloadableThumbnail != null && $Object.hasOwnProperty.call(message, "downloadableThumbnail"))
-                $root.waproto.MediaEntry.DownloadableThumbnail.encode(message.downloadableThumbnail, writer.uint32(/* id 12, wireType 2 =*/98).fork(), _depth + 1).ldelim();
-            if (message.handle != null && $Object.hasOwnProperty.call(message, "handle"))
-                writer.uint32(/* id 13, wireType 2 =*/106).string(message.handle);
-            if (message.filename != null && $Object.hasOwnProperty.call(message, "filename"))
-                writer.uint32(/* id 14, wireType 2 =*/114).string(message.filename);
-            if (message.progressiveJpegDetails != null && $Object.hasOwnProperty.call(message, "progressiveJpegDetails"))
-                $root.waproto.MediaEntry.ProgressiveJpegDetails.encode(message.progressiveJpegDetails, writer.uint32(/* id 15, wireType 2 =*/122).fork(), _depth + 1).ldelim();
-            if (message.size != null && $Object.hasOwnProperty.call(message, "size"))
-                writer.uint32(/* id 16, wireType 0 =*/128).int64(message.size);
-            if (message.lastDownloadAttemptTimestamp != null && $Object.hasOwnProperty.call(message, "lastDownloadAttemptTimestamp"))
-                writer.uint32(/* id 17, wireType 0 =*/136).int64(message.lastDownloadAttemptTimestamp);
-            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
-                for (var i = 0; i < message.$unknowns.length; ++i)
-                    writer.raw(message.$unknowns[i]);
-            return writer;
-        };
-
-        /**
-         * Encodes the specified MediaEntry message, length delimited. Does not implicitly {@link waproto.MediaEntry.verify|verify} messages.
-         * @function encodeDelimited
-         * @memberof waproto.MediaEntry
-         * @static
-         * @param {waproto.MediaEntry.$Properties} message MediaEntry message or plain object to encode
-         * @param {$protobuf.Writer} [writer] Writer to encode to
-         * @returns {$protobuf.Writer} Writer
-         */
-        MediaEntry.encodeDelimited = function(message, writer) {
-            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
-        };
-
-        /**
-         * Decodes a MediaEntry message from the specified reader or buffer.
-         * @function decode
-         * @memberof waproto.MediaEntry
-         * @static
-         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-         * @param {number} [length] Message length if known beforehand
-         * @returns {waproto.MediaEntry & waproto.MediaEntry.$Shape} MediaEntry
-         * @throws {Error} If the payload is not a reader or valid buffer
-         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-         */
-        MediaEntry.decode = function (reader, length, _end, _depth, _target) {
-            if (!(reader instanceof $Reader))
-                reader = $Reader.create(reader);
-            if (_depth === $undefined)
-                _depth = 0;
-            if (_depth > $Reader.recursionLimit)
-                throw $Error("max depth exceeded");
-            var end, message;
-            if (length === $undefined)
-                end = reader.len;
-            else {
-                end = reader.pos + length;
-                if (end > reader.len)
-                    throw $RangeError("index out of range");
-                length = reader.len;
-                reader.len = end;
-            }
-            message = _target || new $root.waproto.MediaEntry();
-            while (reader.pos < end) {
-                var start = reader.pos;
-                var tag = reader.tag();
-                if (tag === _end) {
-                    _end = $undefined;
-                    break;
-                }
-                var wireType = tag & 7;
-                switch (tag >>>= 3) {
-                case 1: {
-                        if (wireType !== 2)
-                            break;
-                        message.fileSha256 = reader.bytes();
-                        message._fileSha256 = "fileSha256";
-                        continue;
-                    }
-                case 2: {
-                        if (wireType !== 2)
-                            break;
-                        message.mediaKey = reader.bytes();
-                        message._mediaKey = "mediaKey";
-                        continue;
-                    }
-                case 3: {
-                        if (wireType !== 2)
-                            break;
-                        message.fileEncSha256 = reader.bytes();
-                        message._fileEncSha256 = "fileEncSha256";
-                        continue;
-                    }
-                case 4: {
-                        if (wireType !== 2)
-                            break;
-                        message.directPath = reader.stringVerify();
-                        message._directPath = "directPath";
-                        continue;
-                    }
-                case 5: {
-                        if (wireType !== 0)
-                            break;
-                        message.mediaKeyTimestamp = reader.int64();
-                        message._mediaKeyTimestamp = "mediaKeyTimestamp";
-                        continue;
-                    }
-                case 6: {
-                        if (wireType !== 2)
-                            break;
-                        message.serverMediaType = reader.stringVerify();
-                        message._serverMediaType = "serverMediaType";
-                        continue;
-                    }
-                case 7: {
-                        if (wireType !== 2)
-                            break;
-                        message.uploadToken = reader.bytes();
-                        message._uploadToken = "uploadToken";
-                        continue;
-                    }
-                case 8: {
-                        if (wireType !== 2)
-                            break;
-                        message.validatedTimestamp = reader.bytes();
-                        message._validatedTimestamp = "validatedTimestamp";
-                        continue;
-                    }
-                case 9: {
-                        if (wireType !== 2)
-                            break;
-                        message.sidecar = reader.bytes();
-                        message._sidecar = "sidecar";
-                        continue;
-                    }
-                case 10: {
-                        if (wireType !== 2)
-                            break;
-                        message.objectId = reader.stringVerify();
-                        message._objectId = "objectId";
-                        continue;
-                    }
-                case 11: {
-                        if (wireType !== 2)
-                            break;
-                        message.fbid = reader.stringVerify();
-                        message._fbid = "fbid";
-                        continue;
-                    }
-                case 12: {
-                        if (wireType !== 2)
-                            break;
-                        message.downloadableThumbnail = $root.waproto.MediaEntry.DownloadableThumbnail.decode(reader, reader.size(), $undefined, _depth + 1, message.downloadableThumbnail);
-                        message._downloadableThumbnail = "downloadableThumbnail";
-                        continue;
-                    }
-                case 13: {
-                        if (wireType !== 2)
-                            break;
-                        message.handle = reader.stringVerify();
-                        message._handle = "handle";
-                        continue;
-                    }
-                case 14: {
-                        if (wireType !== 2)
-                            break;
-                        message.filename = reader.stringVerify();
-                        message._filename = "filename";
-                        continue;
-                    }
-                case 15: {
-                        if (wireType !== 2)
-                            break;
-                        message.progressiveJpegDetails = $root.waproto.MediaEntry.ProgressiveJpegDetails.decode(reader, reader.size(), $undefined, _depth + 1, message.progressiveJpegDetails);
-                        message._progressiveJpegDetails = "progressiveJpegDetails";
-                        continue;
-                    }
-                case 16: {
-                        if (wireType !== 0)
-                            break;
-                        message.size = reader.int64();
-                        message._size = "size";
-                        continue;
-                    }
-                case 17: {
-                        if (wireType !== 0)
-                            break;
-                        message.lastDownloadAttemptTimestamp = reader.int64();
-                        message._lastDownloadAttemptTimestamp = "lastDownloadAttemptTimestamp";
-                        continue;
-                    }
-                }
-                reader.skipType(wireType, _depth, tag);
-                if (!reader.discardUnknown) {
-                    $util.makeProp(message, "$unknowns", false);
-                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
-                }
-            }
-            if (length !== $undefined) {
-                if (reader.pos !== end)
-                    throw $RangeError("index out of range");
-                reader.len = length;
-            }
-            if (_end !== $undefined)
-                throw $Error("missing end group");
-            return message;
-        };
-
-        /**
-         * Decodes a MediaEntry message from the specified reader or buffer, length delimited.
-         * @function decodeDelimited
-         * @memberof waproto.MediaEntry
-         * @static
-         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-         * @returns {waproto.MediaEntry & waproto.MediaEntry.$Shape} MediaEntry
-         * @throws {Error} If the payload is not a reader or valid buffer
-         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-         */
-        MediaEntry.decodeDelimited = function(reader) {
-            if (!(reader instanceof $Reader))
-                reader = new $Reader(reader);
-            return this.decode(reader, reader.size());
-        };
-
-        /**
-         * Verifies a MediaEntry message.
-         * @function verify
-         * @memberof waproto.MediaEntry
-         * @static
-         * @param {Object.<string,*>} message Plain object to verify
-         * @returns {string|null} `null` if valid, otherwise the reason why it is not
-         */
-        MediaEntry.verify = function (message, _depth) {
-            if (typeof message !== "object" || message === null)
-                return "object expected";
-            if (_depth === $undefined)
-                _depth = 0;
-            if (_depth > $util.recursionLimit)
-                return "max depth exceeded";
-            var properties = {};
-            if (message.fileSha256 != null && $Object.hasOwnProperty.call(message, "fileSha256")) {
-                properties._fileSha256 = 1;
-                if (!(message.fileSha256 && typeof message.fileSha256.length === "number" || $util.isString(message.fileSha256)))
-                    return "fileSha256: buffer expected";
-            }
-            if (message.mediaKey != null && $Object.hasOwnProperty.call(message, "mediaKey")) {
-                properties._mediaKey = 1;
-                if (!(message.mediaKey && typeof message.mediaKey.length === "number" || $util.isString(message.mediaKey)))
-                    return "mediaKey: buffer expected";
-            }
-            if (message.fileEncSha256 != null && $Object.hasOwnProperty.call(message, "fileEncSha256")) {
-                properties._fileEncSha256 = 1;
-                if (!(message.fileEncSha256 && typeof message.fileEncSha256.length === "number" || $util.isString(message.fileEncSha256)))
-                    return "fileEncSha256: buffer expected";
-            }
-            if (message.directPath != null && $Object.hasOwnProperty.call(message, "directPath")) {
-                properties._directPath = 1;
-                if (!$util.isString(message.directPath))
-                    return "directPath: string expected";
-            }
-            if (message.mediaKeyTimestamp != null && $Object.hasOwnProperty.call(message, "mediaKeyTimestamp")) {
-                properties._mediaKeyTimestamp = 1;
-                if (!$util.isInteger(message.mediaKeyTimestamp) && !(message.mediaKeyTimestamp && $util.isInteger(message.mediaKeyTimestamp.low) && $util.isInteger(message.mediaKeyTimestamp.high)))
-                    return "mediaKeyTimestamp: integer|Long expected";
-            }
-            if (message.serverMediaType != null && $Object.hasOwnProperty.call(message, "serverMediaType")) {
-                properties._serverMediaType = 1;
-                if (!$util.isString(message.serverMediaType))
-                    return "serverMediaType: string expected";
-            }
-            if (message.uploadToken != null && $Object.hasOwnProperty.call(message, "uploadToken")) {
-                properties._uploadToken = 1;
-                if (!(message.uploadToken && typeof message.uploadToken.length === "number" || $util.isString(message.uploadToken)))
-                    return "uploadToken: buffer expected";
-            }
-            if (message.validatedTimestamp != null && $Object.hasOwnProperty.call(message, "validatedTimestamp")) {
-                properties._validatedTimestamp = 1;
-                if (!(message.validatedTimestamp && typeof message.validatedTimestamp.length === "number" || $util.isString(message.validatedTimestamp)))
-                    return "validatedTimestamp: buffer expected";
-            }
-            if (message.sidecar != null && $Object.hasOwnProperty.call(message, "sidecar")) {
-                properties._sidecar = 1;
-                if (!(message.sidecar && typeof message.sidecar.length === "number" || $util.isString(message.sidecar)))
-                    return "sidecar: buffer expected";
-            }
-            if (message.objectId != null && $Object.hasOwnProperty.call(message, "objectId")) {
-                properties._objectId = 1;
-                if (!$util.isString(message.objectId))
-                    return "objectId: string expected";
-            }
-            if (message.fbid != null && $Object.hasOwnProperty.call(message, "fbid")) {
-                properties._fbid = 1;
-                if (!$util.isString(message.fbid))
-                    return "fbid: string expected";
-            }
-            if (message.downloadableThumbnail != null && $Object.hasOwnProperty.call(message, "downloadableThumbnail")) {
-                properties._downloadableThumbnail = 1;
-                {
-                    var error = $root.waproto.MediaEntry.DownloadableThumbnail.verify(message.downloadableThumbnail, _depth + 1);
-                    if (error)
-                        return "downloadableThumbnail." + error;
-                }
-            }
-            if (message.handle != null && $Object.hasOwnProperty.call(message, "handle")) {
-                properties._handle = 1;
-                if (!$util.isString(message.handle))
-                    return "handle: string expected";
-            }
-            if (message.filename != null && $Object.hasOwnProperty.call(message, "filename")) {
-                properties._filename = 1;
-                if (!$util.isString(message.filename))
-                    return "filename: string expected";
-            }
-            if (message.progressiveJpegDetails != null && $Object.hasOwnProperty.call(message, "progressiveJpegDetails")) {
-                properties._progressiveJpegDetails = 1;
-                {
-                    var error = $root.waproto.MediaEntry.ProgressiveJpegDetails.verify(message.progressiveJpegDetails, _depth + 1);
-                    if (error)
-                        return "progressiveJpegDetails." + error;
-                }
-            }
-            if (message.size != null && $Object.hasOwnProperty.call(message, "size")) {
-                properties._size = 1;
-                if (!$util.isInteger(message.size) && !(message.size && $util.isInteger(message.size.low) && $util.isInteger(message.size.high)))
-                    return "size: integer|Long expected";
-            }
-            if (message.lastDownloadAttemptTimestamp != null && $Object.hasOwnProperty.call(message, "lastDownloadAttemptTimestamp")) {
-                properties._lastDownloadAttemptTimestamp = 1;
-                if (!$util.isInteger(message.lastDownloadAttemptTimestamp) && !(message.lastDownloadAttemptTimestamp && $util.isInteger(message.lastDownloadAttemptTimestamp.low) && $util.isInteger(message.lastDownloadAttemptTimestamp.high)))
-                    return "lastDownloadAttemptTimestamp: integer|Long expected";
-            }
-            return null;
-        };
-
-        /**
-         * Creates a MediaEntry message from a plain object. Also converts values to their respective internal types.
-         * @function fromObject
-         * @memberof waproto.MediaEntry
-         * @static
-         * @param {Object.<string,*>} object Plain object
-         * @returns {waproto.MediaEntry} MediaEntry
-         */
-        MediaEntry.fromObject = function (object, _depth) {
-            if (object instanceof $root.waproto.MediaEntry)
-                return object;
-            if (!$util.isObject(object))
-                throw $TypeError(".waproto.MediaEntry: object expected");
-            if (_depth === $undefined)
-                _depth = 0;
-            if (_depth > $util.recursionLimit)
-                throw $Error("max depth exceeded");
-            var message = new $root.waproto.MediaEntry();
-            if (object.fileSha256 != null)
-                if (typeof object.fileSha256 === "string")
-                    $util.base64.decode(object.fileSha256, message.fileSha256 = $util.newBuffer($util.base64.length(object.fileSha256)), 0);
-                else if (object.fileSha256.length >= 0)
-                    message.fileSha256 = object.fileSha256;
-            if (object.mediaKey != null)
-                if (typeof object.mediaKey === "string")
-                    $util.base64.decode(object.mediaKey, message.mediaKey = $util.newBuffer($util.base64.length(object.mediaKey)), 0);
-                else if (object.mediaKey.length >= 0)
-                    message.mediaKey = object.mediaKey;
-            if (object.fileEncSha256 != null)
-                if (typeof object.fileEncSha256 === "string")
-                    $util.base64.decode(object.fileEncSha256, message.fileEncSha256 = $util.newBuffer($util.base64.length(object.fileEncSha256)), 0);
-                else if (object.fileEncSha256.length >= 0)
-                    message.fileEncSha256 = object.fileEncSha256;
-            if (object.directPath != null)
-                message.directPath = $String(object.directPath);
-            if (object.mediaKeyTimestamp != null)
-                if ($util.Long)
-                    message.mediaKeyTimestamp = $util.Long.fromValue(object.mediaKeyTimestamp, false);
-                else if (typeof object.mediaKeyTimestamp === "string")
-                    message.mediaKeyTimestamp = $parseInt(object.mediaKeyTimestamp, 10);
-                else if (typeof object.mediaKeyTimestamp === "number")
-                    message.mediaKeyTimestamp = object.mediaKeyTimestamp;
-                else if (typeof object.mediaKeyTimestamp === "object")
-                    message.mediaKeyTimestamp = new $util.LongBits(object.mediaKeyTimestamp.low >>> 0, object.mediaKeyTimestamp.high >>> 0).toNumber();
-            if (object.serverMediaType != null)
-                message.serverMediaType = $String(object.serverMediaType);
-            if (object.uploadToken != null)
-                if (typeof object.uploadToken === "string")
-                    $util.base64.decode(object.uploadToken, message.uploadToken = $util.newBuffer($util.base64.length(object.uploadToken)), 0);
-                else if (object.uploadToken.length >= 0)
-                    message.uploadToken = object.uploadToken;
-            if (object.validatedTimestamp != null)
-                if (typeof object.validatedTimestamp === "string")
-                    $util.base64.decode(object.validatedTimestamp, message.validatedTimestamp = $util.newBuffer($util.base64.length(object.validatedTimestamp)), 0);
-                else if (object.validatedTimestamp.length >= 0)
-                    message.validatedTimestamp = object.validatedTimestamp;
-            if (object.sidecar != null)
-                if (typeof object.sidecar === "string")
-                    $util.base64.decode(object.sidecar, message.sidecar = $util.newBuffer($util.base64.length(object.sidecar)), 0);
-                else if (object.sidecar.length >= 0)
-                    message.sidecar = object.sidecar;
-            if (object.objectId != null)
-                message.objectId = $String(object.objectId);
-            if (object.fbid != null)
-                message.fbid = $String(object.fbid);
-            if (object.downloadableThumbnail != null) {
-                if (!$util.isObject(object.downloadableThumbnail))
-                    throw $TypeError(".waproto.MediaEntry.downloadableThumbnail: object expected");
-                message.downloadableThumbnail = $root.waproto.MediaEntry.DownloadableThumbnail.fromObject(object.downloadableThumbnail, _depth + 1);
-            }
-            if (object.handle != null)
-                message.handle = $String(object.handle);
-            if (object.filename != null)
-                message.filename = $String(object.filename);
-            if (object.progressiveJpegDetails != null) {
-                if (!$util.isObject(object.progressiveJpegDetails))
-                    throw $TypeError(".waproto.MediaEntry.progressiveJpegDetails: object expected");
-                message.progressiveJpegDetails = $root.waproto.MediaEntry.ProgressiveJpegDetails.fromObject(object.progressiveJpegDetails, _depth + 1);
-            }
-            if (object.size != null)
-                if ($util.Long)
-                    message.size = $util.Long.fromValue(object.size, false);
-                else if (typeof object.size === "string")
-                    message.size = $parseInt(object.size, 10);
-                else if (typeof object.size === "number")
-                    message.size = object.size;
-                else if (typeof object.size === "object")
-                    message.size = new $util.LongBits(object.size.low >>> 0, object.size.high >>> 0).toNumber();
-            if (object.lastDownloadAttemptTimestamp != null)
-                if ($util.Long)
-                    message.lastDownloadAttemptTimestamp = $util.Long.fromValue(object.lastDownloadAttemptTimestamp, false);
-                else if (typeof object.lastDownloadAttemptTimestamp === "string")
-                    message.lastDownloadAttemptTimestamp = $parseInt(object.lastDownloadAttemptTimestamp, 10);
-                else if (typeof object.lastDownloadAttemptTimestamp === "number")
-                    message.lastDownloadAttemptTimestamp = object.lastDownloadAttemptTimestamp;
-                else if (typeof object.lastDownloadAttemptTimestamp === "object")
-                    message.lastDownloadAttemptTimestamp = new $util.LongBits(object.lastDownloadAttemptTimestamp.low >>> 0, object.lastDownloadAttemptTimestamp.high >>> 0).toNumber();
-            return message;
-        };
-
-        /**
-         * Creates a plain object from a MediaEntry message. Also converts values to other types if specified.
-         * @function toObject
-         * @memberof waproto.MediaEntry
-         * @static
-         * @param {waproto.MediaEntry} message MediaEntry
-         * @param {$protobuf.IConversionOptions} [options] Conversion options
-         * @returns {Object.<string,*>} Plain object
-         */
-        MediaEntry.toObject = function (message, options, _depth) {
-            if (!options)
-                options = {};
-            if (_depth === $undefined)
-                _depth = 0;
-            if (_depth > $util.recursionLimit)
-                throw $Error("max depth exceeded");
-            var object = {};
-            if (message.fileSha256 != null && $Object.hasOwnProperty.call(message, "fileSha256"))
-                object.fileSha256 = options.bytes === $String ? $util.base64.encode(message.fileSha256, 0, message.fileSha256.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.fileSha256) : message.fileSha256;
-            if (message.mediaKey != null && $Object.hasOwnProperty.call(message, "mediaKey"))
-                object.mediaKey = options.bytes === $String ? $util.base64.encode(message.mediaKey, 0, message.mediaKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.mediaKey) : message.mediaKey;
-            if (message.fileEncSha256 != null && $Object.hasOwnProperty.call(message, "fileEncSha256"))
-                object.fileEncSha256 = options.bytes === $String ? $util.base64.encode(message.fileEncSha256, 0, message.fileEncSha256.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.fileEncSha256) : message.fileEncSha256;
-            if (message.directPath != null && $Object.hasOwnProperty.call(message, "directPath"))
-                object.directPath = message.directPath;
-            if (message.mediaKeyTimestamp != null && $Object.hasOwnProperty.call(message, "mediaKeyTimestamp"))
-                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
-                    object.mediaKeyTimestamp = typeof message.mediaKeyTimestamp === "number" ? $BigInt(message.mediaKeyTimestamp) : $util.Long.fromBits(message.mediaKeyTimestamp.low >>> 0, message.mediaKeyTimestamp.high >>> 0, false).toBigInt();
-                else if (typeof message.mediaKeyTimestamp === "number")
-                    object.mediaKeyTimestamp = options.longs === $String ? $String(message.mediaKeyTimestamp) : message.mediaKeyTimestamp;
-                else
-                    object.mediaKeyTimestamp = options.longs === $String ? $util.Long.prototype.toString.call(message.mediaKeyTimestamp) : options.longs === $Number ? new $util.LongBits(message.mediaKeyTimestamp.low >>> 0, message.mediaKeyTimestamp.high >>> 0).toNumber() : message.mediaKeyTimestamp;
-            if (message.serverMediaType != null && $Object.hasOwnProperty.call(message, "serverMediaType"))
-                object.serverMediaType = message.serverMediaType;
-            if (message.uploadToken != null && $Object.hasOwnProperty.call(message, "uploadToken"))
-                object.uploadToken = options.bytes === $String ? $util.base64.encode(message.uploadToken, 0, message.uploadToken.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.uploadToken) : message.uploadToken;
-            if (message.validatedTimestamp != null && $Object.hasOwnProperty.call(message, "validatedTimestamp"))
-                object.validatedTimestamp = options.bytes === $String ? $util.base64.encode(message.validatedTimestamp, 0, message.validatedTimestamp.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.validatedTimestamp) : message.validatedTimestamp;
-            if (message.sidecar != null && $Object.hasOwnProperty.call(message, "sidecar"))
-                object.sidecar = options.bytes === $String ? $util.base64.encode(message.sidecar, 0, message.sidecar.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.sidecar) : message.sidecar;
-            if (message.objectId != null && $Object.hasOwnProperty.call(message, "objectId"))
-                object.objectId = message.objectId;
-            if (message.fbid != null && $Object.hasOwnProperty.call(message, "fbid"))
-                object.fbid = message.fbid;
-            if (message.downloadableThumbnail != null && $Object.hasOwnProperty.call(message, "downloadableThumbnail"))
-                object.downloadableThumbnail = $root.waproto.MediaEntry.DownloadableThumbnail.toObject(message.downloadableThumbnail, options, _depth + 1);
-            if (message.handle != null && $Object.hasOwnProperty.call(message, "handle"))
-                object.handle = message.handle;
-            if (message.filename != null && $Object.hasOwnProperty.call(message, "filename"))
-                object.filename = message.filename;
-            if (message.progressiveJpegDetails != null && $Object.hasOwnProperty.call(message, "progressiveJpegDetails"))
-                object.progressiveJpegDetails = $root.waproto.MediaEntry.ProgressiveJpegDetails.toObject(message.progressiveJpegDetails, options, _depth + 1);
-            if (message.size != null && $Object.hasOwnProperty.call(message, "size"))
-                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
-                    object.size = typeof message.size === "number" ? $BigInt(message.size) : $util.Long.fromBits(message.size.low >>> 0, message.size.high >>> 0, false).toBigInt();
-                else if (typeof message.size === "number")
-                    object.size = options.longs === $String ? $String(message.size) : message.size;
-                else
-                    object.size = options.longs === $String ? $util.Long.prototype.toString.call(message.size) : options.longs === $Number ? new $util.LongBits(message.size.low >>> 0, message.size.high >>> 0).toNumber() : message.size;
-            if (message.lastDownloadAttemptTimestamp != null && $Object.hasOwnProperty.call(message, "lastDownloadAttemptTimestamp"))
-                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
-                    object.lastDownloadAttemptTimestamp = typeof message.lastDownloadAttemptTimestamp === "number" ? $BigInt(message.lastDownloadAttemptTimestamp) : $util.Long.fromBits(message.lastDownloadAttemptTimestamp.low >>> 0, message.lastDownloadAttemptTimestamp.high >>> 0, false).toBigInt();
-                else if (typeof message.lastDownloadAttemptTimestamp === "number")
-                    object.lastDownloadAttemptTimestamp = options.longs === $String ? $String(message.lastDownloadAttemptTimestamp) : message.lastDownloadAttemptTimestamp;
-                else
-                    object.lastDownloadAttemptTimestamp = options.longs === $String ? $util.Long.prototype.toString.call(message.lastDownloadAttemptTimestamp) : options.longs === $Number ? new $util.LongBits(message.lastDownloadAttemptTimestamp.low >>> 0, message.lastDownloadAttemptTimestamp.high >>> 0).toNumber() : message.lastDownloadAttemptTimestamp;
-            return object;
-        };
-
-        /**
-         * Converts this MediaEntry to JSON.
-         * @function toJSON
-         * @memberof waproto.MediaEntry
-         * @instance
-         * @returns {Object.<string,*>} JSON object
-         */
-        MediaEntry.prototype.toJSON = function() {
-            return MediaEntry.toObject(this, $protobuf.util.toJSONOptions);
-        };
-
-        /**
-         * Gets the type url for MediaEntry
-         * @function getTypeUrl
-         * @memberof waproto.MediaEntry
-         * @static
-         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
-         * @returns {string} The type url
-         */
-        MediaEntry.getTypeUrl = function(prefix) {
-            if (prefix === $undefined)
-                prefix = "type.googleapis.com";
-            return prefix + "/waproto.MediaEntry";
-        };
-
-        MediaEntry.DownloadableThumbnail = (function() {
-
-            /**
-             * Properties of a DownloadableThumbnail.
-             * @typedef {Object} waproto.MediaEntry.DownloadableThumbnail.$Properties
-             * @property {Uint8Array|null} [fileSha256] DownloadableThumbnail fileSha256
-             * @property {Uint8Array|null} [fileEncSha256] DownloadableThumbnail fileEncSha256
-             * @property {string|null} [directPath] DownloadableThumbnail directPath
-             * @property {Uint8Array|null} [mediaKey] DownloadableThumbnail mediaKey
-             * @property {number|Long|null} [mediaKeyTimestamp] DownloadableThumbnail mediaKeyTimestamp
-             * @property {string|null} [objectId] DownloadableThumbnail objectId
-             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
-             */
-
-            /**
-             * Properties of a DownloadableThumbnail.
-             * @memberof waproto.MediaEntry
-             * @interface IDownloadableThumbnail
-             * @augments waproto.MediaEntry.DownloadableThumbnail.$Properties
-             * @deprecated Use waproto.MediaEntry.DownloadableThumbnail.$Properties instead.
-             */
-
-            /**
-             * Shape of a DownloadableThumbnail.
-             * @typedef {waproto.MediaEntry.DownloadableThumbnail.$Properties} waproto.MediaEntry.DownloadableThumbnail.$Shape
-             */
-
-            /**
-             * Constructs a new DownloadableThumbnail.
-             * @memberof waproto.MediaEntry
-             * @classdesc Represents a DownloadableThumbnail.
-             * @constructor
-             * @param {waproto.MediaEntry.DownloadableThumbnail.$Properties=} [properties] Properties to set
-             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
-             */
-            var DownloadableThumbnail = function (properties) {
-                if (properties)
-                    for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
-                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
-                            this[keys[i]] = properties[keys[i]];
-            };
-
-            /**
-             * DownloadableThumbnail fileSha256.
-             * @member {Uint8Array|null|undefined} fileSha256
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @instance
-             */
-            DownloadableThumbnail.prototype.fileSha256 = null;
-
-            /**
-             * DownloadableThumbnail fileEncSha256.
-             * @member {Uint8Array|null|undefined} fileEncSha256
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @instance
-             */
-            DownloadableThumbnail.prototype.fileEncSha256 = null;
-
-            /**
-             * DownloadableThumbnail directPath.
-             * @member {string|null|undefined} directPath
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @instance
-             */
-            DownloadableThumbnail.prototype.directPath = null;
-
-            /**
-             * DownloadableThumbnail mediaKey.
-             * @member {Uint8Array|null|undefined} mediaKey
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @instance
-             */
-            DownloadableThumbnail.prototype.mediaKey = null;
-
-            /**
-             * DownloadableThumbnail mediaKeyTimestamp.
-             * @member {number|Long|null|undefined} mediaKeyTimestamp
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @instance
-             */
-            DownloadableThumbnail.prototype.mediaKeyTimestamp = null;
-
-            /**
-             * DownloadableThumbnail objectId.
-             * @member {string|null|undefined} objectId
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @instance
-             */
-            DownloadableThumbnail.prototype.objectId = null;
-
-            // OneOf field names bound to virtual getters and setters
-            var $oneOfFields;
-
-            // Virtual OneOf for proto3 optional field
-            $Object.defineProperty(DownloadableThumbnail.prototype, "_fileSha256", {
-                get: $util.oneOfGetter($oneOfFields = ["fileSha256"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            // Virtual OneOf for proto3 optional field
-            $Object.defineProperty(DownloadableThumbnail.prototype, "_fileEncSha256", {
-                get: $util.oneOfGetter($oneOfFields = ["fileEncSha256"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            // Virtual OneOf for proto3 optional field
-            $Object.defineProperty(DownloadableThumbnail.prototype, "_directPath", {
-                get: $util.oneOfGetter($oneOfFields = ["directPath"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            // Virtual OneOf for proto3 optional field
-            $Object.defineProperty(DownloadableThumbnail.prototype, "_mediaKey", {
-                get: $util.oneOfGetter($oneOfFields = ["mediaKey"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            // Virtual OneOf for proto3 optional field
-            $Object.defineProperty(DownloadableThumbnail.prototype, "_mediaKeyTimestamp", {
-                get: $util.oneOfGetter($oneOfFields = ["mediaKeyTimestamp"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            // Virtual OneOf for proto3 optional field
-            $Object.defineProperty(DownloadableThumbnail.prototype, "_objectId", {
-                get: $util.oneOfGetter($oneOfFields = ["objectId"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            /**
-             * Creates a new DownloadableThumbnail instance using the specified properties.
-             * @function create
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @static
-             * @param {waproto.MediaEntry.DownloadableThumbnail.$Properties=} [properties] Properties to set
-             * @returns {waproto.MediaEntry.DownloadableThumbnail} DownloadableThumbnail instance
-             * @type {{
-             *   (properties: waproto.MediaEntry.DownloadableThumbnail.$Shape): waproto.MediaEntry.DownloadableThumbnail & waproto.MediaEntry.DownloadableThumbnail.$Shape;
-             *   (properties?: waproto.MediaEntry.DownloadableThumbnail.$Properties): waproto.MediaEntry.DownloadableThumbnail;
-             * }}
-             */
-            DownloadableThumbnail.create = function(properties) {
-                return new DownloadableThumbnail(properties);
-            };
-
-            /**
-             * Encodes the specified DownloadableThumbnail message. Does not implicitly {@link waproto.MediaEntry.DownloadableThumbnail.verify|verify} messages.
-             * @function encode
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @static
-             * @param {waproto.MediaEntry.DownloadableThumbnail.$Properties} message DownloadableThumbnail message or plain object to encode
-             * @param {$protobuf.Writer} [writer] Writer to encode to
-             * @returns {$protobuf.Writer} Writer
-             */
-            DownloadableThumbnail.encode = function (message, writer, _depth) {
-                if (!writer)
-                    writer = $Writer.create();
-                if (_depth === $undefined)
-                    _depth = 0;
-                if (_depth > $util.recursionLimit)
-                    throw $Error("max depth exceeded");
-                if (message.fileSha256 != null && $Object.hasOwnProperty.call(message, "fileSha256"))
-                    writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.fileSha256);
-                if (message.fileEncSha256 != null && $Object.hasOwnProperty.call(message, "fileEncSha256"))
-                    writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.fileEncSha256);
-                if (message.directPath != null && $Object.hasOwnProperty.call(message, "directPath"))
-                    writer.uint32(/* id 3, wireType 2 =*/26).string(message.directPath);
-                if (message.mediaKey != null && $Object.hasOwnProperty.call(message, "mediaKey"))
-                    writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.mediaKey);
-                if (message.mediaKeyTimestamp != null && $Object.hasOwnProperty.call(message, "mediaKeyTimestamp"))
-                    writer.uint32(/* id 5, wireType 0 =*/40).int64(message.mediaKeyTimestamp);
-                if (message.objectId != null && $Object.hasOwnProperty.call(message, "objectId"))
-                    writer.uint32(/* id 6, wireType 2 =*/50).string(message.objectId);
-                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
-                    for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
-                return writer;
-            };
-
-            /**
-             * Encodes the specified DownloadableThumbnail message, length delimited. Does not implicitly {@link waproto.MediaEntry.DownloadableThumbnail.verify|verify} messages.
-             * @function encodeDelimited
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @static
-             * @param {waproto.MediaEntry.DownloadableThumbnail.$Properties} message DownloadableThumbnail message or plain object to encode
-             * @param {$protobuf.Writer} [writer] Writer to encode to
-             * @returns {$protobuf.Writer} Writer
-             */
-            DownloadableThumbnail.encodeDelimited = function(message, writer) {
-                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
-            };
-
-            /**
-             * Decodes a DownloadableThumbnail message from the specified reader or buffer.
-             * @function decode
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @static
-             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-             * @param {number} [length] Message length if known beforehand
-             * @returns {waproto.MediaEntry.DownloadableThumbnail & waproto.MediaEntry.DownloadableThumbnail.$Shape} DownloadableThumbnail
-             * @throws {Error} If the payload is not a reader or valid buffer
-             * @throws {$protobuf.util.ProtocolError} If required fields are missing
-             */
-            DownloadableThumbnail.decode = function (reader, length, _end, _depth, _target) {
-                if (!(reader instanceof $Reader))
-                    reader = $Reader.create(reader);
-                if (_depth === $undefined)
-                    _depth = 0;
-                if (_depth > $Reader.recursionLimit)
-                    throw $Error("max depth exceeded");
-                var end, message;
-                if (length === $undefined)
-                    end = reader.len;
-                else {
-                    end = reader.pos + length;
-                    if (end > reader.len)
-                        throw $RangeError("index out of range");
-                    length = reader.len;
-                    reader.len = end;
-                }
-                message = _target || new $root.waproto.MediaEntry.DownloadableThumbnail();
-                while (reader.pos < end) {
-                    var start = reader.pos;
-                    var tag = reader.tag();
-                    if (tag === _end) {
-                        _end = $undefined;
-                        break;
-                    }
-                    var wireType = tag & 7;
-                    switch (tag >>>= 3) {
-                    case 1: {
-                            if (wireType !== 2)
-                                break;
-                            message.fileSha256 = reader.bytes();
-                            message._fileSha256 = "fileSha256";
-                            continue;
-                        }
-                    case 2: {
-                            if (wireType !== 2)
-                                break;
-                            message.fileEncSha256 = reader.bytes();
-                            message._fileEncSha256 = "fileEncSha256";
-                            continue;
-                        }
-                    case 3: {
-                            if (wireType !== 2)
-                                break;
-                            message.directPath = reader.stringVerify();
-                            message._directPath = "directPath";
-                            continue;
-                        }
-                    case 4: {
-                            if (wireType !== 2)
-                                break;
-                            message.mediaKey = reader.bytes();
-                            message._mediaKey = "mediaKey";
-                            continue;
-                        }
-                    case 5: {
-                            if (wireType !== 0)
-                                break;
-                            message.mediaKeyTimestamp = reader.int64();
-                            message._mediaKeyTimestamp = "mediaKeyTimestamp";
-                            continue;
-                        }
-                    case 6: {
-                            if (wireType !== 2)
-                                break;
-                            message.objectId = reader.stringVerify();
-                            message._objectId = "objectId";
-                            continue;
-                        }
-                    }
-                    reader.skipType(wireType, _depth, tag);
-                    if (!reader.discardUnknown) {
-                        $util.makeProp(message, "$unknowns", false);
-                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
-                    }
-                }
-                if (length !== $undefined) {
-                    if (reader.pos !== end)
-                        throw $RangeError("index out of range");
-                    reader.len = length;
-                }
-                if (_end !== $undefined)
-                    throw $Error("missing end group");
-                return message;
-            };
-
-            /**
-             * Decodes a DownloadableThumbnail message from the specified reader or buffer, length delimited.
-             * @function decodeDelimited
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @static
-             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-             * @returns {waproto.MediaEntry.DownloadableThumbnail & waproto.MediaEntry.DownloadableThumbnail.$Shape} DownloadableThumbnail
-             * @throws {Error} If the payload is not a reader or valid buffer
-             * @throws {$protobuf.util.ProtocolError} If required fields are missing
-             */
-            DownloadableThumbnail.decodeDelimited = function(reader) {
-                if (!(reader instanceof $Reader))
-                    reader = new $Reader(reader);
-                return this.decode(reader, reader.size());
-            };
-
-            /**
-             * Verifies a DownloadableThumbnail message.
-             * @function verify
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @static
-             * @param {Object.<string,*>} message Plain object to verify
-             * @returns {string|null} `null` if valid, otherwise the reason why it is not
-             */
-            DownloadableThumbnail.verify = function (message, _depth) {
-                if (typeof message !== "object" || message === null)
-                    return "object expected";
-                if (_depth === $undefined)
-                    _depth = 0;
-                if (_depth > $util.recursionLimit)
-                    return "max depth exceeded";
-                var properties = {};
-                if (message.fileSha256 != null && $Object.hasOwnProperty.call(message, "fileSha256")) {
-                    properties._fileSha256 = 1;
-                    if (!(message.fileSha256 && typeof message.fileSha256.length === "number" || $util.isString(message.fileSha256)))
-                        return "fileSha256: buffer expected";
-                }
-                if (message.fileEncSha256 != null && $Object.hasOwnProperty.call(message, "fileEncSha256")) {
-                    properties._fileEncSha256 = 1;
-                    if (!(message.fileEncSha256 && typeof message.fileEncSha256.length === "number" || $util.isString(message.fileEncSha256)))
-                        return "fileEncSha256: buffer expected";
-                }
-                if (message.directPath != null && $Object.hasOwnProperty.call(message, "directPath")) {
-                    properties._directPath = 1;
-                    if (!$util.isString(message.directPath))
-                        return "directPath: string expected";
-                }
-                if (message.mediaKey != null && $Object.hasOwnProperty.call(message, "mediaKey")) {
-                    properties._mediaKey = 1;
-                    if (!(message.mediaKey && typeof message.mediaKey.length === "number" || $util.isString(message.mediaKey)))
-                        return "mediaKey: buffer expected";
-                }
-                if (message.mediaKeyTimestamp != null && $Object.hasOwnProperty.call(message, "mediaKeyTimestamp")) {
-                    properties._mediaKeyTimestamp = 1;
-                    if (!$util.isInteger(message.mediaKeyTimestamp) && !(message.mediaKeyTimestamp && $util.isInteger(message.mediaKeyTimestamp.low) && $util.isInteger(message.mediaKeyTimestamp.high)))
-                        return "mediaKeyTimestamp: integer|Long expected";
-                }
-                if (message.objectId != null && $Object.hasOwnProperty.call(message, "objectId")) {
-                    properties._objectId = 1;
-                    if (!$util.isString(message.objectId))
-                        return "objectId: string expected";
-                }
-                return null;
-            };
-
-            /**
-             * Creates a DownloadableThumbnail message from a plain object. Also converts values to their respective internal types.
-             * @function fromObject
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @static
-             * @param {Object.<string,*>} object Plain object
-             * @returns {waproto.MediaEntry.DownloadableThumbnail} DownloadableThumbnail
-             */
-            DownloadableThumbnail.fromObject = function (object, _depth) {
-                if (object instanceof $root.waproto.MediaEntry.DownloadableThumbnail)
-                    return object;
-                if (!$util.isObject(object))
-                    throw $TypeError(".waproto.MediaEntry.DownloadableThumbnail: object expected");
-                if (_depth === $undefined)
-                    _depth = 0;
-                if (_depth > $util.recursionLimit)
-                    throw $Error("max depth exceeded");
-                var message = new $root.waproto.MediaEntry.DownloadableThumbnail();
-                if (object.fileSha256 != null)
-                    if (typeof object.fileSha256 === "string")
-                        $util.base64.decode(object.fileSha256, message.fileSha256 = $util.newBuffer($util.base64.length(object.fileSha256)), 0);
-                    else if (object.fileSha256.length >= 0)
-                        message.fileSha256 = object.fileSha256;
-                if (object.fileEncSha256 != null)
-                    if (typeof object.fileEncSha256 === "string")
-                        $util.base64.decode(object.fileEncSha256, message.fileEncSha256 = $util.newBuffer($util.base64.length(object.fileEncSha256)), 0);
-                    else if (object.fileEncSha256.length >= 0)
-                        message.fileEncSha256 = object.fileEncSha256;
-                if (object.directPath != null)
-                    message.directPath = $String(object.directPath);
-                if (object.mediaKey != null)
-                    if (typeof object.mediaKey === "string")
-                        $util.base64.decode(object.mediaKey, message.mediaKey = $util.newBuffer($util.base64.length(object.mediaKey)), 0);
-                    else if (object.mediaKey.length >= 0)
-                        message.mediaKey = object.mediaKey;
-                if (object.mediaKeyTimestamp != null)
-                    if ($util.Long)
-                        message.mediaKeyTimestamp = $util.Long.fromValue(object.mediaKeyTimestamp, false);
-                    else if (typeof object.mediaKeyTimestamp === "string")
-                        message.mediaKeyTimestamp = $parseInt(object.mediaKeyTimestamp, 10);
-                    else if (typeof object.mediaKeyTimestamp === "number")
-                        message.mediaKeyTimestamp = object.mediaKeyTimestamp;
-                    else if (typeof object.mediaKeyTimestamp === "object")
-                        message.mediaKeyTimestamp = new $util.LongBits(object.mediaKeyTimestamp.low >>> 0, object.mediaKeyTimestamp.high >>> 0).toNumber();
-                if (object.objectId != null)
-                    message.objectId = $String(object.objectId);
-                return message;
-            };
-
-            /**
-             * Creates a plain object from a DownloadableThumbnail message. Also converts values to other types if specified.
-             * @function toObject
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @static
-             * @param {waproto.MediaEntry.DownloadableThumbnail} message DownloadableThumbnail
-             * @param {$protobuf.IConversionOptions} [options] Conversion options
-             * @returns {Object.<string,*>} Plain object
-             */
-            DownloadableThumbnail.toObject = function (message, options, _depth) {
-                if (!options)
-                    options = {};
-                if (_depth === $undefined)
-                    _depth = 0;
-                if (_depth > $util.recursionLimit)
-                    throw $Error("max depth exceeded");
-                var object = {};
-                if (message.fileSha256 != null && $Object.hasOwnProperty.call(message, "fileSha256"))
-                    object.fileSha256 = options.bytes === $String ? $util.base64.encode(message.fileSha256, 0, message.fileSha256.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.fileSha256) : message.fileSha256;
-                if (message.fileEncSha256 != null && $Object.hasOwnProperty.call(message, "fileEncSha256"))
-                    object.fileEncSha256 = options.bytes === $String ? $util.base64.encode(message.fileEncSha256, 0, message.fileEncSha256.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.fileEncSha256) : message.fileEncSha256;
-                if (message.directPath != null && $Object.hasOwnProperty.call(message, "directPath"))
-                    object.directPath = message.directPath;
-                if (message.mediaKey != null && $Object.hasOwnProperty.call(message, "mediaKey"))
-                    object.mediaKey = options.bytes === $String ? $util.base64.encode(message.mediaKey, 0, message.mediaKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.mediaKey) : message.mediaKey;
-                if (message.mediaKeyTimestamp != null && $Object.hasOwnProperty.call(message, "mediaKeyTimestamp"))
-                    if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
-                        object.mediaKeyTimestamp = typeof message.mediaKeyTimestamp === "number" ? $BigInt(message.mediaKeyTimestamp) : $util.Long.fromBits(message.mediaKeyTimestamp.low >>> 0, message.mediaKeyTimestamp.high >>> 0, false).toBigInt();
-                    else if (typeof message.mediaKeyTimestamp === "number")
-                        object.mediaKeyTimestamp = options.longs === $String ? $String(message.mediaKeyTimestamp) : message.mediaKeyTimestamp;
-                    else
-                        object.mediaKeyTimestamp = options.longs === $String ? $util.Long.prototype.toString.call(message.mediaKeyTimestamp) : options.longs === $Number ? new $util.LongBits(message.mediaKeyTimestamp.low >>> 0, message.mediaKeyTimestamp.high >>> 0).toNumber() : message.mediaKeyTimestamp;
-                if (message.objectId != null && $Object.hasOwnProperty.call(message, "objectId"))
-                    object.objectId = message.objectId;
-                return object;
-            };
-
-            /**
-             * Converts this DownloadableThumbnail to JSON.
-             * @function toJSON
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @instance
-             * @returns {Object.<string,*>} JSON object
-             */
-            DownloadableThumbnail.prototype.toJSON = function() {
-                return DownloadableThumbnail.toObject(this, $protobuf.util.toJSONOptions);
-            };
-
-            /**
-             * Gets the type url for DownloadableThumbnail
-             * @function getTypeUrl
-             * @memberof waproto.MediaEntry.DownloadableThumbnail
-             * @static
-             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
-             * @returns {string} The type url
-             */
-            DownloadableThumbnail.getTypeUrl = function(prefix) {
-                if (prefix === $undefined)
-                    prefix = "type.googleapis.com";
-                return prefix + "/waproto.MediaEntry.DownloadableThumbnail";
-            };
-
-            return DownloadableThumbnail;
-        })();
-
-        MediaEntry.ProgressiveJpegDetails = (function() {
-
-            /**
-             * Properties of a ProgressiveJpegDetails.
-             * @typedef {Object} waproto.MediaEntry.ProgressiveJpegDetails.$Properties
-             * @property {Array.<number>|null} [scanLengths] ProgressiveJpegDetails scanLengths
-             * @property {Uint8Array|null} [sidecar] ProgressiveJpegDetails sidecar
-             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
-             */
-
-            /**
-             * Properties of a ProgressiveJpegDetails.
-             * @memberof waproto.MediaEntry
-             * @interface IProgressiveJpegDetails
-             * @augments waproto.MediaEntry.ProgressiveJpegDetails.$Properties
-             * @deprecated Use waproto.MediaEntry.ProgressiveJpegDetails.$Properties instead.
-             */
-
-            /**
-             * Shape of a ProgressiveJpegDetails.
-             * @typedef {waproto.MediaEntry.ProgressiveJpegDetails.$Properties} waproto.MediaEntry.ProgressiveJpegDetails.$Shape
-             */
-
-            /**
-             * Constructs a new ProgressiveJpegDetails.
-             * @memberof waproto.MediaEntry
-             * @classdesc Represents a ProgressiveJpegDetails.
-             * @constructor
-             * @param {waproto.MediaEntry.ProgressiveJpegDetails.$Properties=} [properties] Properties to set
-             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
-             */
-            var ProgressiveJpegDetails = function (properties) {
-                this.scanLengths = [];
-                if (properties)
-                    for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
-                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
-                            this[keys[i]] = properties[keys[i]];
-            };
-
-            /**
-             * ProgressiveJpegDetails scanLengths.
-             * @member {Array.<number>} scanLengths
-             * @memberof waproto.MediaEntry.ProgressiveJpegDetails
-             * @instance
-             */
-            ProgressiveJpegDetails.prototype.scanLengths = $util.emptyArray;
-
-            /**
-             * ProgressiveJpegDetails sidecar.
-             * @member {Uint8Array|null|undefined} sidecar
-             * @memberof waproto.MediaEntry.ProgressiveJpegDetails
-             * @instance
-             */
-            ProgressiveJpegDetails.prototype.sidecar = null;
-
-            // OneOf field names bound to virtual getters and setters
-            var $oneOfFields;
-
-            // Virtual OneOf for proto3 optional field
-            $Object.defineProperty(ProgressiveJpegDetails.prototype, "_sidecar", {
-                get: $util.oneOfGetter($oneOfFields = ["sidecar"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            /**
-             * Creates a new ProgressiveJpegDetails instance using the specified properties.
-             * @function create
-             * @memberof waproto.MediaEntry.ProgressiveJpegDetails
-             * @static
-             * @param {waproto.MediaEntry.ProgressiveJpegDetails.$Properties=} [properties] Properties to set
-             * @returns {waproto.MediaEntry.ProgressiveJpegDetails} ProgressiveJpegDetails instance
-             * @type {{
-             *   (properties: waproto.MediaEntry.ProgressiveJpegDetails.$Shape): waproto.MediaEntry.ProgressiveJpegDetails & waproto.MediaEntry.ProgressiveJpegDetails.$Shape;
-             *   (properties?: waproto.MediaEntry.ProgressiveJpegDetails.$Properties): waproto.MediaEntry.ProgressiveJpegDetails;
-             * }}
-             */
-            ProgressiveJpegDetails.create = function(properties) {
-                return new ProgressiveJpegDetails(properties);
-            };
-
-            /**
-             * Encodes the specified ProgressiveJpegDetails message. Does not implicitly {@link waproto.MediaEntry.ProgressiveJpegDetails.verify|verify} messages.
-             * @function encode
-             * @memberof waproto.MediaEntry.ProgressiveJpegDetails
-             * @static
-             * @param {waproto.MediaEntry.ProgressiveJpegDetails.$Properties} message ProgressiveJpegDetails message or plain object to encode
-             * @param {$protobuf.Writer} [writer] Writer to encode to
-             * @returns {$protobuf.Writer} Writer
-             */
-            ProgressiveJpegDetails.encode = function (message, writer, _depth) {
-                if (!writer)
-                    writer = $Writer.create();
-                if (_depth === $undefined)
-                    _depth = 0;
-                if (_depth > $util.recursionLimit)
-                    throw $Error("max depth exceeded");
-                if (message.scanLengths != null && message.scanLengths.length)
-                    writer.uint32(/* id 1, wireType 2 =*/10).uint32s(message.scanLengths);
-                if (message.sidecar != null && $Object.hasOwnProperty.call(message, "sidecar"))
-                    writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.sidecar);
-                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
-                    for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
-                return writer;
-            };
-
-            /**
-             * Encodes the specified ProgressiveJpegDetails message, length delimited. Does not implicitly {@link waproto.MediaEntry.ProgressiveJpegDetails.verify|verify} messages.
-             * @function encodeDelimited
-             * @memberof waproto.MediaEntry.ProgressiveJpegDetails
-             * @static
-             * @param {waproto.MediaEntry.ProgressiveJpegDetails.$Properties} message ProgressiveJpegDetails message or plain object to encode
-             * @param {$protobuf.Writer} [writer] Writer to encode to
-             * @returns {$protobuf.Writer} Writer
-             */
-            ProgressiveJpegDetails.encodeDelimited = function(message, writer) {
-                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
-            };
-
-            /**
-             * Decodes a ProgressiveJpegDetails message from the specified reader or buffer.
-             * @function decode
-             * @memberof waproto.MediaEntry.ProgressiveJpegDetails
-             * @static
-             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-             * @param {number} [length] Message length if known beforehand
-             * @returns {waproto.MediaEntry.ProgressiveJpegDetails & waproto.MediaEntry.ProgressiveJpegDetails.$Shape} ProgressiveJpegDetails
-             * @throws {Error} If the payload is not a reader or valid buffer
-             * @throws {$protobuf.util.ProtocolError} If required fields are missing
-             */
-            ProgressiveJpegDetails.decode = function (reader, length, _end, _depth, _target) {
-                if (!(reader instanceof $Reader))
-                    reader = $Reader.create(reader);
-                if (_depth === $undefined)
-                    _depth = 0;
-                if (_depth > $Reader.recursionLimit)
-                    throw $Error("max depth exceeded");
-                var end, message;
-                if (length === $undefined)
-                    end = reader.len;
-                else {
-                    end = reader.pos + length;
-                    if (end > reader.len)
-                        throw $RangeError("index out of range");
-                    length = reader.len;
-                    reader.len = end;
-                }
-                message = _target || new $root.waproto.MediaEntry.ProgressiveJpegDetails();
-                while (reader.pos < end) {
-                    var start = reader.pos;
-                    var tag = reader.tag();
-                    if (tag === _end) {
-                        _end = $undefined;
-                        break;
-                    }
-                    var wireType = tag & 7;
-                    switch (tag >>>= 3) {
-                    case 1: {
-                            if (wireType === 2) {
-                                if (!(message.scanLengths && message.scanLengths.length))
-                                    message.scanLengths = [];
-                                reader.uint32s(message.scanLengths);
-                                continue;
-                            }
-                            if (wireType !== 0)
-                                break;
-                            if (!(message.scanLengths && message.scanLengths.length))
-                                message.scanLengths = [];
-                            message.scanLengths.push(reader.uint32());
-                            continue;
-                        }
-                    case 2: {
-                            if (wireType !== 2)
-                                break;
-                            message.sidecar = reader.bytes();
-                            message._sidecar = "sidecar";
-                            continue;
-                        }
-                    }
-                    reader.skipType(wireType, _depth, tag);
-                    if (!reader.discardUnknown) {
-                        $util.makeProp(message, "$unknowns", false);
-                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
-                    }
-                }
-                if (length !== $undefined) {
-                    if (reader.pos !== end)
-                        throw $RangeError("index out of range");
-                    reader.len = length;
-                }
-                if (_end !== $undefined)
-                    throw $Error("missing end group");
-                return message;
-            };
-
-            /**
-             * Decodes a ProgressiveJpegDetails message from the specified reader or buffer, length delimited.
-             * @function decodeDelimited
-             * @memberof waproto.MediaEntry.ProgressiveJpegDetails
-             * @static
-             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-             * @returns {waproto.MediaEntry.ProgressiveJpegDetails & waproto.MediaEntry.ProgressiveJpegDetails.$Shape} ProgressiveJpegDetails
-             * @throws {Error} If the payload is not a reader or valid buffer
-             * @throws {$protobuf.util.ProtocolError} If required fields are missing
-             */
-            ProgressiveJpegDetails.decodeDelimited = function(reader) {
-                if (!(reader instanceof $Reader))
-                    reader = new $Reader(reader);
-                return this.decode(reader, reader.size());
-            };
-
-            /**
-             * Verifies a ProgressiveJpegDetails message.
-             * @function verify
-             * @memberof waproto.MediaEntry.ProgressiveJpegDetails
-             * @static
-             * @param {Object.<string,*>} message Plain object to verify
-             * @returns {string|null} `null` if valid, otherwise the reason why it is not
-             */
-            ProgressiveJpegDetails.verify = function (message, _depth) {
-                if (typeof message !== "object" || message === null)
-                    return "object expected";
-                if (_depth === $undefined)
-                    _depth = 0;
-                if (_depth > $util.recursionLimit)
-                    return "max depth exceeded";
-                var properties = {};
-                if (message.scanLengths != null && $Object.hasOwnProperty.call(message, "scanLengths")) {
-                    if (!$Array.isArray(message.scanLengths))
-                        return "scanLengths: array expected";
-                    for (var i = 0; i < message.scanLengths.length; ++i)
-                        if (!$util.isInteger(message.scanLengths[i]))
-                            return "scanLengths: integer[] expected";
-                }
-                if (message.sidecar != null && $Object.hasOwnProperty.call(message, "sidecar")) {
-                    properties._sidecar = 1;
-                    if (!(message.sidecar && typeof message.sidecar.length === "number" || $util.isString(message.sidecar)))
-                        return "sidecar: buffer expected";
-                }
-                return null;
-            };
-
-            /**
-             * Creates a ProgressiveJpegDetails message from a plain object. Also converts values to their respective internal types.
-             * @function fromObject
-             * @memberof waproto.MediaEntry.ProgressiveJpegDetails
-             * @static
-             * @param {Object.<string,*>} object Plain object
-             * @returns {waproto.MediaEntry.ProgressiveJpegDetails} ProgressiveJpegDetails
-             */
-            ProgressiveJpegDetails.fromObject = function (object, _depth) {
-                if (object instanceof $root.waproto.MediaEntry.ProgressiveJpegDetails)
-                    return object;
-                if (!$util.isObject(object))
-                    throw $TypeError(".waproto.MediaEntry.ProgressiveJpegDetails: object expected");
-                if (_depth === $undefined)
-                    _depth = 0;
-                if (_depth > $util.recursionLimit)
-                    throw $Error("max depth exceeded");
-                var message = new $root.waproto.MediaEntry.ProgressiveJpegDetails();
-                if (object.scanLengths) {
-                    if (!$Array.isArray(object.scanLengths))
-                        throw $TypeError(".waproto.MediaEntry.ProgressiveJpegDetails.scanLengths: array expected");
-                    message.scanLengths = $Array(object.scanLengths.length);
-                    for (var i = 0; i < object.scanLengths.length; ++i)
-                        message.scanLengths[i] = object.scanLengths[i] >>> 0;
-                }
-                if (object.sidecar != null)
-                    if (typeof object.sidecar === "string")
-                        $util.base64.decode(object.sidecar, message.sidecar = $util.newBuffer($util.base64.length(object.sidecar)), 0);
-                    else if (object.sidecar.length >= 0)
-                        message.sidecar = object.sidecar;
-                return message;
-            };
-
-            /**
-             * Creates a plain object from a ProgressiveJpegDetails message. Also converts values to other types if specified.
-             * @function toObject
-             * @memberof waproto.MediaEntry.ProgressiveJpegDetails
-             * @static
-             * @param {waproto.MediaEntry.ProgressiveJpegDetails} message ProgressiveJpegDetails
-             * @param {$protobuf.IConversionOptions} [options] Conversion options
-             * @returns {Object.<string,*>} Plain object
-             */
-            ProgressiveJpegDetails.toObject = function (message, options, _depth) {
-                if (!options)
-                    options = {};
-                if (_depth === $undefined)
-                    _depth = 0;
-                if (_depth > $util.recursionLimit)
-                    throw $Error("max depth exceeded");
-                var object = {};
-                if (options.arrays || options.defaults)
-                    object.scanLengths = [];
-                if (message.scanLengths && message.scanLengths.length) {
-                    object.scanLengths = $Array(message.scanLengths.length);
-                    for (var j = 0; j < message.scanLengths.length; ++j)
-                        object.scanLengths[j] = message.scanLengths[j];
-                }
-                if (message.sidecar != null && $Object.hasOwnProperty.call(message, "sidecar"))
-                    object.sidecar = options.bytes === $String ? $util.base64.encode(message.sidecar, 0, message.sidecar.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.sidecar) : message.sidecar;
-                return object;
-            };
-
-            /**
-             * Converts this ProgressiveJpegDetails to JSON.
-             * @function toJSON
-             * @memberof waproto.MediaEntry.ProgressiveJpegDetails
-             * @instance
-             * @returns {Object.<string,*>} JSON object
-             */
-            ProgressiveJpegDetails.prototype.toJSON = function() {
-                return ProgressiveJpegDetails.toObject(this, $protobuf.util.toJSONOptions);
-            };
-
-            /**
-             * Gets the type url for ProgressiveJpegDetails
-             * @function getTypeUrl
-             * @memberof waproto.MediaEntry.ProgressiveJpegDetails
-             * @static
-             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
-             * @returns {string} The type url
-             */
-            ProgressiveJpegDetails.getTypeUrl = function(prefix) {
-                if (prefix === $undefined)
-                    prefix = "type.googleapis.com";
-                return prefix + "/waproto.MediaEntry.ProgressiveJpegDetails";
-            };
-
-            return ProgressiveJpegDetails;
-        })();
-
-        return MediaEntry;
     })();
 
     /**
@@ -242699,6 +241056,7 @@ $root.waproto = (function() {
      * @property {number} HATCH_CVM_SECRET_ACTION=101 HATCH_CVM_SECRET_ACTION value
      * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION=102 BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION value
      * @property {number} TEE_CLUSTER_ASSIGNMENT_ACTION=103 TEE_CLUSTER_ASSIGNMENT_ACTION value
+     * @property {number} CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION=104 CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION value
      * @property {number} SHARE_OWN_PN=10001 SHARE_OWN_PN value
      * @property {number} BUSINESS_BROADCAST_ACTION=10002 BUSINESS_BROADCAST_ACTION value
      * @property {number} AI_THREAD_DELETE_ACTION=10003 AI_THREAD_DELETE_ACTION value
@@ -242802,6 +241160,7 @@ $root.waproto = (function() {
         values[valuesById[101] = "HATCH_CVM_SECRET_ACTION"] = 101;
         values[valuesById[102] = "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION"] = 102;
         values[valuesById[103] = "TEE_CLUSTER_ASSIGNMENT_ACTION"] = 103;
+        values[valuesById[104] = "CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION"] = 104;
         values[valuesById[10001] = "SHARE_OWN_PN"] = 10001;
         values[valuesById[10002] = "BUSINESS_BROADCAST_ACTION"] = 10002;
         values[valuesById[10003] = "AI_THREAD_DELETE_ACTION"] = 10003;
@@ -286995,6 +285354,7 @@ $root.waproto = (function() {
          * @property {waproto.SyncActionValue.HatchCVMSecretAction.$Properties|null} [hatchCvmSecretAction] SyncActionValue hatchCvmSecretAction
          * @property {waproto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties|null} [businessFolderChatPreferenceAction] SyncActionValue businessFolderChatPreferenceAction
          * @property {waproto.SyncActionValue.TeeClusterAssignmentAction.$Properties|null} [teeClusterAssignmentAction] SyncActionValue teeClusterAssignmentAction
+         * @property {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties|null} [channelsFolderChatPreferenceAction] SyncActionValue channelsFolderChatPreferenceAction
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -287103,6 +285463,7 @@ $root.waproto = (function() {
          *   hatchCvmSecretAction?: waproto.SyncActionValue.HatchCVMSecretAction.$Shape|null;
          *   businessFolderChatPreferenceAction?: waproto.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape|null;
          *   teeClusterAssignmentAction?: waproto.SyncActionValue.TeeClusterAssignmentAction.$Shape|null;
+         *   channelsFolderChatPreferenceAction?: waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape|null;
          *   $unknowns?: Array.<Uint8Array>;
          * }} waproto.SyncActionValue.$Shape
          */
@@ -287874,6 +286235,14 @@ $root.waproto = (function() {
          */
         SyncActionValue.prototype.teeClusterAssignmentAction = null;
 
+        /**
+         * SyncActionValue channelsFolderChatPreferenceAction.
+         * @member {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties|null|undefined} channelsFolderChatPreferenceAction
+         * @memberof waproto.SyncActionValue
+         * @instance
+         */
+        SyncActionValue.prototype.channelsFolderChatPreferenceAction = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -288441,6 +286810,12 @@ $root.waproto = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SyncActionValue.prototype, "_channelsFolderChatPreferenceAction", {
+            get: $util.oneOfGetter($oneOfFields = ["channelsFolderChatPreferenceAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new SyncActionValue instance using the specified properties.
          * @function create
@@ -288661,6 +287036,8 @@ $root.waproto = (function() {
                 $root.waproto.SyncActionValue.BusinessFolderChatPreferenceAction.encode(message.businessFolderChatPreferenceAction, writer.uint32(/* id 102, wireType 2 =*/818).fork(), _depth + 1).ldelim();
             if (message.teeClusterAssignmentAction != null && $Object.hasOwnProperty.call(message, "teeClusterAssignmentAction"))
                 $root.waproto.SyncActionValue.TeeClusterAssignmentAction.encode(message.teeClusterAssignmentAction, writer.uint32(/* id 103, wireType 2 =*/826).fork(), _depth + 1).ldelim();
+            if (message.channelsFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(message, "channelsFolderChatPreferenceAction"))
+                $root.waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.encode(message.channelsFolderChatPreferenceAction, writer.uint32(/* id 104, wireType 2 =*/834).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -289374,6 +287751,13 @@ $root.waproto = (function() {
                             break;
                         message.teeClusterAssignmentAction = $root.waproto.SyncActionValue.TeeClusterAssignmentAction.decode(reader, reader.size(), $undefined, _depth + 1, message.teeClusterAssignmentAction);
                         message._teeClusterAssignmentAction = "teeClusterAssignmentAction";
+                        continue;
+                    }
+                case 104: {
+                        if (wireType !== 2)
+                            break;
+                        message.channelsFolderChatPreferenceAction = $root.waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.decode(reader, reader.size(), $undefined, _depth + 1, message.channelsFolderChatPreferenceAction);
+                        message._channelsFolderChatPreferenceAction = "channelsFolderChatPreferenceAction";
                         continue;
                     }
                 }
@@ -290174,6 +288558,14 @@ $root.waproto = (function() {
                         return "teeClusterAssignmentAction." + error;
                 }
             }
+            if (message.channelsFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(message, "channelsFolderChatPreferenceAction")) {
+                properties._channelsFolderChatPreferenceAction = 1;
+                {
+                    var error = $root.waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.verify(message.channelsFolderChatPreferenceAction, _depth + 1);
+                    if (error)
+                        return "channelsFolderChatPreferenceAction." + error;
+                }
+            }
             return null;
         };
 
@@ -290669,6 +289061,11 @@ $root.waproto = (function() {
                     throw $TypeError(".waproto.SyncActionValue.teeClusterAssignmentAction: object expected");
                 message.teeClusterAssignmentAction = $root.waproto.SyncActionValue.TeeClusterAssignmentAction.fromObject(object.teeClusterAssignmentAction, _depth + 1);
             }
+            if (object.channelsFolderChatPreferenceAction != null) {
+                if (!$util.isObject(object.channelsFolderChatPreferenceAction))
+                    throw $TypeError(".waproto.SyncActionValue.channelsFolderChatPreferenceAction: object expected");
+                message.channelsFolderChatPreferenceAction = $root.waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.fromObject(object.channelsFolderChatPreferenceAction, _depth + 1);
+            }
             return message;
         };
 
@@ -290882,6 +289279,8 @@ $root.waproto = (function() {
                 object.businessFolderChatPreferenceAction = $root.waproto.SyncActionValue.BusinessFolderChatPreferenceAction.toObject(message.businessFolderChatPreferenceAction, options, _depth + 1);
             if (message.teeClusterAssignmentAction != null && $Object.hasOwnProperty.call(message, "teeClusterAssignmentAction"))
                 object.teeClusterAssignmentAction = $root.waproto.SyncActionValue.TeeClusterAssignmentAction.toObject(message.teeClusterAssignmentAction, options, _depth + 1);
+            if (message.channelsFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(message, "channelsFolderChatPreferenceAction"))
+                object.channelsFolderChatPreferenceAction = $root.waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.toObject(message.channelsFolderChatPreferenceAction, options, _depth + 1);
             return object;
         };
 
@@ -297171,6 +295570,319 @@ $root.waproto = (function() {
             };
 
             return CallLogAction;
+        })();
+
+        SyncActionValue.ChannelsFolderChatPreferenceAction = (function() {
+
+            /**
+             * Properties of a ChannelsFolderChatPreferenceAction.
+             * @typedef {Object} waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties
+             * @property {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference|null} [preference] ChannelsFolderChatPreferenceAction preference
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a ChannelsFolderChatPreferenceAction.
+             * @memberof waproto.SyncActionValue
+             * @interface IChannelsFolderChatPreferenceAction
+             * @augments waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties
+             * @deprecated Use waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties instead.
+             */
+
+            /**
+             * Shape of a ChannelsFolderChatPreferenceAction.
+             * @typedef {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties} waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape
+             */
+
+            /**
+             * Constructs a new ChannelsFolderChatPreferenceAction.
+             * @memberof waproto.SyncActionValue
+             * @classdesc Represents a ChannelsFolderChatPreferenceAction.
+             * @constructor
+             * @param {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            var ChannelsFolderChatPreferenceAction = function (properties) {
+                if (properties)
+                    for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * ChannelsFolderChatPreferenceAction preference.
+             * @member {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference|null|undefined} preference
+             * @memberof waproto.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @instance
+             */
+            ChannelsFolderChatPreferenceAction.prototype.preference = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(ChannelsFolderChatPreferenceAction.prototype, "_preference", {
+                get: $util.oneOfGetter($oneOfFields = ["preference"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new ChannelsFolderChatPreferenceAction instance using the specified properties.
+             * @function create
+             * @memberof waproto.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties=} [properties] Properties to set
+             * @returns {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction} ChannelsFolderChatPreferenceAction instance
+             * @type {{
+             *   (properties: waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape): waproto.SyncActionValue.ChannelsFolderChatPreferenceAction & waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape;
+             *   (properties?: waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties): waproto.SyncActionValue.ChannelsFolderChatPreferenceAction;
+             * }}
+             */
+            ChannelsFolderChatPreferenceAction.create = function(properties) {
+                return new ChannelsFolderChatPreferenceAction(properties);
+            };
+
+            /**
+             * Encodes the specified ChannelsFolderChatPreferenceAction message. Does not implicitly {@link waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.verify|verify} messages.
+             * @function encode
+             * @memberof waproto.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties} message ChannelsFolderChatPreferenceAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ChannelsFolderChatPreferenceAction.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.preference != null && $Object.hasOwnProperty.call(message, "preference"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.preference);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (var i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified ChannelsFolderChatPreferenceAction message, length delimited. Does not implicitly {@link waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof waproto.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties} message ChannelsFolderChatPreferenceAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ChannelsFolderChatPreferenceAction.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a ChannelsFolderChatPreferenceAction message from the specified reader or buffer.
+             * @function decode
+             * @memberof waproto.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction & waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape} ChannelsFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ChannelsFolderChatPreferenceAction.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.waproto.SyncActionValue.ChannelsFolderChatPreferenceAction();
+                while (reader.pos < end) {
+                    var start = reader.pos;
+                    var tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    var wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 0)
+                                break;
+                            message.preference = reader.int32();
+                            message._preference = "preference";
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a ChannelsFolderChatPreferenceAction message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof waproto.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction & waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape} ChannelsFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ChannelsFolderChatPreferenceAction.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a ChannelsFolderChatPreferenceAction message.
+             * @function verify
+             * @memberof waproto.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            ChannelsFolderChatPreferenceAction.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                var properties = {};
+                if (message.preference != null && $Object.hasOwnProperty.call(message, "preference")) {
+                    properties._preference = 1;
+                    if (typeof message.preference !== "number" || (message.preference | 0) !== message.preference)
+                        return "preference: enum value expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a ChannelsFolderChatPreferenceAction message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof waproto.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction} ChannelsFolderChatPreferenceAction
+             */
+            ChannelsFolderChatPreferenceAction.fromObject = function (object, _depth) {
+                if (object instanceof $root.waproto.SyncActionValue.ChannelsFolderChatPreferenceAction)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".waproto.SyncActionValue.ChannelsFolderChatPreferenceAction: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var message = new $root.waproto.SyncActionValue.ChannelsFolderChatPreferenceAction();
+                switch (object.preference) {
+                case "CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN":
+                case 0:
+                    message.preference = 0;
+                    break;
+                case "CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY":
+                case 1:
+                    message.preference = 1;
+                    break;
+                case "CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS":
+                case 2:
+                    message.preference = 2;
+                    break;
+                default:
+                    if (typeof object.preference === "number" && (object.preference | 0) === object.preference)
+                        message.preference = object.preference;
+                }
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a ChannelsFolderChatPreferenceAction message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof waproto.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction} message ChannelsFolderChatPreferenceAction
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            ChannelsFolderChatPreferenceAction.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var object = {};
+                if (message.preference != null && $Object.hasOwnProperty.call(message, "preference"))
+                    object.preference = options.enums === $String ? $root.waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference[message.preference] === $undefined ? message.preference : $root.waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference[message.preference] : message.preference;
+                return object;
+            };
+
+            /**
+             * Converts this ChannelsFolderChatPreferenceAction to JSON.
+             * @function toJSON
+             * @memberof waproto.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            ChannelsFolderChatPreferenceAction.prototype.toJSON = function() {
+                return ChannelsFolderChatPreferenceAction.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for ChannelsFolderChatPreferenceAction
+             * @function getTypeUrl
+             * @memberof waproto.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            ChannelsFolderChatPreferenceAction.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/waproto.SyncActionValue.ChannelsFolderChatPreferenceAction";
+            };
+
+            /**
+             * ChannelsFolderChatPreference enum.
+             * @name waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference
+             * @enum {number}
+             * @property {number} CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN=0 CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN value
+             * @property {number} CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY=1 CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY value
+             * @property {number} CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS=2 CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS value
+             */
+            ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference = (function() {
+                var valuesById = $Object.create(null), values = $Object.create(valuesById);
+                values[valuesById[0] = "CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN"] = 0;
+                values[valuesById[1] = "CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY"] = 1;
+                values[valuesById[2] = "CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS"] = 2;
+                return values;
+            })();
+
+            return ChannelsFolderChatPreferenceAction;
         })();
 
         SyncActionValue.ChatAssignmentAction = (function() {
@@ -340712,6 +339424,7 @@ $root.waproto = (function() {
          * @property {waproto.TEETelemetry.$Properties|null} [telemetry] TEEResponseMetadata telemetry
          * @property {boolean|null} [isLastChunk] TEEResponseMetadata isLastChunk
          * @property {waproto.TEEAdmissionRefusalReason|null} [admissionRefusalReason] TEEResponseMetadata admissionRefusalReason
+         * @property {waproto.AgentStateRootProvisioningResponse.Status|null} [agentStateRootStatus] TEEResponseMetadata agentStateRootStatus
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -340817,6 +339530,14 @@ $root.waproto = (function() {
          */
         TEEResponseMetadata.prototype.admissionRefusalReason = null;
 
+        /**
+         * TEEResponseMetadata agentStateRootStatus.
+         * @member {waproto.AgentStateRootProvisioningResponse.Status|null|undefined} agentStateRootStatus
+         * @memberof waproto.TEEResponseMetadata
+         * @instance
+         */
+        TEEResponseMetadata.prototype.agentStateRootStatus = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -340859,6 +339580,12 @@ $root.waproto = (function() {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(TEEResponseMetadata.prototype, "_admissionRefusalReason", {
             get: $util.oneOfGetter($oneOfFields = ["admissionRefusalReason"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TEEResponseMetadata.prototype, "_agentStateRootStatus", {
+            get: $util.oneOfGetter($oneOfFields = ["agentStateRootStatus"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -340914,6 +339641,8 @@ $root.waproto = (function() {
                 writer.uint32(/* id 8, wireType 0 =*/64).bool(message.isLastChunk);
             if (message.admissionRefusalReason != null && $Object.hasOwnProperty.call(message, "admissionRefusalReason"))
                 writer.uint32(/* id 9, wireType 0 =*/72).int32(message.admissionRefusalReason);
+            if (message.agentStateRootStatus != null && $Object.hasOwnProperty.call(message, "agentStateRootStatus"))
+                writer.uint32(/* id 10, wireType 0 =*/80).int32(message.agentStateRootStatus);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -341036,6 +339765,13 @@ $root.waproto = (function() {
                         message._admissionRefusalReason = "admissionRefusalReason";
                         continue;
                     }
+                case 10: {
+                        if (wireType !== 0)
+                            break;
+                        message.agentStateRootStatus = reader.int32();
+                        message._agentStateRootStatus = "agentStateRootStatus";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -341144,6 +339880,11 @@ $root.waproto = (function() {
                 properties._admissionRefusalReason = 1;
                 if (typeof message.admissionRefusalReason !== "number" || (message.admissionRefusalReason | 0) !== message.admissionRefusalReason)
                     return "admissionRefusalReason: enum value expected";
+            }
+            if (message.agentStateRootStatus != null && $Object.hasOwnProperty.call(message, "agentStateRootStatus")) {
+                properties._agentStateRootStatus = 1;
+                if (typeof message.agentStateRootStatus !== "number" || (message.agentStateRootStatus | 0) !== message.agentStateRootStatus)
+                    return "agentStateRootStatus: enum value expected";
             }
             return null;
         };
@@ -341271,6 +340012,43 @@ $root.waproto = (function() {
                 if (typeof object.admissionRefusalReason === "number" && (object.admissionRefusalReason | 0) === object.admissionRefusalReason)
                     message.admissionRefusalReason = object.admissionRefusalReason;
             }
+            switch (object.agentStateRootStatus) {
+            case "STATUS_UNSPECIFIED":
+            case 0:
+                message.agentStateRootStatus = 0;
+                break;
+            case "STATUS_STORED":
+            case 2:
+                message.agentStateRootStatus = 2;
+                break;
+            case "STATUS_INVALID_REQUEST":
+            case 3:
+                message.agentStateRootStatus = 3;
+                break;
+            case "STATUS_AUTH_REQUIRED":
+            case 4:
+                message.agentStateRootStatus = 4;
+                break;
+            case "STATUS_INVALID_PROOF":
+            case 6:
+                message.agentStateRootStatus = 6;
+                break;
+            case "STATUS_NO_CLUSTER":
+            case 8:
+                message.agentStateRootStatus = 8;
+                break;
+            case "STATUS_CONFLICT":
+            case 9:
+                message.agentStateRootStatus = 9;
+                break;
+            case "STATUS_RETRY":
+            case 10:
+                message.agentStateRootStatus = 10;
+                break;
+            default:
+                if (typeof object.agentStateRootStatus === "number" && (object.agentStateRootStatus | 0) === object.agentStateRootStatus)
+                    message.agentStateRootStatus = object.agentStateRootStatus;
+            }
             return message;
         };
 
@@ -341319,6 +340097,8 @@ $root.waproto = (function() {
                 object.isLastChunk = message.isLastChunk;
             if (message.admissionRefusalReason != null && $Object.hasOwnProperty.call(message, "admissionRefusalReason"))
                 object.admissionRefusalReason = options.enums === $String ? $root.waproto.TEEAdmissionRefusalReason[message.admissionRefusalReason] === $undefined ? message.admissionRefusalReason : $root.waproto.TEEAdmissionRefusalReason[message.admissionRefusalReason] : message.admissionRefusalReason;
+            if (message.agentStateRootStatus != null && $Object.hasOwnProperty.call(message, "agentStateRootStatus"))
+                object.agentStateRootStatus = options.enums === $String ? $root.waproto.AgentStateRootProvisioningResponse.Status[message.agentStateRootStatus] === $undefined ? message.agentStateRootStatus : $root.waproto.AgentStateRootProvisioningResponse.Status[message.agentStateRootStatus] : message.agentStateRootStatus;
             return object;
         };
 
@@ -344814,6 +343594,7 @@ $root.waproto = (function() {
          * @property {Array.<waproto.TEEClientToolResponse.$Properties>|null} [clientToolResponses] TeeChatRequest clientToolResponses
          * @property {waproto.PersonalizationInfo.$Properties|null} [personalizationInfo] TeeChatRequest personalizationInfo
          * @property {waproto.TEEPrefixCacheContext.$Properties|null} [prefixCacheContext] TeeChatRequest prefixCacheContext
+         * @property {Uint8Array|null} [agentStateRootKey] TeeChatRequest agentStateRootKey
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -344838,6 +343619,7 @@ $root.waproto = (function() {
          *   clientToolResponses?: Array.<waproto.TEEClientToolResponse.$Shape>|null;
          *   personalizationInfo?: waproto.PersonalizationInfo.$Shape|null;
          *   prefixCacheContext?: waproto.TEEPrefixCacheContext.$Shape|null;
+         *   agentStateRootKey?: Uint8Array|null;
          *   $unknowns?: Array.<Uint8Array>;
          * }} waproto.TeeChatRequest.$Shape
          */
@@ -344941,6 +343723,14 @@ $root.waproto = (function() {
          */
         TeeChatRequest.prototype.prefixCacheContext = null;
 
+        /**
+         * TeeChatRequest agentStateRootKey.
+         * @member {Uint8Array|null|undefined} agentStateRootKey
+         * @memberof waproto.TeeChatRequest
+         * @instance
+         */
+        TeeChatRequest.prototype.agentStateRootKey = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -344977,6 +343767,12 @@ $root.waproto = (function() {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(TeeChatRequest.prototype, "_prefixCacheContext", {
             get: $util.oneOfGetter($oneOfFields = ["prefixCacheContext"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TeeChatRequest.prototype, "_agentStateRootKey", {
+            get: $util.oneOfGetter($oneOfFields = ["agentStateRootKey"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -345038,6 +343834,8 @@ $root.waproto = (function() {
                 $root.waproto.PersonalizationInfo.encode(message.personalizationInfo, writer.uint32(/* id 9, wireType 2 =*/74).fork(), _depth + 1).ldelim();
             if (message.prefixCacheContext != null && $Object.hasOwnProperty.call(message, "prefixCacheContext"))
                 $root.waproto.TEEPrefixCacheContext.encode(message.prefixCacheContext, writer.uint32(/* id 18, wireType 2 =*/146).fork(), _depth + 1).ldelim();
+            if (message.agentStateRootKey != null && $Object.hasOwnProperty.call(message, "agentStateRootKey"))
+                writer.uint32(/* id 20, wireType 2 =*/162).bytes(message.agentStateRootKey);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -345197,6 +343995,13 @@ $root.waproto = (function() {
                         message._prefixCacheContext = "prefixCacheContext";
                         continue;
                     }
+                case 20: {
+                        if (wireType !== 2)
+                            break;
+                        message.agentStateRootKey = reader.bytes();
+                        message._agentStateRootKey = "agentStateRootKey";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -345331,6 +344136,11 @@ $root.waproto = (function() {
                         return "prefixCacheContext." + error;
                 }
             }
+            if (message.agentStateRootKey != null && $Object.hasOwnProperty.call(message, "agentStateRootKey")) {
+                properties._agentStateRootKey = 1;
+                if (!(message.agentStateRootKey && typeof message.agentStateRootKey.length === "number" || $util.isString(message.agentStateRootKey)))
+                    return "agentStateRootKey: buffer expected";
+            }
             return null;
         };
 
@@ -345424,6 +344234,11 @@ $root.waproto = (function() {
                     throw $TypeError(".waproto.TeeChatRequest.prefixCacheContext: object expected");
                 message.prefixCacheContext = $root.waproto.TEEPrefixCacheContext.fromObject(object.prefixCacheContext, _depth + 1);
             }
+            if (object.agentStateRootKey != null)
+                if (typeof object.agentStateRootKey === "string")
+                    $util.base64.decode(object.agentStateRootKey, message.agentStateRootKey = $util.newBuffer($util.base64.length(object.agentStateRootKey)), 0);
+                else if (object.agentStateRootKey.length >= 0)
+                    message.agentStateRootKey = object.agentStateRootKey;
             return message;
         };
 
@@ -345487,6 +344302,8 @@ $root.waproto = (function() {
                 object.personalizationInfo = $root.waproto.PersonalizationInfo.toObject(message.personalizationInfo, options, _depth + 1);
             if (message.prefixCacheContext != null && $Object.hasOwnProperty.call(message, "prefixCacheContext"))
                 object.prefixCacheContext = $root.waproto.TEEPrefixCacheContext.toObject(message.prefixCacheContext, options, _depth + 1);
+            if (message.agentStateRootKey != null && $Object.hasOwnProperty.call(message, "agentStateRootKey"))
+                object.agentStateRootKey = options.bytes === $String ? $util.base64.encode(message.agentStateRootKey, 0, message.agentStateRootKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.agentStateRootKey) : message.agentStateRootKey;
             return object;
         };
 

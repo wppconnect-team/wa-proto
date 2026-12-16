@@ -1,7 +1,7 @@
 syntax = "proto3";
 package waproto;
 
-/// WhatsApp Version: 2.3000.1059074161
+/// WhatsApp Version: 2.3000.1059265014
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -2442,6 +2442,7 @@ message DeviceCapabilities {
         optional bool effectiveMigrated = 1;
         optional int64 countdownEndsAt = 2;
         optional bool rolledBack = 3;
+        optional bool channelsFolder = 4;
     }
     
     message PhoneNumberSharing {
@@ -3339,40 +3340,6 @@ message MediaDigestsResponse {
 message MediaDomainInfo {
     optional MediaKeyDomain mediaKeyDomain = 1;
     optional bytes e2EeMediaKey = 2;
-}
-
-message MediaEntry {
-    optional bytes fileSha256 = 1;
-    optional bytes mediaKey = 2;
-    optional bytes fileEncSha256 = 3;
-    optional string directPath = 4;
-    optional int64 mediaKeyTimestamp = 5;
-    optional string serverMediaType = 6;
-    optional bytes uploadToken = 7;
-    optional bytes validatedTimestamp = 8;
-    optional bytes sidecar = 9;
-    optional string objectId = 10;
-    optional string fbid = 11;
-    optional DownloadableThumbnail downloadableThumbnail = 12;
-    optional string handle = 13;
-    optional string filename = 14;
-    optional ProgressiveJpegDetails progressiveJpegDetails = 15;
-    optional int64 size = 16;
-    optional int64 lastDownloadAttemptTimestamp = 17;
-    message DownloadableThumbnail {
-        optional bytes fileSha256 = 1;
-        optional bytes fileEncSha256 = 2;
-        optional string directPath = 3;
-        optional bytes mediaKey = 4;
-        optional int64 mediaKeyTimestamp = 5;
-        optional string objectId = 6;
-    }
-    
-    message ProgressiveJpegDetails {
-        repeated uint32 scanLengths = 1;
-        optional bytes sidecar = 2;
-    }
-    
 }
 
 enum MediaKeyDomain {
@@ -5884,6 +5851,7 @@ enum MutationProps {
     HATCH_CVM_SECRET_ACTION = 101;
     BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102;
     TEE_CLUSTER_ASSIGNMENT_ACTION = 103;
+    CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104;
     SHARE_OWN_PN = 10001;
     BUSINESS_BROADCAST_ACTION = 10002;
     AI_THREAD_DELETE_ACTION = 10003;
@@ -6965,6 +6933,7 @@ message SyncActionValue {
     optional HatchCVMSecretAction hatchCvmSecretAction = 101;
     optional BusinessFolderChatPreferenceAction businessFolderChatPreferenceAction = 102;
     optional TeeClusterAssignmentAction teeClusterAssignmentAction = 103;
+    optional ChannelsFolderChatPreferenceAction channelsFolderChatPreferenceAction = 104;
     message AgentAction {
         optional string name = 1;
         optional int32 deviceId = 2;
@@ -7100,6 +7069,15 @@ message SyncActionValue {
     
     message CallLogAction {
         optional CallLogRecord callLogRecord = 1;
+    }
+    
+    message ChannelsFolderChatPreferenceAction {
+        optional ChannelsFolderChatPreference preference = 1;
+        enum ChannelsFolderChatPreference {
+            CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0;
+            CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY = 1;
+            CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS = 2;
+        }
     }
     
     message ChatAssignmentAction {
@@ -8046,6 +8024,7 @@ message TEEResponseMetadata {
     optional TEETelemetry telemetry = 7;
     optional bool isLastChunk = 8;
     optional TEEAdmissionRefusalReason admissionRefusalReason = 9;
+    optional AgentStateRootProvisioningResponse.Status agentStateRootStatus = 10;
 }
 
 enum TEEResponseStatus {
@@ -8144,6 +8123,7 @@ message TeeChatRequest {
     repeated TEEClientToolResponse clientToolResponses = 8;
     optional PersonalizationInfo personalizationInfo = 9;
     optional TEEPrefixCacheContext prefixCacheContext = 18;
+    optional bytes agentStateRootKey = 20;
 }
 
 message TeeChatResponse {

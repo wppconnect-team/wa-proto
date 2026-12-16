@@ -33193,6 +33193,9 @@ export namespace waproto {
             /** NewsletterChatsMigration rolledBack. */
             rolledBack?: (boolean|null);
 
+            /** NewsletterChatsMigration channelsFolder. */
+            channelsFolder?: (boolean|null);
+
             /**
              * Creates a new NewsletterChatsMigration instance using the specified properties.
              * @param [properties] Properties to set
@@ -33285,6 +33288,9 @@ export namespace waproto {
 
                 /** NewsletterChatsMigration rolledBack */
                 rolledBack?: (boolean|null);
+
+                /** NewsletterChatsMigration channelsFolder */
+                channelsFolder?: (boolean|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
@@ -47118,489 +47124,6 @@ export namespace waproto {
 
         /** Shape of a MediaDomainInfo. */
         type $Shape = waproto.MediaDomainInfo.$Properties;
-    }
-
-    /**
-     * Properties of a MediaEntry.
-     * @deprecated Use waproto.MediaEntry.$Properties instead.
-     */
-    interface IMediaEntry extends waproto.MediaEntry.$Properties {
-    }
-
-    /** Represents a MediaEntry. */
-    class MediaEntry {
-
-        /**
-         * Constructs a new MediaEntry.
-         * @param [properties] Properties to set
-         */
-        constructor(properties?: waproto.MediaEntry.$Properties);
-
-        /** Unknown fields preserved while decoding when enabled */
-        $unknowns?: Uint8Array[];
-
-        /** MediaEntry fileSha256. */
-        fileSha256?: (Uint8Array|null);
-
-        /** MediaEntry mediaKey. */
-        mediaKey?: (Uint8Array|null);
-
-        /** MediaEntry fileEncSha256. */
-        fileEncSha256?: (Uint8Array|null);
-
-        /** MediaEntry directPath. */
-        directPath?: (string|null);
-
-        /** MediaEntry mediaKeyTimestamp. */
-        mediaKeyTimestamp?: (number|Long|null);
-
-        /** MediaEntry serverMediaType. */
-        serverMediaType?: (string|null);
-
-        /** MediaEntry uploadToken. */
-        uploadToken?: (Uint8Array|null);
-
-        /** MediaEntry validatedTimestamp. */
-        validatedTimestamp?: (Uint8Array|null);
-
-        /** MediaEntry sidecar. */
-        sidecar?: (Uint8Array|null);
-
-        /** MediaEntry objectId. */
-        objectId?: (string|null);
-
-        /** MediaEntry fbid. */
-        fbid?: (string|null);
-
-        /** MediaEntry downloadableThumbnail. */
-        downloadableThumbnail?: (waproto.MediaEntry.DownloadableThumbnail.$Properties|null);
-
-        /** MediaEntry handle. */
-        handle?: (string|null);
-
-        /** MediaEntry filename. */
-        filename?: (string|null);
-
-        /** MediaEntry progressiveJpegDetails. */
-        progressiveJpegDetails?: (waproto.MediaEntry.ProgressiveJpegDetails.$Properties|null);
-
-        /** MediaEntry size. */
-        size?: (number|Long|null);
-
-        /** MediaEntry lastDownloadAttemptTimestamp. */
-        lastDownloadAttemptTimestamp?: (number|Long|null);
-
-        /**
-         * Creates a new MediaEntry instance using the specified properties.
-         * @param [properties] Properties to set
-         * @returns MediaEntry instance
-         */
-        static create(properties: waproto.MediaEntry.$Shape): waproto.MediaEntry & waproto.MediaEntry.$Shape;
-        static create(properties?: waproto.MediaEntry.$Properties): waproto.MediaEntry;
-
-        /**
-         * Encodes the specified MediaEntry message. Does not implicitly {@link waproto.MediaEntry.verify|verify} messages.
-         * @param message MediaEntry message or plain object to encode
-         * @param [writer] Writer to encode to
-         * @returns Writer
-         */
-        static encode(message: waproto.MediaEntry.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
-
-        /**
-         * Encodes the specified MediaEntry message, length delimited. Does not implicitly {@link waproto.MediaEntry.verify|verify} messages.
-         * @param message MediaEntry message or plain object to encode
-         * @param [writer] Writer to encode to
-         * @returns Writer
-         */
-        static encodeDelimited(message: waproto.MediaEntry.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
-
-        /**
-         * Decodes a MediaEntry message from the specified reader or buffer.
-         * @param reader Reader or buffer to decode from
-         * @param [length] Message length if known beforehand
-         * @returns {waproto.MediaEntry & waproto.MediaEntry.$Shape} MediaEntry
-         * @throws {Error} If the payload is not a reader or valid buffer
-         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-         */
-        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.MediaEntry & waproto.MediaEntry.$Shape;
-
-        /**
-         * Decodes a MediaEntry message from the specified reader or buffer, length delimited.
-         * @param reader Reader or buffer to decode from
-         * @returns {waproto.MediaEntry & waproto.MediaEntry.$Shape} MediaEntry
-         * @throws {Error} If the payload is not a reader or valid buffer
-         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-         */
-        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.MediaEntry & waproto.MediaEntry.$Shape;
-
-        /**
-         * Verifies a MediaEntry message.
-         * @param message Plain object to verify
-         * @returns `null` if valid, otherwise the reason why it is not
-         */
-        static verify(message: { [k: string]: any }): (string|null);
-
-        /**
-         * Creates a MediaEntry message from a plain object. Also converts values to their respective internal types.
-         * @param object Plain object
-         * @returns MediaEntry
-         */
-        static fromObject(object: { [k: string]: any }): waproto.MediaEntry;
-
-        /**
-         * Creates a plain object from a MediaEntry message. Also converts values to other types if specified.
-         * @param message MediaEntry
-         * @param [options] Conversion options
-         * @returns Plain object
-         */
-        static toObject(message: waproto.MediaEntry, options?: $protobuf.IConversionOptions): { [k: string]: any };
-
-        /**
-         * Converts this MediaEntry to JSON.
-         * @returns JSON object
-         */
-        toJSON(): { [k: string]: any };
-
-        /**
-         * Gets the type url for MediaEntry
-         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
-         * @returns The type url
-         */
-        static getTypeUrl(prefix?: string): string;
-    }
-
-    namespace MediaEntry {
-
-        /** Properties of a MediaEntry. */
-        interface $Properties {
-
-            /** MediaEntry fileSha256 */
-            fileSha256?: (Uint8Array|null);
-
-            /** MediaEntry mediaKey */
-            mediaKey?: (Uint8Array|null);
-
-            /** MediaEntry fileEncSha256 */
-            fileEncSha256?: (Uint8Array|null);
-
-            /** MediaEntry directPath */
-            directPath?: (string|null);
-
-            /** MediaEntry mediaKeyTimestamp */
-            mediaKeyTimestamp?: (number|Long|null);
-
-            /** MediaEntry serverMediaType */
-            serverMediaType?: (string|null);
-
-            /** MediaEntry uploadToken */
-            uploadToken?: (Uint8Array|null);
-
-            /** MediaEntry validatedTimestamp */
-            validatedTimestamp?: (Uint8Array|null);
-
-            /** MediaEntry sidecar */
-            sidecar?: (Uint8Array|null);
-
-            /** MediaEntry objectId */
-            objectId?: (string|null);
-
-            /** MediaEntry fbid */
-            fbid?: (string|null);
-
-            /** MediaEntry downloadableThumbnail */
-            downloadableThumbnail?: (waproto.MediaEntry.DownloadableThumbnail.$Properties|null);
-
-            /** MediaEntry handle */
-            handle?: (string|null);
-
-            /** MediaEntry filename */
-            filename?: (string|null);
-
-            /** MediaEntry progressiveJpegDetails */
-            progressiveJpegDetails?: (waproto.MediaEntry.ProgressiveJpegDetails.$Properties|null);
-
-            /** MediaEntry size */
-            size?: (number|Long|null);
-
-            /** MediaEntry lastDownloadAttemptTimestamp */
-            lastDownloadAttemptTimestamp?: (number|Long|null);
-
-            /** Unknown fields preserved while decoding when enabled */
-            $unknowns?: Uint8Array[];
-        }
-
-        /** Shape of a MediaEntry. */
-        type $Shape = waproto.MediaEntry.$Properties;
-
-        /**
-         * Properties of a DownloadableThumbnail.
-         * @deprecated Use waproto.MediaEntry.DownloadableThumbnail.$Properties instead.
-         */
-        interface IDownloadableThumbnail extends waproto.MediaEntry.DownloadableThumbnail.$Properties {
-        }
-
-        /** Represents a DownloadableThumbnail. */
-        class DownloadableThumbnail {
-
-            /**
-             * Constructs a new DownloadableThumbnail.
-             * @param [properties] Properties to set
-             */
-            constructor(properties?: waproto.MediaEntry.DownloadableThumbnail.$Properties);
-
-            /** Unknown fields preserved while decoding when enabled */
-            $unknowns?: Uint8Array[];
-
-            /** DownloadableThumbnail fileSha256. */
-            fileSha256?: (Uint8Array|null);
-
-            /** DownloadableThumbnail fileEncSha256. */
-            fileEncSha256?: (Uint8Array|null);
-
-            /** DownloadableThumbnail directPath. */
-            directPath?: (string|null);
-
-            /** DownloadableThumbnail mediaKey. */
-            mediaKey?: (Uint8Array|null);
-
-            /** DownloadableThumbnail mediaKeyTimestamp. */
-            mediaKeyTimestamp?: (number|Long|null);
-
-            /** DownloadableThumbnail objectId. */
-            objectId?: (string|null);
-
-            /**
-             * Creates a new DownloadableThumbnail instance using the specified properties.
-             * @param [properties] Properties to set
-             * @returns DownloadableThumbnail instance
-             */
-            static create(properties: waproto.MediaEntry.DownloadableThumbnail.$Shape): waproto.MediaEntry.DownloadableThumbnail & waproto.MediaEntry.DownloadableThumbnail.$Shape;
-            static create(properties?: waproto.MediaEntry.DownloadableThumbnail.$Properties): waproto.MediaEntry.DownloadableThumbnail;
-
-            /**
-             * Encodes the specified DownloadableThumbnail message. Does not implicitly {@link waproto.MediaEntry.DownloadableThumbnail.verify|verify} messages.
-             * @param message DownloadableThumbnail message or plain object to encode
-             * @param [writer] Writer to encode to
-             * @returns Writer
-             */
-            static encode(message: waproto.MediaEntry.DownloadableThumbnail.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
-
-            /**
-             * Encodes the specified DownloadableThumbnail message, length delimited. Does not implicitly {@link waproto.MediaEntry.DownloadableThumbnail.verify|verify} messages.
-             * @param message DownloadableThumbnail message or plain object to encode
-             * @param [writer] Writer to encode to
-             * @returns Writer
-             */
-            static encodeDelimited(message: waproto.MediaEntry.DownloadableThumbnail.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
-
-            /**
-             * Decodes a DownloadableThumbnail message from the specified reader or buffer.
-             * @param reader Reader or buffer to decode from
-             * @param [length] Message length if known beforehand
-             * @returns {waproto.MediaEntry.DownloadableThumbnail & waproto.MediaEntry.DownloadableThumbnail.$Shape} DownloadableThumbnail
-             * @throws {Error} If the payload is not a reader or valid buffer
-             * @throws {$protobuf.util.ProtocolError} If required fields are missing
-             */
-            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.MediaEntry.DownloadableThumbnail & waproto.MediaEntry.DownloadableThumbnail.$Shape;
-
-            /**
-             * Decodes a DownloadableThumbnail message from the specified reader or buffer, length delimited.
-             * @param reader Reader or buffer to decode from
-             * @returns {waproto.MediaEntry.DownloadableThumbnail & waproto.MediaEntry.DownloadableThumbnail.$Shape} DownloadableThumbnail
-             * @throws {Error} If the payload is not a reader or valid buffer
-             * @throws {$protobuf.util.ProtocolError} If required fields are missing
-             */
-            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.MediaEntry.DownloadableThumbnail & waproto.MediaEntry.DownloadableThumbnail.$Shape;
-
-            /**
-             * Verifies a DownloadableThumbnail message.
-             * @param message Plain object to verify
-             * @returns `null` if valid, otherwise the reason why it is not
-             */
-            static verify(message: { [k: string]: any }): (string|null);
-
-            /**
-             * Creates a DownloadableThumbnail message from a plain object. Also converts values to their respective internal types.
-             * @param object Plain object
-             * @returns DownloadableThumbnail
-             */
-            static fromObject(object: { [k: string]: any }): waproto.MediaEntry.DownloadableThumbnail;
-
-            /**
-             * Creates a plain object from a DownloadableThumbnail message. Also converts values to other types if specified.
-             * @param message DownloadableThumbnail
-             * @param [options] Conversion options
-             * @returns Plain object
-             */
-            static toObject(message: waproto.MediaEntry.DownloadableThumbnail, options?: $protobuf.IConversionOptions): { [k: string]: any };
-
-            /**
-             * Converts this DownloadableThumbnail to JSON.
-             * @returns JSON object
-             */
-            toJSON(): { [k: string]: any };
-
-            /**
-             * Gets the type url for DownloadableThumbnail
-             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
-             * @returns The type url
-             */
-            static getTypeUrl(prefix?: string): string;
-        }
-
-        namespace DownloadableThumbnail {
-
-            /** Properties of a DownloadableThumbnail. */
-            interface $Properties {
-
-                /** DownloadableThumbnail fileSha256 */
-                fileSha256?: (Uint8Array|null);
-
-                /** DownloadableThumbnail fileEncSha256 */
-                fileEncSha256?: (Uint8Array|null);
-
-                /** DownloadableThumbnail directPath */
-                directPath?: (string|null);
-
-                /** DownloadableThumbnail mediaKey */
-                mediaKey?: (Uint8Array|null);
-
-                /** DownloadableThumbnail mediaKeyTimestamp */
-                mediaKeyTimestamp?: (number|Long|null);
-
-                /** DownloadableThumbnail objectId */
-                objectId?: (string|null);
-
-                /** Unknown fields preserved while decoding when enabled */
-                $unknowns?: Uint8Array[];
-            }
-
-            /** Shape of a DownloadableThumbnail. */
-            type $Shape = waproto.MediaEntry.DownloadableThumbnail.$Properties;
-        }
-
-        /**
-         * Properties of a ProgressiveJpegDetails.
-         * @deprecated Use waproto.MediaEntry.ProgressiveJpegDetails.$Properties instead.
-         */
-        interface IProgressiveJpegDetails extends waproto.MediaEntry.ProgressiveJpegDetails.$Properties {
-        }
-
-        /** Represents a ProgressiveJpegDetails. */
-        class ProgressiveJpegDetails {
-
-            /**
-             * Constructs a new ProgressiveJpegDetails.
-             * @param [properties] Properties to set
-             */
-            constructor(properties?: waproto.MediaEntry.ProgressiveJpegDetails.$Properties);
-
-            /** Unknown fields preserved while decoding when enabled */
-            $unknowns?: Uint8Array[];
-
-            /** ProgressiveJpegDetails scanLengths. */
-            scanLengths: number[];
-
-            /** ProgressiveJpegDetails sidecar. */
-            sidecar?: (Uint8Array|null);
-
-            /**
-             * Creates a new ProgressiveJpegDetails instance using the specified properties.
-             * @param [properties] Properties to set
-             * @returns ProgressiveJpegDetails instance
-             */
-            static create(properties: waproto.MediaEntry.ProgressiveJpegDetails.$Shape): waproto.MediaEntry.ProgressiveJpegDetails & waproto.MediaEntry.ProgressiveJpegDetails.$Shape;
-            static create(properties?: waproto.MediaEntry.ProgressiveJpegDetails.$Properties): waproto.MediaEntry.ProgressiveJpegDetails;
-
-            /**
-             * Encodes the specified ProgressiveJpegDetails message. Does not implicitly {@link waproto.MediaEntry.ProgressiveJpegDetails.verify|verify} messages.
-             * @param message ProgressiveJpegDetails message or plain object to encode
-             * @param [writer] Writer to encode to
-             * @returns Writer
-             */
-            static encode(message: waproto.MediaEntry.ProgressiveJpegDetails.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
-
-            /**
-             * Encodes the specified ProgressiveJpegDetails message, length delimited. Does not implicitly {@link waproto.MediaEntry.ProgressiveJpegDetails.verify|verify} messages.
-             * @param message ProgressiveJpegDetails message or plain object to encode
-             * @param [writer] Writer to encode to
-             * @returns Writer
-             */
-            static encodeDelimited(message: waproto.MediaEntry.ProgressiveJpegDetails.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
-
-            /**
-             * Decodes a ProgressiveJpegDetails message from the specified reader or buffer.
-             * @param reader Reader or buffer to decode from
-             * @param [length] Message length if known beforehand
-             * @returns {waproto.MediaEntry.ProgressiveJpegDetails & waproto.MediaEntry.ProgressiveJpegDetails.$Shape} ProgressiveJpegDetails
-             * @throws {Error} If the payload is not a reader or valid buffer
-             * @throws {$protobuf.util.ProtocolError} If required fields are missing
-             */
-            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.MediaEntry.ProgressiveJpegDetails & waproto.MediaEntry.ProgressiveJpegDetails.$Shape;
-
-            /**
-             * Decodes a ProgressiveJpegDetails message from the specified reader or buffer, length delimited.
-             * @param reader Reader or buffer to decode from
-             * @returns {waproto.MediaEntry.ProgressiveJpegDetails & waproto.MediaEntry.ProgressiveJpegDetails.$Shape} ProgressiveJpegDetails
-             * @throws {Error} If the payload is not a reader or valid buffer
-             * @throws {$protobuf.util.ProtocolError} If required fields are missing
-             */
-            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.MediaEntry.ProgressiveJpegDetails & waproto.MediaEntry.ProgressiveJpegDetails.$Shape;
-
-            /**
-             * Verifies a ProgressiveJpegDetails message.
-             * @param message Plain object to verify
-             * @returns `null` if valid, otherwise the reason why it is not
-             */
-            static verify(message: { [k: string]: any }): (string|null);
-
-            /**
-             * Creates a ProgressiveJpegDetails message from a plain object. Also converts values to their respective internal types.
-             * @param object Plain object
-             * @returns ProgressiveJpegDetails
-             */
-            static fromObject(object: { [k: string]: any }): waproto.MediaEntry.ProgressiveJpegDetails;
-
-            /**
-             * Creates a plain object from a ProgressiveJpegDetails message. Also converts values to other types if specified.
-             * @param message ProgressiveJpegDetails
-             * @param [options] Conversion options
-             * @returns Plain object
-             */
-            static toObject(message: waproto.MediaEntry.ProgressiveJpegDetails, options?: $protobuf.IConversionOptions): { [k: string]: any };
-
-            /**
-             * Converts this ProgressiveJpegDetails to JSON.
-             * @returns JSON object
-             */
-            toJSON(): { [k: string]: any };
-
-            /**
-             * Gets the type url for ProgressiveJpegDetails
-             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
-             * @returns The type url
-             */
-            static getTypeUrl(prefix?: string): string;
-        }
-
-        namespace ProgressiveJpegDetails {
-
-            /** Properties of a ProgressiveJpegDetails. */
-            interface $Properties {
-
-                /** ProgressiveJpegDetails scanLengths */
-                scanLengths?: (number[]|null);
-
-                /** ProgressiveJpegDetails sidecar */
-                sidecar?: (Uint8Array|null);
-
-                /** Unknown fields preserved while decoding when enabled */
-                $unknowns?: Uint8Array[];
-            }
-
-            /** Shape of a ProgressiveJpegDetails. */
-            type $Shape = waproto.MediaEntry.ProgressiveJpegDetails.$Properties;
-        }
     }
 
     /** MediaKeyDomain enum. */
@@ -81473,6 +80996,9 @@ export namespace waproto {
         /** TEE_CLUSTER_ASSIGNMENT_ACTION value */
         TEE_CLUSTER_ASSIGNMENT_ACTION = 103,
 
+        /** CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION value */
+        CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104,
+
         /** SHARE_OWN_PN value */
         SHARE_OWN_PN = 10001,
 
@@ -97171,6 +96697,9 @@ export namespace waproto {
         /** SyncActionValue teeClusterAssignmentAction. */
         teeClusterAssignmentAction?: (waproto.SyncActionValue.TeeClusterAssignmentAction.$Properties|null);
 
+        /** SyncActionValue channelsFolderChatPreferenceAction. */
+        channelsFolderChatPreferenceAction?: (waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties|null);
+
         /**
          * Creates a new SyncActionValue instance using the specified properties.
          * @param [properties] Properties to set
@@ -97537,6 +97066,9 @@ export namespace waproto {
             /** SyncActionValue teeClusterAssignmentAction */
             teeClusterAssignmentAction?: (waproto.SyncActionValue.TeeClusterAssignmentAction.$Properties|null);
 
+            /** SyncActionValue channelsFolderChatPreferenceAction */
+            channelsFolderChatPreferenceAction?: (waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties|null);
+
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
         }
@@ -97637,6 +97169,7 @@ export namespace waproto {
           hatchCvmSecretAction?: waproto.SyncActionValue.HatchCVMSecretAction.$Shape|null;
           businessFolderChatPreferenceAction?: waproto.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape|null;
           teeClusterAssignmentAction?: waproto.SyncActionValue.TeeClusterAssignmentAction.$Shape|null;
+          channelsFolderChatPreferenceAction?: waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -100007,6 +99540,136 @@ export namespace waproto {
 
             /** Shape of a CallLogAction. */
             type $Shape = waproto.SyncActionValue.CallLogAction.$Properties;
+        }
+
+        /**
+         * Properties of a ChannelsFolderChatPreferenceAction.
+         * @deprecated Use waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties instead.
+         */
+        interface IChannelsFolderChatPreferenceAction extends waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties {
+        }
+
+        /** Represents a ChannelsFolderChatPreferenceAction. */
+        class ChannelsFolderChatPreferenceAction {
+
+            /**
+             * Constructs a new ChannelsFolderChatPreferenceAction.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** ChannelsFolderChatPreferenceAction preference. */
+            preference?: (waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference|null);
+
+            /**
+             * Creates a new ChannelsFolderChatPreferenceAction instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns ChannelsFolderChatPreferenceAction instance
+             */
+            static create(properties: waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape): waproto.SyncActionValue.ChannelsFolderChatPreferenceAction & waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape;
+            static create(properties?: waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties): waproto.SyncActionValue.ChannelsFolderChatPreferenceAction;
+
+            /**
+             * Encodes the specified ChannelsFolderChatPreferenceAction message. Does not implicitly {@link waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.verify|verify} messages.
+             * @param message ChannelsFolderChatPreferenceAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified ChannelsFolderChatPreferenceAction message, length delimited. Does not implicitly {@link waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.verify|verify} messages.
+             * @param message ChannelsFolderChatPreferenceAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a ChannelsFolderChatPreferenceAction message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction & waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape} ChannelsFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.SyncActionValue.ChannelsFolderChatPreferenceAction & waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape;
+
+            /**
+             * Decodes a ChannelsFolderChatPreferenceAction message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {waproto.SyncActionValue.ChannelsFolderChatPreferenceAction & waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape} ChannelsFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.SyncActionValue.ChannelsFolderChatPreferenceAction & waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape;
+
+            /**
+             * Verifies a ChannelsFolderChatPreferenceAction message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a ChannelsFolderChatPreferenceAction message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns ChannelsFolderChatPreferenceAction
+             */
+            static fromObject(object: { [k: string]: any }): waproto.SyncActionValue.ChannelsFolderChatPreferenceAction;
+
+            /**
+             * Creates a plain object from a ChannelsFolderChatPreferenceAction message. Also converts values to other types if specified.
+             * @param message ChannelsFolderChatPreferenceAction
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: waproto.SyncActionValue.ChannelsFolderChatPreferenceAction, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this ChannelsFolderChatPreferenceAction to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for ChannelsFolderChatPreferenceAction
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace ChannelsFolderChatPreferenceAction {
+
+            /** Properties of a ChannelsFolderChatPreferenceAction. */
+            interface $Properties {
+
+                /** ChannelsFolderChatPreferenceAction preference */
+                preference?: (waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a ChannelsFolderChatPreferenceAction. */
+            type $Shape = waproto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties;
+
+            /** ChannelsFolderChatPreference enum. */
+            enum ChannelsFolderChatPreference {
+
+                /** CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN value */
+                CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0,
+
+                /** CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY value */
+                CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY = 1,
+
+                /** CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS value */
+                CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS = 2
+            }
         }
 
         /**
@@ -115577,6 +115240,9 @@ export namespace waproto {
         /** TEEResponseMetadata admissionRefusalReason. */
         admissionRefusalReason?: (waproto.TEEAdmissionRefusalReason|null);
 
+        /** TEEResponseMetadata agentStateRootStatus. */
+        agentStateRootStatus?: (waproto.AgentStateRootProvisioningResponse.Status|null);
+
         /**
          * Creates a new TEEResponseMetadata instance using the specified properties.
          * @param [properties] Properties to set
@@ -115687,6 +115353,9 @@ export namespace waproto {
 
             /** TEEResponseMetadata admissionRefusalReason */
             admissionRefusalReason?: (waproto.TEEAdmissionRefusalReason|null);
+
+            /** TEEResponseMetadata agentStateRootStatus */
+            agentStateRootStatus?: (waproto.AgentStateRootProvisioningResponse.Status|null);
 
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
@@ -117007,6 +116676,9 @@ export namespace waproto {
         /** TeeChatRequest prefixCacheContext. */
         prefixCacheContext?: (waproto.TEEPrefixCacheContext.$Properties|null);
 
+        /** TeeChatRequest agentStateRootKey. */
+        agentStateRootKey?: (Uint8Array|null);
+
         /**
          * Creates a new TeeChatRequest instance using the specified properties.
          * @param [properties] Properties to set
@@ -117121,6 +116793,9 @@ export namespace waproto {
             /** TeeChatRequest prefixCacheContext */
             prefixCacheContext?: (waproto.TEEPrefixCacheContext.$Properties|null);
 
+            /** TeeChatRequest agentStateRootKey */
+            agentStateRootKey?: (Uint8Array|null);
+
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
         }
@@ -117137,6 +116812,7 @@ export namespace waproto {
           clientToolResponses?: waproto.TEEClientToolResponse.$Shape[]|null;
           personalizationInfo?: waproto.PersonalizationInfo.$Shape|null;
           prefixCacheContext?: waproto.TEEPrefixCacheContext.$Shape|null;
+          agentStateRootKey?: Uint8Array|null;
           $unknowns?: Uint8Array[];
         };
     }
