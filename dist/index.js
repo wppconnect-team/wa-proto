@@ -27992,6 +27992,10 @@ $root.waproto = (function() {
                     case 100:
                         message.capabilities[message.capabilities.length] = 100;
                         break;
+                    case "HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED":
+                    case 101:
+                        message.capabilities[message.capabilities.length] = 101;
+                        break;
                     default:
                         if (typeof object.capabilities[i] === "number" && (object.capabilities[i] | 0) === object.capabilities[i])
                             message.capabilities[message.capabilities.length] = object.capabilities[i];
@@ -28157,6 +28161,7 @@ $root.waproto = (function() {
          * @property {number} AI_MUSE_WALLET_SETUP_UR_ENABLED=98 AI_MUSE_WALLET_SETUP_UR_ENABLED value
          * @property {number} AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED=99 AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED value
          * @property {number} AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED=100 AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED value
+         * @property {number} HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED=101 HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED value
          */
         BotCapabilityMetadata.BotCapabilityType = (function() {
             var valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -28261,6 +28266,7 @@ $root.waproto = (function() {
             values[valuesById[98] = "AI_MUSE_WALLET_SETUP_UR_ENABLED"] = 98;
             values[valuesById[99] = "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED"] = 99;
             values[valuesById[100] = "AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED"] = 100;
+            values[valuesById[101] = "HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED"] = 101;
             return values;
         })();
 
@@ -37827,6 +37833,7 @@ $root.waproto = (function() {
          * @property {waproto.BotInterjectionMetadata.$Properties|null} [interjectionMetadata] BotMetadata interjectionMetadata
          * @property {waproto.BotResponsePartMetadata.$Properties|null} [responsePartMetadata] BotMetadata responsePartMetadata
          * @property {waproto.BotPromptTemplateMetadata.$Properties|null} [promptTemplateMetadata] BotMetadata promptTemplateMetadata
+         * @property {waproto.BotMetadata.StreamPhase|null} [streamPhase] BotMetadata streamPhase
          * @property {Uint8Array|null} [internalMetadata] BotMetadata internalMetadata
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
@@ -38228,6 +38235,14 @@ $root.waproto = (function() {
         BotMetadata.prototype.promptTemplateMetadata = null;
 
         /**
+         * BotMetadata streamPhase.
+         * @member {waproto.BotMetadata.StreamPhase|null|undefined} streamPhase
+         * @memberof waproto.BotMetadata
+         * @instance
+         */
+        BotMetadata.prototype.streamPhase = null;
+
+        /**
          * BotMetadata internalMetadata.
          * @member {Uint8Array|null|undefined} internalMetadata
          * @memberof waproto.BotMetadata
@@ -38515,6 +38530,12 @@ $root.waproto = (function() {
         });
 
         // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(BotMetadata.prototype, "_streamPhase", {
+            get: $util.oneOfGetter($oneOfFields = ["streamPhase"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
         $Object.defineProperty(BotMetadata.prototype, "_internalMetadata", {
             get: $util.oneOfGetter($oneOfFields = ["internalMetadata"]),
             set: $util.oneOfSetter($oneOfFields)
@@ -38644,6 +38665,8 @@ $root.waproto = (function() {
                 $root.waproto.BotResponsePartMetadata.encode(message.responsePartMetadata, writer.uint32(/* id 46, wireType 2 =*/370).fork(), _depth + 1).ldelim();
             if (message.promptTemplateMetadata != null && $Object.hasOwnProperty.call(message, "promptTemplateMetadata"))
                 $root.waproto.BotPromptTemplateMetadata.encode(message.promptTemplateMetadata, writer.uint32(/* id 47, wireType 2 =*/378).fork(), _depth + 1).ldelim();
+            if (message.streamPhase != null && $Object.hasOwnProperty.call(message, "streamPhase"))
+                writer.uint32(/* id 48, wireType 0 =*/384).int32(message.streamPhase);
             if (message.internalMetadata != null && $Object.hasOwnProperty.call(message, "internalMetadata"))
                 writer.uint32(/* id 999, wireType 2 =*/7994).bytes(message.internalMetadata);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
@@ -38683,7 +38706,7 @@ $root.waproto = (function() {
                 _depth = 0;
             if (_depth > $Reader.recursionLimit)
                 throw $Error("max depth exceeded");
-            var end, message;
+            var end, message, value;
             if (length === $undefined)
                 end = reader.len;
             else {
@@ -39023,6 +39046,13 @@ $root.waproto = (function() {
                             break;
                         message.promptTemplateMetadata = $root.waproto.BotPromptTemplateMetadata.decode(reader, reader.size(), $undefined, _depth + 1, message.promptTemplateMetadata);
                         message._promptTemplateMetadata = "promptTemplateMetadata";
+                        continue;
+                    }
+                case 48: {
+                        if (wireType !== 0)
+                            break;
+                        message.streamPhase = reader.int32();
+                        message._streamPhase = "streamPhase";
                         continue;
                     }
                 case 999: {
@@ -39425,6 +39455,11 @@ $root.waproto = (function() {
                         return "promptTemplateMetadata." + error;
                 }
             }
+            if (message.streamPhase != null && $Object.hasOwnProperty.call(message, "streamPhase")) {
+                properties._streamPhase = 1;
+                if (typeof message.streamPhase !== "number" || (message.streamPhase | 0) !== message.streamPhase)
+                    return "streamPhase: enum value expected";
+            }
             if (message.internalMetadata != null && $Object.hasOwnProperty.call(message, "internalMetadata")) {
                 properties._internalMetadata = 1;
                 if (!(message.internalMetadata && typeof message.internalMetadata.length === "number" || $util.isString(message.internalMetadata)))
@@ -39660,6 +39695,27 @@ $root.waproto = (function() {
                     throw $TypeError(".waproto.BotMetadata.promptTemplateMetadata: object expected");
                 message.promptTemplateMetadata = $root.waproto.BotPromptTemplateMetadata.fromObject(object.promptTemplateMetadata, _depth + 1);
             }
+            switch (object.streamPhase) {
+            case "UNSPECIFIED":
+            case 0:
+                message.streamPhase = 0;
+                break;
+            case "FIRST":
+            case 1:
+                message.streamPhase = 1;
+                break;
+            case "INNER":
+            case 2:
+                message.streamPhase = 2;
+                break;
+            case "LAST":
+            case 3:
+                message.streamPhase = 3;
+                break;
+            default:
+                if (typeof object.streamPhase === "number" && (object.streamPhase | 0) === object.streamPhase)
+                    message.streamPhase = object.streamPhase;
+            }
             if (object.internalMetadata != null)
                 if (typeof object.internalMetadata === "string")
                     $util.base64.decode(object.internalMetadata, message.internalMetadata = $util.newBuffer($util.base64.length(object.internalMetadata)), 0);
@@ -39777,6 +39833,8 @@ $root.waproto = (function() {
                 object.responsePartMetadata = $root.waproto.BotResponsePartMetadata.toObject(message.responsePartMetadata, options, _depth + 1);
             if (message.promptTemplateMetadata != null && $Object.hasOwnProperty.call(message, "promptTemplateMetadata"))
                 object.promptTemplateMetadata = $root.waproto.BotPromptTemplateMetadata.toObject(message.promptTemplateMetadata, options, _depth + 1);
+            if (message.streamPhase != null && $Object.hasOwnProperty.call(message, "streamPhase"))
+                object.streamPhase = options.enums === $String ? $root.waproto.BotMetadata.StreamPhase[message.streamPhase] === $undefined ? message.streamPhase : $root.waproto.BotMetadata.StreamPhase[message.streamPhase] : message.streamPhase;
             if (message.internalMetadata != null && $Object.hasOwnProperty.call(message, "internalMetadata"))
                 object.internalMetadata = options.bytes === $String ? $util.base64.encode(message.internalMetadata, 0, message.internalMetadata.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.internalMetadata) : message.internalMetadata;
             return object;
@@ -39806,6 +39864,24 @@ $root.waproto = (function() {
                 prefix = "type.googleapis.com";
             return prefix + "/waproto.BotMetadata";
         };
+
+        /**
+         * StreamPhase enum.
+         * @name waproto.BotMetadata.StreamPhase
+         * @enum {number}
+         * @property {number} UNSPECIFIED=0 UNSPECIFIED value
+         * @property {number} FIRST=1 FIRST value
+         * @property {number} INNER=2 INNER value
+         * @property {number} LAST=3 LAST value
+         */
+        BotMetadata.StreamPhase = (function() {
+            var valuesById = $Object.create(null), values = $Object.create(valuesById);
+            values[valuesById[0] = "UNSPECIFIED"] = 0;
+            values[valuesById[1] = "FIRST"] = 1;
+            values[valuesById[2] = "INNER"] = 2;
+            values[valuesById[3] = "LAST"] = 3;
+            return values;
+        })();
 
         return BotMetadata;
     })();
@@ -54037,6 +54113,7 @@ $root.waproto = (function() {
              * @typedef {Object} waproto.CertChain.NoiseCertificate.$Properties
              * @property {Uint8Array|null} [details] NoiseCertificate details
              * @property {Uint8Array|null} [signature] NoiseCertificate signature
+             * @property {Uint8Array|null} [altSignature] NoiseCertificate altSignature
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -54084,6 +54161,14 @@ $root.waproto = (function() {
              */
             NoiseCertificate.prototype.signature = null;
 
+            /**
+             * NoiseCertificate altSignature.
+             * @member {Uint8Array|null|undefined} altSignature
+             * @memberof waproto.CertChain.NoiseCertificate
+             * @instance
+             */
+            NoiseCertificate.prototype.altSignature = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -54096,6 +54181,12 @@ $root.waproto = (function() {
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(NoiseCertificate.prototype, "_signature", {
                 get: $util.oneOfGetter($oneOfFields = ["signature"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(NoiseCertificate.prototype, "_altSignature", {
+                get: $util.oneOfGetter($oneOfFields = ["altSignature"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -54135,6 +54226,8 @@ $root.waproto = (function() {
                     writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.details);
                 if (message.signature != null && $Object.hasOwnProperty.call(message, "signature"))
                     writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.signature);
+                if (message.altSignature != null && $Object.hasOwnProperty.call(message, "altSignature"))
+                    writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.altSignature);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -54206,6 +54299,13 @@ $root.waproto = (function() {
                             message._signature = "signature";
                             continue;
                         }
+                    case 3: {
+                            if (wireType !== 2)
+                                break;
+                            message.altSignature = reader.bytes();
+                            message._altSignature = "altSignature";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -54265,6 +54365,11 @@ $root.waproto = (function() {
                     if (!(message.signature && typeof message.signature.length === "number" || $util.isString(message.signature)))
                         return "signature: buffer expected";
                 }
+                if (message.altSignature != null && $Object.hasOwnProperty.call(message, "altSignature")) {
+                    properties._altSignature = 1;
+                    if (!(message.altSignature && typeof message.altSignature.length === "number" || $util.isString(message.altSignature)))
+                        return "altSignature: buffer expected";
+                }
                 return null;
             };
 
@@ -54296,6 +54401,11 @@ $root.waproto = (function() {
                         $util.base64.decode(object.signature, message.signature = $util.newBuffer($util.base64.length(object.signature)), 0);
                     else if (object.signature.length >= 0)
                         message.signature = object.signature;
+                if (object.altSignature != null)
+                    if (typeof object.altSignature === "string")
+                        $util.base64.decode(object.altSignature, message.altSignature = $util.newBuffer($util.base64.length(object.altSignature)), 0);
+                    else if (object.altSignature.length >= 0)
+                        message.altSignature = object.altSignature;
                 return message;
             };
 
@@ -54320,6 +54430,8 @@ $root.waproto = (function() {
                     object.details = options.bytes === $String ? $util.base64.encode(message.details, 0, message.details.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.details) : message.details;
                 if (message.signature != null && $Object.hasOwnProperty.call(message, "signature"))
                     object.signature = options.bytes === $String ? $util.base64.encode(message.signature, 0, message.signature.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.signature) : message.signature;
+                if (message.altSignature != null && $Object.hasOwnProperty.call(message, "altSignature"))
+                    object.altSignature = options.bytes === $String ? $util.base64.encode(message.altSignature, 0, message.altSignature.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.altSignature) : message.altSignature;
                 return object;
             };
 
@@ -54358,6 +54470,8 @@ $root.waproto = (function() {
                  * @property {Uint8Array|null} [key] Details key
                  * @property {number|Long|null} [notBefore] Details notBefore
                  * @property {number|Long|null} [notAfter] Details notAfter
+                 * @property {Uint8Array|null} [altKey] Details altKey
+                 * @property {waproto.CertChain.NoiseCertificate.Details.CertificateProfile|null} [certificateProfile] Details certificateProfile
                  * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
                  */
 
@@ -54429,6 +54543,22 @@ $root.waproto = (function() {
                  */
                 Details.prototype.notAfter = null;
 
+                /**
+                 * Details altKey.
+                 * @member {Uint8Array|null|undefined} altKey
+                 * @memberof waproto.CertChain.NoiseCertificate.Details
+                 * @instance
+                 */
+                Details.prototype.altKey = null;
+
+                /**
+                 * Details certificateProfile.
+                 * @member {waproto.CertChain.NoiseCertificate.Details.CertificateProfile|null|undefined} certificateProfile
+                 * @memberof waproto.CertChain.NoiseCertificate.Details
+                 * @instance
+                 */
+                Details.prototype.certificateProfile = null;
+
                 // OneOf field names bound to virtual getters and setters
                 var $oneOfFields;
 
@@ -54459,6 +54589,18 @@ $root.waproto = (function() {
                 // Virtual OneOf for proto3 optional field
                 $Object.defineProperty(Details.prototype, "_notAfter", {
                     get: $util.oneOfGetter($oneOfFields = ["notAfter"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                $Object.defineProperty(Details.prototype, "_altKey", {
+                    get: $util.oneOfGetter($oneOfFields = ["altKey"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                $Object.defineProperty(Details.prototype, "_certificateProfile", {
+                    get: $util.oneOfGetter($oneOfFields = ["certificateProfile"]),
                     set: $util.oneOfSetter($oneOfFields)
                 });
 
@@ -54504,6 +54646,10 @@ $root.waproto = (function() {
                         writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.notBefore);
                     if (message.notAfter != null && $Object.hasOwnProperty.call(message, "notAfter"))
                         writer.uint32(/* id 5, wireType 0 =*/40).uint64(message.notAfter);
+                    if (message.altKey != null && $Object.hasOwnProperty.call(message, "altKey"))
+                        writer.uint32(/* id 6, wireType 2 =*/50).bytes(message.altKey);
+                    if (message.certificateProfile != null && $Object.hasOwnProperty.call(message, "certificateProfile"))
+                        writer.uint32(/* id 8, wireType 0 =*/64).int32(message.certificateProfile);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
                             writer.raw(message.$unknowns[i]);
@@ -54541,7 +54687,7 @@ $root.waproto = (function() {
                         _depth = 0;
                     if (_depth > $Reader.recursionLimit)
                         throw $Error("max depth exceeded");
-                    var end, message;
+                    var end, message, value;
                     if (length === $undefined)
                         end = reader.len;
                     else {
@@ -54594,6 +54740,20 @@ $root.waproto = (function() {
                                     break;
                                 message.notAfter = reader.uint64();
                                 message._notAfter = "notAfter";
+                                continue;
+                            }
+                        case 6: {
+                                if (wireType !== 2)
+                                    break;
+                                message.altKey = reader.bytes();
+                                message._altKey = "altKey";
+                                continue;
+                            }
+                        case 8: {
+                                if (wireType !== 0)
+                                    break;
+                                message.certificateProfile = reader.int32();
+                                message._certificateProfile = "certificateProfile";
                                 continue;
                             }
                         }
@@ -54670,6 +54830,16 @@ $root.waproto = (function() {
                         if (!$util.isInteger(message.notAfter) && !(message.notAfter && $util.isInteger(message.notAfter.low) && $util.isInteger(message.notAfter.high)))
                             return "notAfter: integer|Long expected";
                     }
+                    if (message.altKey != null && $Object.hasOwnProperty.call(message, "altKey")) {
+                        properties._altKey = 1;
+                        if (!(message.altKey && typeof message.altKey.length === "number" || $util.isString(message.altKey)))
+                            return "altKey: buffer expected";
+                    }
+                    if (message.certificateProfile != null && $Object.hasOwnProperty.call(message, "certificateProfile")) {
+                        properties._certificateProfile = 1;
+                        if (typeof message.certificateProfile !== "number" || (message.certificateProfile | 0) !== message.certificateProfile)
+                            return "certificateProfile: enum value expected";
+                    }
                     return null;
                 };
 
@@ -54718,6 +54888,44 @@ $root.waproto = (function() {
                             message.notAfter = object.notAfter;
                         else if (typeof object.notAfter === "object")
                             message.notAfter = new $util.LongBits(object.notAfter.low >>> 0, object.notAfter.high >>> 0).toNumber(true);
+                    if (object.altKey != null)
+                        if (typeof object.altKey === "string")
+                            $util.base64.decode(object.altKey, message.altKey = $util.newBuffer($util.base64.length(object.altKey)), 0);
+                        else if (object.altKey.length >= 0)
+                            message.altKey = object.altKey;
+                    switch (object.certificateProfile) {
+                    case "CERTIFICATE_PROFILE_UNSPECIFIED":
+                    case 0:
+                        message.certificateProfile = 0;
+                        break;
+                    case "XED25519_X25519":
+                    case 1:
+                        message.certificateProfile = 1;
+                        break;
+                    case "P_384_X25519_ML_KEM_512":
+                    case 2:
+                        message.certificateProfile = 2;
+                        break;
+                    case "RSA_3072_X25519_ML_KEM_512":
+                    case 3:
+                        message.certificateProfile = 3;
+                        break;
+                    case "XED25519_ML_DSA_44_X25519_ML_KEM_512":
+                    case 4:
+                        message.certificateProfile = 4;
+                        break;
+                    case "XED25519_ML_DSA_65_X25519_ML_KEM_512":
+                    case 5:
+                        message.certificateProfile = 5;
+                        break;
+                    case "XED25519_X25519_ML_KEM_512":
+                    case 6:
+                        message.certificateProfile = 6;
+                        break;
+                    default:
+                        if (typeof object.certificateProfile === "number" && (object.certificateProfile | 0) === object.certificateProfile)
+                            message.certificateProfile = object.certificateProfile;
+                    }
                     return message;
                 };
 
@@ -54758,6 +54966,10 @@ $root.waproto = (function() {
                             object.notAfter = options.longs === $String ? $String(message.notAfter) : message.notAfter;
                         else
                             object.notAfter = options.longs === $String ? $util.Long.prototype.toString.call(message.notAfter) : options.longs === $Number ? new $util.LongBits(message.notAfter.low >>> 0, message.notAfter.high >>> 0).toNumber(true) : message.notAfter;
+                    if (message.altKey != null && $Object.hasOwnProperty.call(message, "altKey"))
+                        object.altKey = options.bytes === $String ? $util.base64.encode(message.altKey, 0, message.altKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.altKey) : message.altKey;
+                    if (message.certificateProfile != null && $Object.hasOwnProperty.call(message, "certificateProfile"))
+                        object.certificateProfile = options.enums === $String ? $root.waproto.CertChain.NoiseCertificate.Details.CertificateProfile[message.certificateProfile] === $undefined ? message.certificateProfile : $root.waproto.CertChain.NoiseCertificate.Details.CertificateProfile[message.certificateProfile] : message.certificateProfile;
                     return object;
                 };
 
@@ -54785,6 +54997,30 @@ $root.waproto = (function() {
                         prefix = "type.googleapis.com";
                     return prefix + "/waproto.CertChain.NoiseCertificate.Details";
                 };
+
+                /**
+                 * CertificateProfile enum.
+                 * @name waproto.CertChain.NoiseCertificate.Details.CertificateProfile
+                 * @enum {number}
+                 * @property {number} CERTIFICATE_PROFILE_UNSPECIFIED=0 CERTIFICATE_PROFILE_UNSPECIFIED value
+                 * @property {number} XED25519_X25519=1 XED25519_X25519 value
+                 * @property {number} P_384_X25519_ML_KEM_512=2 P_384_X25519_ML_KEM_512 value
+                 * @property {number} RSA_3072_X25519_ML_KEM_512=3 RSA_3072_X25519_ML_KEM_512 value
+                 * @property {number} XED25519_ML_DSA_44_X25519_ML_KEM_512=4 XED25519_ML_DSA_44_X25519_ML_KEM_512 value
+                 * @property {number} XED25519_ML_DSA_65_X25519_ML_KEM_512=5 XED25519_ML_DSA_65_X25519_ML_KEM_512 value
+                 * @property {number} XED25519_X25519_ML_KEM_512=6 XED25519_X25519_ML_KEM_512 value
+                 */
+                Details.CertificateProfile = (function() {
+                    var valuesById = $Object.create(null), values = $Object.create(valuesById);
+                    values[valuesById[0] = "CERTIFICATE_PROFILE_UNSPECIFIED"] = 0;
+                    values[valuesById[1] = "XED25519_X25519"] = 1;
+                    values[valuesById[2] = "P_384_X25519_ML_KEM_512"] = 2;
+                    values[valuesById[3] = "RSA_3072_X25519_ML_KEM_512"] = 3;
+                    values[valuesById[4] = "XED25519_ML_DSA_44_X25519_ML_KEM_512"] = 4;
+                    values[valuesById[5] = "XED25519_ML_DSA_65_X25519_ML_KEM_512"] = 5;
+                    values[valuesById[6] = "XED25519_X25519_ML_KEM_512"] = 6;
+                    return values;
+                })();
 
                 return Details;
             })();
@@ -124092,6 +124328,7 @@ $root.waproto = (function() {
              * @property {boolean|null} [simulateXxkemFs] ClientHello simulateXxkemFs
              * @property {waproto.HandshakeMessage.HandshakePqMode|null} [pqMode] ClientHello pqMode
              * @property {Uint8Array|null} [extendedEphemeral] ClientHello extendedEphemeral
+             * @property {waproto.CertChain.NoiseCertificate.Details.CertificateProfile|null} [serverAuthProfile] ClientHello serverAuthProfile
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -124203,6 +124440,14 @@ $root.waproto = (function() {
              */
             ClientHello.prototype.extendedEphemeral = null;
 
+            /**
+             * ClientHello serverAuthProfile.
+             * @member {waproto.CertChain.NoiseCertificate.Details.CertificateProfile|null|undefined} serverAuthProfile
+             * @memberof waproto.HandshakeMessage.ClientHello
+             * @instance
+             */
+            ClientHello.prototype.serverAuthProfile = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -124266,6 +124511,12 @@ $root.waproto = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(ClientHello.prototype, "_serverAuthProfile", {
+                get: $util.oneOfGetter($oneOfFields = ["serverAuthProfile"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new ClientHello instance using the specified properties.
              * @function create
@@ -124318,6 +124569,8 @@ $root.waproto = (function() {
                     writer.uint32(/* id 9, wireType 0 =*/72).int32(message.pqMode);
                 if (message.extendedEphemeral != null && $Object.hasOwnProperty.call(message, "extendedEphemeral"))
                     writer.uint32(/* id 10, wireType 2 =*/82).bytes(message.extendedEphemeral);
+                if (message.serverAuthProfile != null && $Object.hasOwnProperty.call(message, "serverAuthProfile"))
+                    writer.uint32(/* id 12, wireType 0 =*/96).int32(message.serverAuthProfile);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -124445,6 +124698,13 @@ $root.waproto = (function() {
                             message._extendedEphemeral = "extendedEphemeral";
                             continue;
                         }
+                    case 12: {
+                            if (wireType !== 0)
+                                break;
+                            message.serverAuthProfile = reader.int32();
+                            message._serverAuthProfile = "serverAuthProfile";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -124543,6 +124803,11 @@ $root.waproto = (function() {
                     properties._extendedEphemeral = 1;
                     if (!(message.extendedEphemeral && typeof message.extendedEphemeral.length === "number" || $util.isString(message.extendedEphemeral)))
                         return "extendedEphemeral: buffer expected";
+                }
+                if (message.serverAuthProfile != null && $Object.hasOwnProperty.call(message, "serverAuthProfile")) {
+                    properties._serverAuthProfile = 1;
+                    if (typeof message.serverAuthProfile !== "number" || (message.serverAuthProfile | 0) !== message.serverAuthProfile)
+                        return "serverAuthProfile: enum value expected";
                 }
                 return null;
             };
@@ -124646,6 +124911,39 @@ $root.waproto = (function() {
                         $util.base64.decode(object.extendedEphemeral, message.extendedEphemeral = $util.newBuffer($util.base64.length(object.extendedEphemeral)), 0);
                     else if (object.extendedEphemeral.length >= 0)
                         message.extendedEphemeral = object.extendedEphemeral;
+                switch (object.serverAuthProfile) {
+                case "CERTIFICATE_PROFILE_UNSPECIFIED":
+                case 0:
+                    message.serverAuthProfile = 0;
+                    break;
+                case "XED25519_X25519":
+                case 1:
+                    message.serverAuthProfile = 1;
+                    break;
+                case "P_384_X25519_ML_KEM_512":
+                case 2:
+                    message.serverAuthProfile = 2;
+                    break;
+                case "RSA_3072_X25519_ML_KEM_512":
+                case 3:
+                    message.serverAuthProfile = 3;
+                    break;
+                case "XED25519_ML_DSA_44_X25519_ML_KEM_512":
+                case 4:
+                    message.serverAuthProfile = 4;
+                    break;
+                case "XED25519_ML_DSA_65_X25519_ML_KEM_512":
+                case 5:
+                    message.serverAuthProfile = 5;
+                    break;
+                case "XED25519_X25519_ML_KEM_512":
+                case 6:
+                    message.serverAuthProfile = 6;
+                    break;
+                default:
+                    if (typeof object.serverAuthProfile === "number" && (object.serverAuthProfile | 0) === object.serverAuthProfile)
+                        message.serverAuthProfile = object.serverAuthProfile;
+                }
                 return message;
             };
 
@@ -124686,6 +124984,8 @@ $root.waproto = (function() {
                     object.pqMode = options.enums === $String ? $root.waproto.HandshakeMessage.HandshakePqMode[message.pqMode] === $undefined ? message.pqMode : $root.waproto.HandshakeMessage.HandshakePqMode[message.pqMode] : message.pqMode;
                 if (message.extendedEphemeral != null && $Object.hasOwnProperty.call(message, "extendedEphemeral"))
                     object.extendedEphemeral = options.bytes === $String ? $util.base64.encode(message.extendedEphemeral, 0, message.extendedEphemeral.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.extendedEphemeral) : message.extendedEphemeral;
+                if (message.serverAuthProfile != null && $Object.hasOwnProperty.call(message, "serverAuthProfile"))
+                    object.serverAuthProfile = options.enums === $String ? $root.waproto.CertChain.NoiseCertificate.Details.CertificateProfile[message.serverAuthProfile] === $undefined ? message.serverAuthProfile : $root.waproto.CertChain.NoiseCertificate.Details.CertificateProfile[message.serverAuthProfile] : message.serverAuthProfile;
                 return object;
             };
 

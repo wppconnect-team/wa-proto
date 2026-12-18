@@ -1,7 +1,7 @@
 syntax = "proto3";
 package waproto;
 
-/// WhatsApp Version: 2.3000.1059381131
+/// WhatsApp Version: 2.3000.1059834868
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -691,6 +691,7 @@ message BotCapabilityMetadata {
         AI_MUSE_WALLET_SETUP_UR_ENABLED = 98;
         AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED = 99;
         AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED = 100;
+        HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED = 101;
     }
 }
 
@@ -951,7 +952,14 @@ message BotMetadata {
     optional BotInterjectionMetadata interjectionMetadata = 45;
     optional BotResponsePartMetadata responsePartMetadata = 46;
     optional BotPromptTemplateMetadata promptTemplateMetadata = 47;
+    optional StreamPhase streamPhase = 48;
     optional bytes internalMetadata = 999;
+    enum StreamPhase {
+        UNSPECIFIED = 0;
+        FIRST = 1;
+        INNER = 2;
+        LAST = 3;
+    }
 }
 
 enum BotMetricsEntryPoint {
@@ -1352,12 +1360,24 @@ message CertChain {
     message NoiseCertificate {
         optional bytes details = 1;
         optional bytes signature = 2;
+        optional bytes altSignature = 3;
         message Details {
             optional uint32 serial = 1;
             optional uint32 issuerSerial = 2;
             optional bytes key = 3;
             optional uint64 notBefore = 4;
             optional uint64 notAfter = 5;
+            optional bytes altKey = 6;
+            optional CertificateProfile certificateProfile = 8;
+            enum CertificateProfile {
+                CERTIFICATE_PROFILE_UNSPECIFIED = 0;
+                XED25519_X25519 = 1;
+                P_384_X25519_ML_KEM_512 = 2;
+                RSA_3072_X25519_ML_KEM_512 = 3;
+                XED25519_ML_DSA_44_X25519_ML_KEM_512 = 4;
+                XED25519_ML_DSA_65_X25519_ML_KEM_512 = 5;
+                XED25519_X25519_ML_KEM_512 = 6;
+            }
         }
         
     }
@@ -3052,6 +3072,7 @@ message HandshakeMessage {
         optional bool simulateXxkemFs = 8;
         optional HandshakeMessage.HandshakePqMode pqMode = 9;
         optional bytes extendedEphemeral = 10;
+        optional CertChain.NoiseCertificate.Details.CertificateProfile serverAuthProfile = 12;
     }
     
     enum HandshakePqMode {
