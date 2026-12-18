@@ -8,6 +8,7 @@ const {
   downloadAllBundles,
   getNumericEnumValue,
   parseBundleSources,
+  resolveReferencedModule,
 } = require('../index');
 
 test('waits for the discovered URL set to stabilize', async () => {
@@ -113,4 +114,16 @@ test('skips plain function exports while keeping schema and unresolved exports',
     collectExportAssignments(mod, {}).map((node) => node.property.name),
     ['MessageSpec', 'OtherMessage', 'UnknownSpec', 'ExportedAlias', 'Unresolved']
   );
+});
+
+
+test('resolves schema module references through inline calls and aliases', () => {
+  const [inline, aliased] = parseBundleSources([
+    'requireModule("ProfileSchema").Profile$Kind; schema.Profile$Kind;',
+  ]).map(({ expression }) => expression);
+  const aliases = [{ alias: 'schema', module: 'ProfileSchema' }];
+
+  assert.equal(resolveReferencedModule(inline.object, aliases), 'ProfileSchema');
+  assert.equal(resolveReferencedModule(aliased.object, aliases), 'ProfileSchema');
+  assert.equal(resolveReferencedModule(aliased.object, []), undefined);
 });
