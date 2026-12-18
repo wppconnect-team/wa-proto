@@ -183,6 +183,20 @@ function collectEnumAliases(mod) {
   return enumAliases;
 }
 
+function resolveReferencedModule(object, crossRefs) {
+  if (
+    object.type === 'CallExpression' &&
+    object.arguments.length === 1 &&
+    object.arguments[0].type === 'Literal' &&
+    typeof object.arguments[0].value === 'string'
+  ) {
+    return object.arguments[0].value;
+  }
+
+  const alias = object.name || object.left?.name || object.callee?.name;
+  return crossRefs.find((reference) => reference.alias === alias)?.module;
+}
+
 function collectExportAssignments(mod, enumAliases) {
   const assignments = [];
   const schemaAliases = new Set();
@@ -554,20 +568,19 @@ async function main() {
                   );
                 }
               } else if (elements[2].type === 'MemberExpression') {
-                const targetAlias =
-                  elements[2]?.object?.name ||
-                  elements[2]?.object?.left?.name ||
-                  elements[2]?.object?.callee?.name;
-                let crossRef = modInfo.crossRefs.find((r) => r.alias === targetAlias);
+                const referencedModule = resolveReferencedModule(
+                  elements[2].object,
+                  modInfo.crossRefs
+                );
                 if(elements[1]?.property?.name === 'ENUM' && elements[2]?.property?.name?.includes('Type')) {
                   type = rename(elements[2]?.property?.name);
                 }
                 else if(elements[2]?.property?.name.includes('Spec')) {
                   type = rename(elements[2].property.name);
                 } else if (
-                  crossRef &&
-                  crossRef.module !== '$InternalEnum' &&
-                  modulesInfo[crossRef.module]?.identifiers?.[
+                  referencedModule &&
+                  referencedModule !== '$InternalEnum' &&
+                  modulesInfo[referencedModule]?.identifiers?.[
                     rename(elements[2].property.name)
                   ]
                 ) {
@@ -771,4 +784,5 @@ module.exports = {
   downloadAllBundles,
   getNumericEnumValue,
   parseBundleSources,
+  resolveReferencedModule,
 };
