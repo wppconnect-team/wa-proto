@@ -17677,7 +17677,10 @@ export namespace waproto {
             WA_WAFFLE = 4,
 
             /** WA_FEATURE_PKI value */
-            WA_FEATURE_PKI = 5
+            WA_FEATURE_PKI = 5,
+
+            /** WA_CAPI_CARD value */
+            WA_CAPI_CARD = 6
         }
 
         /**
@@ -27059,6 +27062,9 @@ export namespace waproto {
             /** BusinessMessageForwardInfo businessOwnerJid. */
             businessOwnerJid?: (string|null);
 
+            /** BusinessMessageForwardInfo originalMessageId. */
+            originalMessageId?: (string|null);
+
             /**
              * Creates a new BusinessMessageForwardInfo instance using the specified properties.
              * @param [properties] Properties to set
@@ -27145,6 +27151,9 @@ export namespace waproto {
 
                 /** BusinessMessageForwardInfo businessOwnerJid */
                 businessOwnerJid?: (string|null);
+
+                /** BusinessMessageForwardInfo originalMessageId */
+                originalMessageId?: (string|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
@@ -48549,6 +48558,9 @@ export namespace waproto {
         /** Message upiQrImageMessage. */
         upiQrImageMessage?: (waproto.Message.UpiQrImageMessage.$Properties|null);
 
+        /** Message forwardedInteractiveA2UiMessage. */
+        forwardedInteractiveA2UiMessage?: (waproto.Message.FutureProofMessage.$Properties|null);
+
         /**
          * Creates a new Message instance using the specified properties.
          * @param [properties] Properties to set
@@ -48999,6 +49011,9 @@ export namespace waproto {
             /** Message upiQrImageMessage */
             upiQrImageMessage?: (waproto.Message.UpiQrImageMessage.$Properties|null);
 
+            /** Message forwardedInteractiveA2UiMessage */
+            forwardedInteractiveA2UiMessage?: (waproto.Message.FutureProofMessage.$Properties|null);
+
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
         }
@@ -49127,6 +49142,7 @@ export namespace waproto {
           paymentDetailsMessage?: waproto.Message.PaymentDetailsMessage.$Shape|null;
           audioStickerPackMessage?: waproto.Message.FutureProofMessage.$Shape|null;
           upiQrImageMessage?: waproto.Message.UpiQrImageMessage.$Shape|null;
+          forwardedInteractiveA2UiMessage?: waproto.Message.FutureProofMessage.$Shape|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -114888,6 +114904,9 @@ export namespace waproto {
         /** TEEMessage senderDeviceId. */
         senderDeviceId?: (number|null);
 
+        /** TEEMessage senderPrimaryIk. */
+        senderPrimaryIk?: (Uint8Array|null);
+
         /**
          * Creates a new TEEMessage instance using the specified properties.
          * @param [properties] Properties to set
@@ -115029,6 +115048,9 @@ export namespace waproto {
             /** TEEMessage senderDeviceId */
             senderDeviceId?: (number|null);
 
+            /** TEEMessage senderPrimaryIk */
+            senderPrimaryIk?: (Uint8Array|null);
+
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
         }
@@ -115054,6 +115076,7 @@ export namespace waproto {
           e2EMessage?: Uint8Array|null;
           retrievalRank?: number|null;
           senderDeviceId?: number|null;
+          senderPrimaryIk?: Uint8Array|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -116906,6 +116929,9 @@ export namespace waproto {
         /** TEEServerInitiatedSendRequest responses. */
         responses: waproto.TEEResponse.$Properties[];
 
+        /** TEEServerInitiatedSendRequest senderPrimaryIk. */
+        senderPrimaryIk?: (Uint8Array|null);
+
         /**
          * Creates a new TEEServerInitiatedSendRequest instance using the specified properties.
          * @param [properties] Properties to set
@@ -117005,6 +117031,9 @@ export namespace waproto {
             /** TEEServerInitiatedSendRequest responses */
             responses?: (waproto.TEEResponse.$Properties[]|null);
 
+            /** TEEServerInitiatedSendRequest senderPrimaryIk */
+            senderPrimaryIk?: (Uint8Array|null);
+
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
         }
@@ -117016,6 +117045,7 @@ export namespace waproto {
           threadKey?: string|null;
           senderDeviceId?: number|null;
           responses?: waproto.TEEResponse.$Shape[]|null;
+          senderPrimaryIk?: Uint8Array|null;
           $unknowns?: Uint8Array[];
         };
     }

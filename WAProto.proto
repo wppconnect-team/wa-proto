@@ -1,7 +1,7 @@
 syntax = "proto3";
 package waproto;
 
-/// WhatsApp Version: 2.3000.1060548577
+/// WhatsApp Version: 2.3000.1060696341
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -1253,6 +1253,7 @@ message BotSignatureVerificationUseCaseProof {
         P2P_PILLS = 3;
         WA_WAFFLE = 4;
         WA_FEATURE_PKI = 5;
+        WA_CAPI_CARD = 6;
     }
     message CertificateSKI {
         optional BotSignatureVerificationUseCaseProof.BotSignatureUseCase useCase = 1;
@@ -2001,6 +2002,7 @@ message ContextInfo {
     
     message BusinessMessageForwardInfo {
         optional string businessOwnerJid = 1;
+        optional string originalMessageId = 2;
     }
     
     enum CrossAppSource {
@@ -3548,6 +3550,7 @@ message Message {
     optional PaymentDetailsMessage paymentDetailsMessage = 141;
     optional FutureProofMessage audioStickerPackMessage = 142;
     optional UpiQrImageMessage upiQrImageMessage = 143;
+    optional FutureProofMessage forwardedInteractiveA2UiMessage = 144;
     message AlbumMessage {
         optional uint32 expectedImageCount = 2;
         optional uint32 expectedVideoCount = 3;
@@ -7992,6 +7995,7 @@ message TEEMessage {
     optional bytes e2EMessage = 17;
     optional int32 retrievalRank = 19;
     optional uint32 senderDeviceId = 22;
+    optional bytes senderPrimaryIk = 23;
     enum TEEMessageType {
         DEFAULT = 0;
         TEXT = 1;
@@ -8169,6 +8173,7 @@ message TEEServerInitiatedSendRequest {
     optional string threadKey = 3;
     optional uint32 senderDeviceId = 4;
     repeated TEEResponse responses = 5;
+    optional bytes senderPrimaryIk = 6;
 }
 
 message TEEServerInitiatedSendResponse {
