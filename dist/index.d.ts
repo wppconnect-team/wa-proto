@@ -7988,6 +7988,410 @@ export namespace waproto {
     }
 
     /**
+     * Properties of an AmdSevSnpPolicy.
+     * @deprecated Use waproto.AmdSevSnpPolicy.$Properties instead.
+     */
+    interface IAmdSevSnpPolicy extends waproto.AmdSevSnpPolicy.$Properties {
+    }
+
+    /** Represents an AmdSevSnpPolicy. */
+    class AmdSevSnpPolicy {
+
+        /**
+         * Constructs a new AmdSevSnpPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.AmdSevSnpPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AmdSevSnpPolicy vmpl. */
+        vmpl?: (number|null);
+
+        /** AmdSevSnpPolicy guestPolicy. */
+        guestPolicy?: (waproto.GuestPolicy.$Properties|null);
+
+        /** AmdSevSnpPolicy minimumTcbPolicies. */
+        minimumTcbPolicies: { [k: string]: waproto.MinimumTcbPolicy.$Properties };
+
+        /** AmdSevSnpPolicy platformPolicy. */
+        platformPolicy?: (waproto.PlatformPolicy.$Properties|null);
+
+        /**
+         * Creates a new AmdSevSnpPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AmdSevSnpPolicy instance
+         */
+        static create(properties: waproto.AmdSevSnpPolicy.$Shape): waproto.AmdSevSnpPolicy & waproto.AmdSevSnpPolicy.$Shape;
+        static create(properties?: waproto.AmdSevSnpPolicy.$Properties): waproto.AmdSevSnpPolicy;
+
+        /**
+         * Encodes the specified AmdSevSnpPolicy message. Does not implicitly {@link waproto.AmdSevSnpPolicy.verify|verify} messages.
+         * @param message AmdSevSnpPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.AmdSevSnpPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AmdSevSnpPolicy message, length delimited. Does not implicitly {@link waproto.AmdSevSnpPolicy.verify|verify} messages.
+         * @param message AmdSevSnpPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.AmdSevSnpPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AmdSevSnpPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.AmdSevSnpPolicy & waproto.AmdSevSnpPolicy.$Shape} AmdSevSnpPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.AmdSevSnpPolicy & waproto.AmdSevSnpPolicy.$Shape;
+
+        /**
+         * Decodes an AmdSevSnpPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.AmdSevSnpPolicy & waproto.AmdSevSnpPolicy.$Shape} AmdSevSnpPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.AmdSevSnpPolicy & waproto.AmdSevSnpPolicy.$Shape;
+
+        /**
+         * Verifies an AmdSevSnpPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AmdSevSnpPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AmdSevSnpPolicy
+         */
+        static fromObject(object: { [k: string]: any }): waproto.AmdSevSnpPolicy;
+
+        /**
+         * Creates a plain object from an AmdSevSnpPolicy message. Also converts values to other types if specified.
+         * @param message AmdSevSnpPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.AmdSevSnpPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AmdSevSnpPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AmdSevSnpPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AmdSevSnpPolicy {
+
+        /** Properties of an AmdSevSnpPolicy. */
+        interface $Properties {
+
+            /** AmdSevSnpPolicy vmpl */
+            vmpl?: (number|null);
+
+            /** AmdSevSnpPolicy guestPolicy */
+            guestPolicy?: (waproto.GuestPolicy.$Properties|null);
+
+            /** AmdSevSnpPolicy minimumTcbPolicies */
+            minimumTcbPolicies?: ({ [k: string]: waproto.MinimumTcbPolicy.$Properties }|null);
+
+            /** AmdSevSnpPolicy platformPolicy */
+            platformPolicy?: (waproto.PlatformPolicy.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AmdSevSnpPolicy. */
+        type $Shape = waproto.AmdSevSnpPolicy.$Properties;
+    }
+
+    /**
+     * Properties of an AppraisalPolicy.
+     * @deprecated Use waproto.AppraisalPolicy.$Properties instead.
+     */
+    interface IAppraisalPolicy extends waproto.AppraisalPolicy.$Properties {
+    }
+
+    /** Represents an AppraisalPolicy. */
+    class AppraisalPolicy {
+
+        /**
+         * Constructs a new AppraisalPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.AppraisalPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AppraisalPolicy tcbs. */
+        tcbs: waproto.TeePlatformTcb.$Properties[];
+
+        /** AppraisalPolicy artifactPolicies. */
+        artifactPolicies: { [k: string]: waproto.ArtifactPolicy.$Properties };
+
+        /** AppraisalPolicy allowUnknownArtifacts. */
+        allowUnknownArtifacts?: (boolean|null);
+
+        /**
+         * Creates a new AppraisalPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AppraisalPolicy instance
+         */
+        static create(properties: waproto.AppraisalPolicy.$Shape): waproto.AppraisalPolicy & waproto.AppraisalPolicy.$Shape;
+        static create(properties?: waproto.AppraisalPolicy.$Properties): waproto.AppraisalPolicy;
+
+        /**
+         * Encodes the specified AppraisalPolicy message. Does not implicitly {@link waproto.AppraisalPolicy.verify|verify} messages.
+         * @param message AppraisalPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.AppraisalPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AppraisalPolicy message, length delimited. Does not implicitly {@link waproto.AppraisalPolicy.verify|verify} messages.
+         * @param message AppraisalPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.AppraisalPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AppraisalPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.AppraisalPolicy & waproto.AppraisalPolicy.$Shape} AppraisalPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.AppraisalPolicy & waproto.AppraisalPolicy.$Shape;
+
+        /**
+         * Decodes an AppraisalPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.AppraisalPolicy & waproto.AppraisalPolicy.$Shape} AppraisalPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.AppraisalPolicy & waproto.AppraisalPolicy.$Shape;
+
+        /**
+         * Verifies an AppraisalPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AppraisalPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AppraisalPolicy
+         */
+        static fromObject(object: { [k: string]: any }): waproto.AppraisalPolicy;
+
+        /**
+         * Creates a plain object from an AppraisalPolicy message. Also converts values to other types if specified.
+         * @param message AppraisalPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.AppraisalPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AppraisalPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AppraisalPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AppraisalPolicy {
+
+        /** Properties of an AppraisalPolicy. */
+        interface $Properties {
+
+            /** AppraisalPolicy tcbs */
+            tcbs?: (waproto.TeePlatformTcb.$Properties[]|null);
+
+            /** AppraisalPolicy artifactPolicies */
+            artifactPolicies?: ({ [k: string]: waproto.ArtifactPolicy.$Properties }|null);
+
+            /** AppraisalPolicy allowUnknownArtifacts */
+            allowUnknownArtifacts?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AppraisalPolicy. */
+        type $Shape = {
+          tcbs?: waproto.TeePlatformTcb.$Shape[]|null;
+          artifactPolicies?: { [k: string]: waproto.ArtifactPolicy.$Shape }|null;
+          allowUnknownArtifacts?: boolean|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of an ArtifactPolicy.
+     * @deprecated Use waproto.ArtifactPolicy.$Properties instead.
+     */
+    interface IArtifactPolicy extends waproto.ArtifactPolicy.$Properties {
+    }
+
+    /** Represents an ArtifactPolicy. */
+    class ArtifactPolicy {
+
+        /**
+         * Constructs a new ArtifactPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.ArtifactPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** ArtifactPolicy namespaces. */
+        namespaces: string[];
+
+        /** ArtifactPolicy validityTimeS. */
+        validityTimeS?: (number|Long|null);
+
+        /** ArtifactPolicy isOptional. */
+        isOptional?: (boolean|null);
+
+        /** ArtifactPolicy validatorCtx. */
+        validatorCtx?: (Uint8Array|null);
+
+        /**
+         * Creates a new ArtifactPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns ArtifactPolicy instance
+         */
+        static create(properties: waproto.ArtifactPolicy.$Shape): waproto.ArtifactPolicy & waproto.ArtifactPolicy.$Shape;
+        static create(properties?: waproto.ArtifactPolicy.$Properties): waproto.ArtifactPolicy;
+
+        /**
+         * Encodes the specified ArtifactPolicy message. Does not implicitly {@link waproto.ArtifactPolicy.verify|verify} messages.
+         * @param message ArtifactPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.ArtifactPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified ArtifactPolicy message, length delimited. Does not implicitly {@link waproto.ArtifactPolicy.verify|verify} messages.
+         * @param message ArtifactPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.ArtifactPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an ArtifactPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.ArtifactPolicy & waproto.ArtifactPolicy.$Shape} ArtifactPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.ArtifactPolicy & waproto.ArtifactPolicy.$Shape;
+
+        /**
+         * Decodes an ArtifactPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.ArtifactPolicy & waproto.ArtifactPolicy.$Shape} ArtifactPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.ArtifactPolicy & waproto.ArtifactPolicy.$Shape;
+
+        /**
+         * Verifies an ArtifactPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an ArtifactPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns ArtifactPolicy
+         */
+        static fromObject(object: { [k: string]: any }): waproto.ArtifactPolicy;
+
+        /**
+         * Creates a plain object from an ArtifactPolicy message. Also converts values to other types if specified.
+         * @param message ArtifactPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.ArtifactPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this ArtifactPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for ArtifactPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace ArtifactPolicy {
+
+        /** Properties of an ArtifactPolicy. */
+        interface $Properties {
+
+            /** ArtifactPolicy namespaces */
+            namespaces?: (string[]|null);
+
+            /** ArtifactPolicy validityTimeS */
+            validityTimeS?: (number|Long|null);
+
+            /** ArtifactPolicy isOptional */
+            isOptional?: (boolean|null);
+
+            /** ArtifactPolicy validatorCtx */
+            validatorCtx?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an ArtifactPolicy. */
+        type $Shape = waproto.ArtifactPolicy.$Properties;
+    }
+
+    /**
      * Properties of an AskMetaAIAction.
      * @deprecated Use waproto.AskMetaAIAction.$Properties instead.
      */
@@ -42634,6 +43038,141 @@ export namespace waproto {
     }
 
     /**
+     * Properties of a GuestPolicy.
+     * @deprecated Use waproto.GuestPolicy.$Properties instead.
+     */
+    interface IGuestPolicy extends waproto.GuestPolicy.$Properties {
+    }
+
+    /** Represents a GuestPolicy. */
+    class GuestPolicy {
+
+        /**
+         * Constructs a new GuestPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.GuestPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** GuestPolicy debugAllowed. */
+        debugAllowed?: (boolean|null);
+
+        /** GuestPolicy smtAllowed. */
+        smtAllowed?: (boolean|null);
+
+        /** GuestPolicy migrateMaAllowed. */
+        migrateMaAllowed?: (boolean|null);
+
+        /** GuestPolicy pageSwapDisable. */
+        pageSwapDisable?: (boolean|null);
+
+        /**
+         * Creates a new GuestPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GuestPolicy instance
+         */
+        static create(properties: waproto.GuestPolicy.$Shape): waproto.GuestPolicy & waproto.GuestPolicy.$Shape;
+        static create(properties?: waproto.GuestPolicy.$Properties): waproto.GuestPolicy;
+
+        /**
+         * Encodes the specified GuestPolicy message. Does not implicitly {@link waproto.GuestPolicy.verify|verify} messages.
+         * @param message GuestPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.GuestPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GuestPolicy message, length delimited. Does not implicitly {@link waproto.GuestPolicy.verify|verify} messages.
+         * @param message GuestPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.GuestPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GuestPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.GuestPolicy & waproto.GuestPolicy.$Shape} GuestPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.GuestPolicy & waproto.GuestPolicy.$Shape;
+
+        /**
+         * Decodes a GuestPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.GuestPolicy & waproto.GuestPolicy.$Shape} GuestPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.GuestPolicy & waproto.GuestPolicy.$Shape;
+
+        /**
+         * Verifies a GuestPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GuestPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GuestPolicy
+         */
+        static fromObject(object: { [k: string]: any }): waproto.GuestPolicy;
+
+        /**
+         * Creates a plain object from a GuestPolicy message. Also converts values to other types if specified.
+         * @param message GuestPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.GuestPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GuestPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for GuestPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace GuestPolicy {
+
+        /** Properties of a GuestPolicy. */
+        interface $Properties {
+
+            /** GuestPolicy debugAllowed */
+            debugAllowed?: (boolean|null);
+
+            /** GuestPolicy smtAllowed */
+            smtAllowed?: (boolean|null);
+
+            /** GuestPolicy migrateMaAllowed */
+            migrateMaAllowed?: (boolean|null);
+
+            /** GuestPolicy pageSwapDisable */
+            pageSwapDisable?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a GuestPolicy. */
+        type $Shape = waproto.GuestPolicy.$Properties;
+    }
+
+    /**
      * Properties of a HandshakeMessage.
      * @deprecated Use waproto.HandshakeMessage.$Properties instead.
      */
@@ -46866,6 +47405,135 @@ export namespace waproto {
             /** UNKNOWN_GROUP value */
             UNKNOWN_GROUP = 3
         }
+    }
+
+    /**
+     * Properties of a LocalServiceStream.
+     * @deprecated Use waproto.LocalServiceStream.$Properties instead.
+     */
+    interface ILocalServiceStream extends waproto.LocalServiceStream.$Properties {
+    }
+
+    /** Represents a LocalServiceStream. */
+    class LocalServiceStream {
+
+        /**
+         * Constructs a new LocalServiceStream.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.LocalServiceStream.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** LocalServiceStream streamId. */
+        streamId?: (string|null);
+
+        /** LocalServiceStream payloadEgress. */
+        payloadEgress?: (Uint8Array|null);
+
+        /** LocalServiceStream payloadIngress. */
+        payloadIngress?: (Uint8Array|null);
+
+        /**
+         * Creates a new LocalServiceStream instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns LocalServiceStream instance
+         */
+        static create(properties: waproto.LocalServiceStream.$Shape): waproto.LocalServiceStream & waproto.LocalServiceStream.$Shape;
+        static create(properties?: waproto.LocalServiceStream.$Properties): waproto.LocalServiceStream;
+
+        /**
+         * Encodes the specified LocalServiceStream message. Does not implicitly {@link waproto.LocalServiceStream.verify|verify} messages.
+         * @param message LocalServiceStream message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.LocalServiceStream.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified LocalServiceStream message, length delimited. Does not implicitly {@link waproto.LocalServiceStream.verify|verify} messages.
+         * @param message LocalServiceStream message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.LocalServiceStream.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a LocalServiceStream message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.LocalServiceStream & waproto.LocalServiceStream.$Shape} LocalServiceStream
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.LocalServiceStream & waproto.LocalServiceStream.$Shape;
+
+        /**
+         * Decodes a LocalServiceStream message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.LocalServiceStream & waproto.LocalServiceStream.$Shape} LocalServiceStream
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.LocalServiceStream & waproto.LocalServiceStream.$Shape;
+
+        /**
+         * Verifies a LocalServiceStream message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a LocalServiceStream message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns LocalServiceStream
+         */
+        static fromObject(object: { [k: string]: any }): waproto.LocalServiceStream;
+
+        /**
+         * Creates a plain object from a LocalServiceStream message. Also converts values to other types if specified.
+         * @param message LocalServiceStream
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.LocalServiceStream, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this LocalServiceStream to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for LocalServiceStream
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace LocalServiceStream {
+
+        /** Properties of a LocalServiceStream. */
+        interface $Properties {
+
+            /** LocalServiceStream streamId */
+            streamId?: (string|null);
+
+            /** LocalServiceStream payloadEgress */
+            payloadEgress?: (Uint8Array|null);
+
+            /** LocalServiceStream payloadIngress */
+            payloadIngress?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a LocalServiceStream. */
+        type $Shape = waproto.LocalServiceStream.$Properties;
     }
 
     /**
@@ -79579,6 +80247,147 @@ export namespace waproto {
     }
 
     /**
+     * Properties of a MinimumTcbPolicy.
+     * @deprecated Use waproto.MinimumTcbPolicy.$Properties instead.
+     */
+    interface IMinimumTcbPolicy extends waproto.MinimumTcbPolicy.$Properties {
+    }
+
+    /** Represents a MinimumTcbPolicy. */
+    class MinimumTcbPolicy {
+
+        /**
+         * Constructs a new MinimumTcbPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.MinimumTcbPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** MinimumTcbPolicy minimumBootLoader. */
+        minimumBootLoader?: (number|null);
+
+        /** MinimumTcbPolicy minimumTee. */
+        minimumTee?: (number|null);
+
+        /** MinimumTcbPolicy minimumSnp. */
+        minimumSnp?: (number|null);
+
+        /** MinimumTcbPolicy minimumMicrocode. */
+        minimumMicrocode?: (number|null);
+
+        /** MinimumTcbPolicy minimumFmc. */
+        minimumFmc?: (number|null);
+
+        /**
+         * Creates a new MinimumTcbPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns MinimumTcbPolicy instance
+         */
+        static create(properties: waproto.MinimumTcbPolicy.$Shape): waproto.MinimumTcbPolicy & waproto.MinimumTcbPolicy.$Shape;
+        static create(properties?: waproto.MinimumTcbPolicy.$Properties): waproto.MinimumTcbPolicy;
+
+        /**
+         * Encodes the specified MinimumTcbPolicy message. Does not implicitly {@link waproto.MinimumTcbPolicy.verify|verify} messages.
+         * @param message MinimumTcbPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.MinimumTcbPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified MinimumTcbPolicy message, length delimited. Does not implicitly {@link waproto.MinimumTcbPolicy.verify|verify} messages.
+         * @param message MinimumTcbPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.MinimumTcbPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a MinimumTcbPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.MinimumTcbPolicy & waproto.MinimumTcbPolicy.$Shape} MinimumTcbPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.MinimumTcbPolicy & waproto.MinimumTcbPolicy.$Shape;
+
+        /**
+         * Decodes a MinimumTcbPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.MinimumTcbPolicy & waproto.MinimumTcbPolicy.$Shape} MinimumTcbPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.MinimumTcbPolicy & waproto.MinimumTcbPolicy.$Shape;
+
+        /**
+         * Verifies a MinimumTcbPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a MinimumTcbPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns MinimumTcbPolicy
+         */
+        static fromObject(object: { [k: string]: any }): waproto.MinimumTcbPolicy;
+
+        /**
+         * Creates a plain object from a MinimumTcbPolicy message. Also converts values to other types if specified.
+         * @param message MinimumTcbPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.MinimumTcbPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this MinimumTcbPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for MinimumTcbPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace MinimumTcbPolicy {
+
+        /** Properties of a MinimumTcbPolicy. */
+        interface $Properties {
+
+            /** MinimumTcbPolicy minimumBootLoader */
+            minimumBootLoader?: (number|null);
+
+            /** MinimumTcbPolicy minimumTee */
+            minimumTee?: (number|null);
+
+            /** MinimumTcbPolicy minimumSnp */
+            minimumSnp?: (number|null);
+
+            /** MinimumTcbPolicy minimumMicrocode */
+            minimumMicrocode?: (number|null);
+
+            /** MinimumTcbPolicy minimumFmc */
+            minimumFmc?: (number|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a MinimumTcbPolicy. */
+        type $Shape = waproto.MinimumTcbPolicy.$Properties;
+    }
+
+    /**
      * Properties of a Money.
      * @deprecated Use waproto.Money.$Properties instead.
      */
@@ -81839,6 +82648,259 @@ export namespace waproto {
 
         /** AI_THREAD_DELETE_ACTION value */
         AI_THREAD_DELETE_ACTION = 10003
+    }
+
+    /**
+     * Properties of a NodeIdentity.
+     * @deprecated Use waproto.NodeIdentity.$Properties instead.
+     */
+    interface INodeIdentity extends waproto.NodeIdentity.$Properties {
+    }
+
+    /** Represents a NodeIdentity. */
+    class NodeIdentity {
+
+        /**
+         * Constructs a new NodeIdentity.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.NodeIdentity.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** NodeIdentity nodeIdentityType. */
+        nodeIdentityType?: (waproto.NodeIdentityType|null);
+
+        /** NodeIdentity nodeIdentity. */
+        nodeIdentity?: (Uint8Array|null);
+
+        /**
+         * Creates a new NodeIdentity instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns NodeIdentity instance
+         */
+        static create(properties: waproto.NodeIdentity.$Shape): waproto.NodeIdentity & waproto.NodeIdentity.$Shape;
+        static create(properties?: waproto.NodeIdentity.$Properties): waproto.NodeIdentity;
+
+        /**
+         * Encodes the specified NodeIdentity message. Does not implicitly {@link waproto.NodeIdentity.verify|verify} messages.
+         * @param message NodeIdentity message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.NodeIdentity.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified NodeIdentity message, length delimited. Does not implicitly {@link waproto.NodeIdentity.verify|verify} messages.
+         * @param message NodeIdentity message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.NodeIdentity.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a NodeIdentity message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.NodeIdentity & waproto.NodeIdentity.$Shape} NodeIdentity
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.NodeIdentity & waproto.NodeIdentity.$Shape;
+
+        /**
+         * Decodes a NodeIdentity message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.NodeIdentity & waproto.NodeIdentity.$Shape} NodeIdentity
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.NodeIdentity & waproto.NodeIdentity.$Shape;
+
+        /**
+         * Verifies a NodeIdentity message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a NodeIdentity message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns NodeIdentity
+         */
+        static fromObject(object: { [k: string]: any }): waproto.NodeIdentity;
+
+        /**
+         * Creates a plain object from a NodeIdentity message. Also converts values to other types if specified.
+         * @param message NodeIdentity
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.NodeIdentity, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this NodeIdentity to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for NodeIdentity
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace NodeIdentity {
+
+        /** Properties of a NodeIdentity. */
+        interface $Properties {
+
+            /** NodeIdentity nodeIdentityType */
+            nodeIdentityType?: (waproto.NodeIdentityType|null);
+
+            /** NodeIdentity nodeIdentity */
+            nodeIdentity?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a NodeIdentity. */
+        type $Shape = waproto.NodeIdentity.$Properties;
+    }
+
+    /** NodeIdentityType enum. */
+    enum NodeIdentityType {
+
+        /** NODE_IDENTITY_TYPE_UNKNOWN value */
+        NODE_IDENTITY_TYPE_UNKNOWN = 0,
+
+        /** NODE_IDENTITY_TYPE_VCEK_HASH value */
+        NODE_IDENTITY_TYPE_VCEK_HASH = 1,
+
+        /** NODE_IDENTITY_TYPE_CHIP_ID value */
+        NODE_IDENTITY_TYPE_CHIP_ID = 2
+    }
+
+    /**
+     * Properties of a NodeToken.
+     * @deprecated Use waproto.NodeToken.$Properties instead.
+     */
+    interface INodeToken extends waproto.NodeToken.$Properties {
+    }
+
+    /** Represents a NodeToken. */
+    class NodeToken {
+
+        /**
+         * Constructs a new NodeToken.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.NodeToken.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** NodeToken nodeToken. */
+        nodeToken?: (Uint8Array|null);
+
+        /**
+         * Creates a new NodeToken instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns NodeToken instance
+         */
+        static create(properties: waproto.NodeToken.$Shape): waproto.NodeToken & waproto.NodeToken.$Shape;
+        static create(properties?: waproto.NodeToken.$Properties): waproto.NodeToken;
+
+        /**
+         * Encodes the specified NodeToken message. Does not implicitly {@link waproto.NodeToken.verify|verify} messages.
+         * @param message NodeToken message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.NodeToken.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified NodeToken message, length delimited. Does not implicitly {@link waproto.NodeToken.verify|verify} messages.
+         * @param message NodeToken message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.NodeToken.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a NodeToken message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.NodeToken & waproto.NodeToken.$Shape} NodeToken
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.NodeToken & waproto.NodeToken.$Shape;
+
+        /**
+         * Decodes a NodeToken message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.NodeToken & waproto.NodeToken.$Shape} NodeToken
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.NodeToken & waproto.NodeToken.$Shape;
+
+        /**
+         * Verifies a NodeToken message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a NodeToken message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns NodeToken
+         */
+        static fromObject(object: { [k: string]: any }): waproto.NodeToken;
+
+        /**
+         * Creates a plain object from a NodeToken message. Also converts values to other types if specified.
+         * @param message NodeToken
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.NodeToken, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this NodeToken to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for NodeToken
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace NodeToken {
+
+        /** Properties of a NodeToken. */
+        interface $Properties {
+
+            /** NodeToken nodeToken */
+            nodeToken?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a NodeToken. */
+        type $Shape = waproto.NodeToken.$Properties;
     }
 
     /**
@@ -86665,6 +87727,123 @@ export namespace waproto {
     }
 
     /**
+     * Properties of a PlatformPolicy.
+     * @deprecated Use waproto.PlatformPolicy.$Properties instead.
+     */
+    interface IPlatformPolicy extends waproto.PlatformPolicy.$Properties {
+    }
+
+    /** Represents a PlatformPolicy. */
+    class PlatformPolicy {
+
+        /**
+         * Constructs a new PlatformPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.PlatformPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** PlatformPolicy aliasCheckComplete. */
+        aliasCheckComplete?: (boolean|null);
+
+        /**
+         * Creates a new PlatformPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PlatformPolicy instance
+         */
+        static create(properties: waproto.PlatformPolicy.$Shape): waproto.PlatformPolicy & waproto.PlatformPolicy.$Shape;
+        static create(properties?: waproto.PlatformPolicy.$Properties): waproto.PlatformPolicy;
+
+        /**
+         * Encodes the specified PlatformPolicy message. Does not implicitly {@link waproto.PlatformPolicy.verify|verify} messages.
+         * @param message PlatformPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.PlatformPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PlatformPolicy message, length delimited. Does not implicitly {@link waproto.PlatformPolicy.verify|verify} messages.
+         * @param message PlatformPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.PlatformPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PlatformPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.PlatformPolicy & waproto.PlatformPolicy.$Shape} PlatformPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.PlatformPolicy & waproto.PlatformPolicy.$Shape;
+
+        /**
+         * Decodes a PlatformPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.PlatformPolicy & waproto.PlatformPolicy.$Shape} PlatformPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.PlatformPolicy & waproto.PlatformPolicy.$Shape;
+
+        /**
+         * Verifies a PlatformPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PlatformPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PlatformPolicy
+         */
+        static fromObject(object: { [k: string]: any }): waproto.PlatformPolicy;
+
+        /**
+         * Creates a plain object from a PlatformPolicy message. Also converts values to other types if specified.
+         * @param message PlatformPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.PlatformPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PlatformPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for PlatformPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace PlatformPolicy {
+
+        /** Properties of a PlatformPolicy. */
+        interface $Properties {
+
+            /** PlatformPolicy aliasCheckComplete */
+            aliasCheckComplete?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a PlatformPolicy. */
+        type $Shape = waproto.PlatformPolicy.$Properties;
+    }
+
+    /**
      * Properties of a Point.
      * @deprecated Use waproto.Point.$Properties instead.
      */
@@ -86797,6 +87976,153 @@ export namespace waproto {
 
         /** Shape of a Point. */
         type $Shape = waproto.Point.$Properties;
+    }
+
+    /**
+     * Properties of a Policy.
+     * @deprecated Use waproto.Policy.$Properties instead.
+     */
+    interface IPolicy extends waproto.Policy.$Properties {
+    }
+
+    /** Represents a Policy. */
+    class Policy {
+
+        /**
+         * Constructs a new Policy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.Policy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** Policy sevSnpPolicy. */
+        sevSnpPolicy?: (waproto.AmdSevSnpPolicy.$Properties|null);
+
+        /** Policy transparencyPolicy. */
+        transparencyPolicy?: (waproto.TransparencyPolicy.$Properties|null);
+
+        /** Policy currentTime. */
+        currentTime?: (number|Long|null);
+
+        /** Policy trustedNodePolicy. */
+        trustedNodePolicy?: (waproto.TrustedNodePolicy.$Properties|null);
+
+        /** Policy requestTransparencyReport. */
+        requestTransparencyReport?: (boolean|null);
+
+        /** Policy requestTransparencyReportLocalServices. */
+        requestTransparencyReportLocalServices?: (boolean|null);
+
+        /**
+         * Creates a new Policy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns Policy instance
+         */
+        static create(properties: waproto.Policy.$Shape): waproto.Policy & waproto.Policy.$Shape;
+        static create(properties?: waproto.Policy.$Properties): waproto.Policy;
+
+        /**
+         * Encodes the specified Policy message. Does not implicitly {@link waproto.Policy.verify|verify} messages.
+         * @param message Policy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.Policy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified Policy message, length delimited. Does not implicitly {@link waproto.Policy.verify|verify} messages.
+         * @param message Policy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.Policy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a Policy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.Policy & waproto.Policy.$Shape} Policy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.Policy & waproto.Policy.$Shape;
+
+        /**
+         * Decodes a Policy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.Policy & waproto.Policy.$Shape} Policy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.Policy & waproto.Policy.$Shape;
+
+        /**
+         * Verifies a Policy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a Policy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns Policy
+         */
+        static fromObject(object: { [k: string]: any }): waproto.Policy;
+
+        /**
+         * Creates a plain object from a Policy message. Also converts values to other types if specified.
+         * @param message Policy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.Policy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this Policy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for Policy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace Policy {
+
+        /** Properties of a Policy. */
+        interface $Properties {
+
+            /** Policy sevSnpPolicy */
+            sevSnpPolicy?: (waproto.AmdSevSnpPolicy.$Properties|null);
+
+            /** Policy transparencyPolicy */
+            transparencyPolicy?: (waproto.TransparencyPolicy.$Properties|null);
+
+            /** Policy currentTime */
+            currentTime?: (number|Long|null);
+
+            /** Policy trustedNodePolicy */
+            trustedNodePolicy?: (waproto.TrustedNodePolicy.$Properties|null);
+
+            /** Policy requestTransparencyReport */
+            requestTransparencyReport?: (boolean|null);
+
+            /** Policy requestTransparencyReportLocalServices */
+            requestTransparencyReportLocalServices?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a Policy. */
+        type $Shape = waproto.Policy.$Properties;
     }
 
     /**
@@ -90898,6 +92224,123 @@ export namespace waproto {
 
         /** Shape of a ReportingTokenInfo. */
         type $Shape = waproto.ReportingTokenInfo.$Properties;
+    }
+
+    /**
+     * Properties of a RevocationPolicy.
+     * @deprecated Use waproto.RevocationPolicy.$Properties instead.
+     */
+    interface IRevocationPolicy extends waproto.RevocationPolicy.$Properties {
+    }
+
+    /** Represents a RevocationPolicy. */
+    class RevocationPolicy {
+
+        /**
+         * Constructs a new RevocationPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.RevocationPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** RevocationPolicy transparencyPolicy. */
+        transparencyPolicy?: (waproto.TransparencyPolicy.$Properties|null);
+
+        /**
+         * Creates a new RevocationPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns RevocationPolicy instance
+         */
+        static create(properties: waproto.RevocationPolicy.$Shape): waproto.RevocationPolicy & waproto.RevocationPolicy.$Shape;
+        static create(properties?: waproto.RevocationPolicy.$Properties): waproto.RevocationPolicy;
+
+        /**
+         * Encodes the specified RevocationPolicy message. Does not implicitly {@link waproto.RevocationPolicy.verify|verify} messages.
+         * @param message RevocationPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.RevocationPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified RevocationPolicy message, length delimited. Does not implicitly {@link waproto.RevocationPolicy.verify|verify} messages.
+         * @param message RevocationPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.RevocationPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a RevocationPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.RevocationPolicy & waproto.RevocationPolicy.$Shape} RevocationPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.RevocationPolicy & waproto.RevocationPolicy.$Shape;
+
+        /**
+         * Decodes a RevocationPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.RevocationPolicy & waproto.RevocationPolicy.$Shape} RevocationPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.RevocationPolicy & waproto.RevocationPolicy.$Shape;
+
+        /**
+         * Verifies a RevocationPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a RevocationPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns RevocationPolicy
+         */
+        static fromObject(object: { [k: string]: any }): waproto.RevocationPolicy;
+
+        /**
+         * Creates a plain object from a RevocationPolicy message. Also converts values to other types if specified.
+         * @param message RevocationPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.RevocationPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this RevocationPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for RevocationPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace RevocationPolicy {
+
+        /** Properties of a RevocationPolicy. */
+        interface $Properties {
+
+            /** RevocationPolicy transparencyPolicy */
+            transparencyPolicy?: (waproto.TransparencyPolicy.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a RevocationPolicy. */
+        type $Shape = waproto.RevocationPolicy.$Properties;
     }
 
     /**
@@ -118558,6 +120001,134 @@ export namespace waproto {
     }
 
     /**
+     * Properties of a TeePlatformTcb.
+     * @deprecated Use waproto.TeePlatformTcb.$Properties instead.
+     */
+    interface ITeePlatformTcb extends waproto.TeePlatformTcb.$Properties {
+    }
+
+    /** Represents a TeePlatformTcb. */
+    class TeePlatformTcb {
+
+        /**
+         * Constructs a new TeePlatformTcb.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.TeePlatformTcb.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TeePlatformTcb amdSevSnp. */
+        amdSevSnp?: (waproto.AmdSevSnpPolicy.$Properties|null);
+
+        /** TeePlatformTcb tcb. */
+        tcb?: "amdSevSnp";
+
+        /**
+         * Creates a new TeePlatformTcb instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TeePlatformTcb instance
+         */
+        static create(properties: waproto.TeePlatformTcb.$Shape): waproto.TeePlatformTcb & waproto.TeePlatformTcb.$Shape;
+        static create(properties?: waproto.TeePlatformTcb.$Properties): waproto.TeePlatformTcb;
+
+        /**
+         * Encodes the specified TeePlatformTcb message. Does not implicitly {@link waproto.TeePlatformTcb.verify|verify} messages.
+         * @param message TeePlatformTcb message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.TeePlatformTcb.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TeePlatformTcb message, length delimited. Does not implicitly {@link waproto.TeePlatformTcb.verify|verify} messages.
+         * @param message TeePlatformTcb message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.TeePlatformTcb.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TeePlatformTcb message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.TeePlatformTcb & waproto.TeePlatformTcb.$Shape} TeePlatformTcb
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.TeePlatformTcb & waproto.TeePlatformTcb.$Shape;
+
+        /**
+         * Decodes a TeePlatformTcb message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.TeePlatformTcb & waproto.TeePlatformTcb.$Shape} TeePlatformTcb
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.TeePlatformTcb & waproto.TeePlatformTcb.$Shape;
+
+        /**
+         * Verifies a TeePlatformTcb message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TeePlatformTcb message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TeePlatformTcb
+         */
+        static fromObject(object: { [k: string]: any }): waproto.TeePlatformTcb;
+
+        /**
+         * Creates a plain object from a TeePlatformTcb message. Also converts values to other types if specified.
+         * @param message TeePlatformTcb
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.TeePlatformTcb, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TeePlatformTcb to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TeePlatformTcb
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TeePlatformTcb {
+
+        /** Properties of a TeePlatformTcb. */
+        interface $Properties {
+
+            /** TeePlatformTcb amdSevSnp */
+            amdSevSnp?: (waproto.AmdSevSnpPolicy.$Properties|null);
+
+            /** TeePlatformTcb tcb */
+            tcb?: "amdSevSnp";
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Narrowed shape of a TeePlatformTcb. */
+        type $Shape = {
+          amdSevSnp?: waproto.AmdSevSnpPolicy.$Shape|null;
+          $unknowns?: Uint8Array[];
+        } & (
+          ({ tcb?: undefined; amdSevSnp?: null }|{ tcb?: "amdSevSnp"; amdSevSnp: waproto.AmdSevSnpPolicy.$Shape })
+        );
+    }
+
+    /**
      * Properties of a TemplateButton.
      * @deprecated Use waproto.TemplateButton.$Properties instead.
      */
@@ -119478,6 +121049,504 @@ export namespace waproto {
             /** AI_THREAD value */
             AI_THREAD = 2
         }
+    }
+
+    /**
+     * Properties of a TransparencyPolicy.
+     * @deprecated Use waproto.TransparencyPolicy.$Properties instead.
+     */
+    interface ITransparencyPolicy extends waproto.TransparencyPolicy.$Properties {
+    }
+
+    /** Represents a TransparencyPolicy. */
+    class TransparencyPolicy {
+
+        /**
+         * Constructs a new TransparencyPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.TransparencyPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TransparencyPolicy trustedKeys. */
+        trustedKeys: Uint8Array[];
+
+        /**
+         * Creates a new TransparencyPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TransparencyPolicy instance
+         */
+        static create(properties: waproto.TransparencyPolicy.$Shape): waproto.TransparencyPolicy & waproto.TransparencyPolicy.$Shape;
+        static create(properties?: waproto.TransparencyPolicy.$Properties): waproto.TransparencyPolicy;
+
+        /**
+         * Encodes the specified TransparencyPolicy message. Does not implicitly {@link waproto.TransparencyPolicy.verify|verify} messages.
+         * @param message TransparencyPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.TransparencyPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TransparencyPolicy message, length delimited. Does not implicitly {@link waproto.TransparencyPolicy.verify|verify} messages.
+         * @param message TransparencyPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.TransparencyPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TransparencyPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.TransparencyPolicy & waproto.TransparencyPolicy.$Shape} TransparencyPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.TransparencyPolicy & waproto.TransparencyPolicy.$Shape;
+
+        /**
+         * Decodes a TransparencyPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.TransparencyPolicy & waproto.TransparencyPolicy.$Shape} TransparencyPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.TransparencyPolicy & waproto.TransparencyPolicy.$Shape;
+
+        /**
+         * Verifies a TransparencyPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TransparencyPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TransparencyPolicy
+         */
+        static fromObject(object: { [k: string]: any }): waproto.TransparencyPolicy;
+
+        /**
+         * Creates a plain object from a TransparencyPolicy message. Also converts values to other types if specified.
+         * @param message TransparencyPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.TransparencyPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TransparencyPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TransparencyPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TransparencyPolicy {
+
+        /** Properties of a TransparencyPolicy. */
+        interface $Properties {
+
+            /** TransparencyPolicy trustedKeys */
+            trustedKeys?: (Uint8Array[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TransparencyPolicy. */
+        type $Shape = waproto.TransparencyPolicy.$Properties;
+    }
+
+    /**
+     * Properties of a TransparencyReport.
+     * @deprecated Use waproto.TransparencyReport.$Properties instead.
+     */
+    interface ITransparencyReport extends waproto.TransparencyReport.$Properties {
+    }
+
+    /** Represents a TransparencyReport. */
+    class TransparencyReport {
+
+        /**
+         * Constructs a new TransparencyReport.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.TransparencyReport.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TransparencyReport attestationBundles. */
+        attestationBundles: Uint8Array[];
+
+        /** TransparencyReport localServiceStreams. */
+        localServiceStreams: waproto.LocalServiceStream.$Properties[];
+
+        /**
+         * Creates a new TransparencyReport instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TransparencyReport instance
+         */
+        static create(properties: waproto.TransparencyReport.$Shape): waproto.TransparencyReport & waproto.TransparencyReport.$Shape;
+        static create(properties?: waproto.TransparencyReport.$Properties): waproto.TransparencyReport;
+
+        /**
+         * Encodes the specified TransparencyReport message. Does not implicitly {@link waproto.TransparencyReport.verify|verify} messages.
+         * @param message TransparencyReport message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.TransparencyReport.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TransparencyReport message, length delimited. Does not implicitly {@link waproto.TransparencyReport.verify|verify} messages.
+         * @param message TransparencyReport message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.TransparencyReport.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TransparencyReport message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.TransparencyReport & waproto.TransparencyReport.$Shape} TransparencyReport
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.TransparencyReport & waproto.TransparencyReport.$Shape;
+
+        /**
+         * Decodes a TransparencyReport message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.TransparencyReport & waproto.TransparencyReport.$Shape} TransparencyReport
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.TransparencyReport & waproto.TransparencyReport.$Shape;
+
+        /**
+         * Verifies a TransparencyReport message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TransparencyReport message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TransparencyReport
+         */
+        static fromObject(object: { [k: string]: any }): waproto.TransparencyReport;
+
+        /**
+         * Creates a plain object from a TransparencyReport message. Also converts values to other types if specified.
+         * @param message TransparencyReport
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.TransparencyReport, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TransparencyReport to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TransparencyReport
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TransparencyReport {
+
+        /** Properties of a TransparencyReport. */
+        interface $Properties {
+
+            /** TransparencyReport attestationBundles */
+            attestationBundles?: (Uint8Array[]|null);
+
+            /** TransparencyReport localServiceStreams */
+            localServiceStreams?: (waproto.LocalServiceStream.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TransparencyReport. */
+        type $Shape = waproto.TransparencyReport.$Properties;
+    }
+
+    /**
+     * Properties of a TrustedNode.
+     * @deprecated Use waproto.TrustedNode.$Properties instead.
+     */
+    interface ITrustedNode extends waproto.TrustedNode.$Properties {
+    }
+
+    /** Represents a TrustedNode. */
+    class TrustedNode {
+
+        /**
+         * Constructs a new TrustedNode.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.TrustedNode.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TrustedNode nodeServiceName. */
+        nodeServiceName?: (string|null);
+
+        /** TrustedNode nodeIdentity. */
+        nodeIdentity?: (waproto.NodeIdentity.$Properties|null);
+
+        /** TrustedNode nodeToken. */
+        nodeToken?: (waproto.NodeToken.$Properties|null);
+
+        /** TrustedNode trustedNodes. */
+        trustedNodes: waproto.TrustedNode.$Properties[];
+
+        /**
+         * Creates a new TrustedNode instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TrustedNode instance
+         */
+        static create(properties: waproto.TrustedNode.$Shape): waproto.TrustedNode & waproto.TrustedNode.$Shape;
+        static create(properties?: waproto.TrustedNode.$Properties): waproto.TrustedNode;
+
+        /**
+         * Encodes the specified TrustedNode message. Does not implicitly {@link waproto.TrustedNode.verify|verify} messages.
+         * @param message TrustedNode message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.TrustedNode.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TrustedNode message, length delimited. Does not implicitly {@link waproto.TrustedNode.verify|verify} messages.
+         * @param message TrustedNode message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.TrustedNode.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TrustedNode message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.TrustedNode & waproto.TrustedNode.$Shape} TrustedNode
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.TrustedNode & waproto.TrustedNode.$Shape;
+
+        /**
+         * Decodes a TrustedNode message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.TrustedNode & waproto.TrustedNode.$Shape} TrustedNode
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.TrustedNode & waproto.TrustedNode.$Shape;
+
+        /**
+         * Verifies a TrustedNode message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TrustedNode message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TrustedNode
+         */
+        static fromObject(object: { [k: string]: any }): waproto.TrustedNode;
+
+        /**
+         * Creates a plain object from a TrustedNode message. Also converts values to other types if specified.
+         * @param message TrustedNode
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.TrustedNode, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TrustedNode to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TrustedNode
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TrustedNode {
+
+        /** Properties of a TrustedNode. */
+        interface $Properties {
+
+            /** TrustedNode nodeServiceName */
+            nodeServiceName?: (string|null);
+
+            /** TrustedNode nodeIdentity */
+            nodeIdentity?: (waproto.NodeIdentity.$Properties|null);
+
+            /** TrustedNode nodeToken */
+            nodeToken?: (waproto.NodeToken.$Properties|null);
+
+            /** TrustedNode trustedNodes */
+            trustedNodes?: (waproto.TrustedNode.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TrustedNode. */
+        type $Shape = waproto.TrustedNode.$Properties;
+    }
+
+    /**
+     * Properties of a TrustedNodePolicy.
+     * @deprecated Use waproto.TrustedNodePolicy.$Properties instead.
+     */
+    interface ITrustedNodePolicy extends waproto.TrustedNodePolicy.$Properties {
+    }
+
+    /** Represents a TrustedNodePolicy. */
+    class TrustedNodePolicy {
+
+        /**
+         * Constructs a new TrustedNodePolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: waproto.TrustedNodePolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TrustedNodePolicy requestName. */
+        requestName?: (string|null);
+
+        /** TrustedNodePolicy trustedNodes. */
+        trustedNodes: waproto.TrustedNode.$Properties[];
+
+        /**
+         * Creates a new TrustedNodePolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TrustedNodePolicy instance
+         */
+        static create(properties: waproto.TrustedNodePolicy.$Shape): waproto.TrustedNodePolicy & waproto.TrustedNodePolicy.$Shape;
+        static create(properties?: waproto.TrustedNodePolicy.$Properties): waproto.TrustedNodePolicy;
+
+        /**
+         * Encodes the specified TrustedNodePolicy message. Does not implicitly {@link waproto.TrustedNodePolicy.verify|verify} messages.
+         * @param message TrustedNodePolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: waproto.TrustedNodePolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TrustedNodePolicy message, length delimited. Does not implicitly {@link waproto.TrustedNodePolicy.verify|verify} messages.
+         * @param message TrustedNodePolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: waproto.TrustedNodePolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TrustedNodePolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {waproto.TrustedNodePolicy & waproto.TrustedNodePolicy.$Shape} TrustedNodePolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): waproto.TrustedNodePolicy & waproto.TrustedNodePolicy.$Shape;
+
+        /**
+         * Decodes a TrustedNodePolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {waproto.TrustedNodePolicy & waproto.TrustedNodePolicy.$Shape} TrustedNodePolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): waproto.TrustedNodePolicy & waproto.TrustedNodePolicy.$Shape;
+
+        /**
+         * Verifies a TrustedNodePolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TrustedNodePolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TrustedNodePolicy
+         */
+        static fromObject(object: { [k: string]: any }): waproto.TrustedNodePolicy;
+
+        /**
+         * Creates a plain object from a TrustedNodePolicy message. Also converts values to other types if specified.
+         * @param message TrustedNodePolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: waproto.TrustedNodePolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TrustedNodePolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TrustedNodePolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TrustedNodePolicy {
+
+        /** Properties of a TrustedNodePolicy. */
+        interface $Properties {
+
+            /** TrustedNodePolicy requestName */
+            requestName?: (string|null);
+
+            /** TrustedNodePolicy trustedNodes */
+            trustedNodes?: (waproto.TrustedNode.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TrustedNodePolicy. */
+        type $Shape = waproto.TrustedNodePolicy.$Properties;
     }
 
     /**

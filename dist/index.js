@@ -22615,6 +22615,1273 @@ $root.waproto = (function() {
         return AletheiaUserRequest;
     })();
 
+    waproto.AmdSevSnpPolicy = (function() {
+
+        /**
+         * Properties of an AmdSevSnpPolicy.
+         * @typedef {Object} waproto.AmdSevSnpPolicy.$Properties
+         * @property {number|null} [vmpl] AmdSevSnpPolicy vmpl
+         * @property {waproto.GuestPolicy.$Properties|null} [guestPolicy] AmdSevSnpPolicy guestPolicy
+         * @property {Object.<string,waproto.MinimumTcbPolicy.$Properties>|null} [minimumTcbPolicies] AmdSevSnpPolicy minimumTcbPolicies
+         * @property {waproto.PlatformPolicy.$Properties|null} [platformPolicy] AmdSevSnpPolicy platformPolicy
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of an AmdSevSnpPolicy.
+         * @memberof waproto
+         * @interface IAmdSevSnpPolicy
+         * @augments waproto.AmdSevSnpPolicy.$Properties
+         * @deprecated Use waproto.AmdSevSnpPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of an AmdSevSnpPolicy.
+         * @typedef {waproto.AmdSevSnpPolicy.$Properties} waproto.AmdSevSnpPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new AmdSevSnpPolicy.
+         * @memberof waproto
+         * @classdesc Represents an AmdSevSnpPolicy.
+         * @constructor
+         * @param {waproto.AmdSevSnpPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var AmdSevSnpPolicy = function (properties) {
+            this.minimumTcbPolicies = {};
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * AmdSevSnpPolicy vmpl.
+         * @member {number|null|undefined} vmpl
+         * @memberof waproto.AmdSevSnpPolicy
+         * @instance
+         */
+        AmdSevSnpPolicy.prototype.vmpl = null;
+
+        /**
+         * AmdSevSnpPolicy guestPolicy.
+         * @member {waproto.GuestPolicy.$Properties|null|undefined} guestPolicy
+         * @memberof waproto.AmdSevSnpPolicy
+         * @instance
+         */
+        AmdSevSnpPolicy.prototype.guestPolicy = null;
+
+        /**
+         * AmdSevSnpPolicy minimumTcbPolicies.
+         * @member {Object.<string,waproto.MinimumTcbPolicy.$Properties>} minimumTcbPolicies
+         * @memberof waproto.AmdSevSnpPolicy
+         * @instance
+         */
+        AmdSevSnpPolicy.prototype.minimumTcbPolicies = $util.emptyObject;
+
+        /**
+         * AmdSevSnpPolicy platformPolicy.
+         * @member {waproto.PlatformPolicy.$Properties|null|undefined} platformPolicy
+         * @memberof waproto.AmdSevSnpPolicy
+         * @instance
+         */
+        AmdSevSnpPolicy.prototype.platformPolicy = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(AmdSevSnpPolicy.prototype, "_vmpl", {
+            get: $util.oneOfGetter($oneOfFields = ["vmpl"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(AmdSevSnpPolicy.prototype, "_guestPolicy", {
+            get: $util.oneOfGetter($oneOfFields = ["guestPolicy"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(AmdSevSnpPolicy.prototype, "_platformPolicy", {
+            get: $util.oneOfGetter($oneOfFields = ["platformPolicy"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new AmdSevSnpPolicy instance using the specified properties.
+         * @function create
+         * @memberof waproto.AmdSevSnpPolicy
+         * @static
+         * @param {waproto.AmdSevSnpPolicy.$Properties=} [properties] Properties to set
+         * @returns {waproto.AmdSevSnpPolicy} AmdSevSnpPolicy instance
+         * @type {{
+         *   (properties: waproto.AmdSevSnpPolicy.$Shape): waproto.AmdSevSnpPolicy & waproto.AmdSevSnpPolicy.$Shape;
+         *   (properties?: waproto.AmdSevSnpPolicy.$Properties): waproto.AmdSevSnpPolicy;
+         * }}
+         */
+        AmdSevSnpPolicy.create = function(properties) {
+            return new AmdSevSnpPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified AmdSevSnpPolicy message. Does not implicitly {@link waproto.AmdSevSnpPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.AmdSevSnpPolicy
+         * @static
+         * @param {waproto.AmdSevSnpPolicy.$Properties} message AmdSevSnpPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        AmdSevSnpPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.vmpl != null && $Object.hasOwnProperty.call(message, "vmpl"))
+                writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.vmpl);
+            if (message.guestPolicy != null && $Object.hasOwnProperty.call(message, "guestPolicy"))
+                $root.waproto.GuestPolicy.encode(message.guestPolicy, writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
+            if (message.minimumTcbPolicies != null && $Object.hasOwnProperty.call(message, "minimumTcbPolicies"))
+                for (var keys = $Object.keys(message.minimumTcbPolicies), i = 0; i < keys.length; ++i) {
+                    writer.uint32(/* id 3, wireType 2 =*/26).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]);
+                    $root.waproto.MinimumTcbPolicy.encode(message.minimumTcbPolicies[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim().ldelim();
+                }
+            if (message.platformPolicy != null && $Object.hasOwnProperty.call(message, "platformPolicy"))
+                $root.waproto.PlatformPolicy.encode(message.platformPolicy, writer.uint32(/* id 4, wireType 2 =*/34).fork(), _depth + 1).ldelim();
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified AmdSevSnpPolicy message, length delimited. Does not implicitly {@link waproto.AmdSevSnpPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.AmdSevSnpPolicy
+         * @static
+         * @param {waproto.AmdSevSnpPolicy.$Properties} message AmdSevSnpPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        AmdSevSnpPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes an AmdSevSnpPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.AmdSevSnpPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.AmdSevSnpPolicy & waproto.AmdSevSnpPolicy.$Shape} AmdSevSnpPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        AmdSevSnpPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message, key, value;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.AmdSevSnpPolicy();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 0)
+                            break;
+                        message.vmpl = reader.uint32();
+                        message._vmpl = "vmpl";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.guestPolicy = $root.waproto.GuestPolicy.decode(reader, reader.size(), $undefined, _depth + 1, message.guestPolicy);
+                        message._guestPolicy = "guestPolicy";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 2)
+                            break;
+                        if (message.minimumTcbPolicies === $util.emptyObject)
+                            message.minimumTcbPolicies = {};
+                        var end2 = reader.size() + reader.pos;
+                        if (end2 > reader.len)
+                            throw $RangeError("index out of range");
+                        reader.len = end2;
+                        key = "";
+                        value = null;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.tag();
+                            wireType = tag2 & 7;
+                            switch (tag2 >>>= 3) {
+                            case 1:
+                                if (wireType !== 2)
+                                    break;
+                                key = reader.stringVerify();
+                                continue;
+                            case 2:
+                                if (wireType !== 2)
+                                    break;
+                                value = $root.waproto.MinimumTcbPolicy.decode(reader, reader.size(), $undefined, _depth + 1, value);
+                                continue;
+                            }
+                            reader.skipType(wireType, _depth, tag2);
+                        }
+                        if (reader.pos !== end2)
+                            throw $RangeError("index out of range");
+                        reader.len = end;
+                        if (key === "__proto__")
+                            $util.makeProp(message.minimumTcbPolicies, key);
+                        message.minimumTcbPolicies[key] = value || new $root.waproto.MinimumTcbPolicy();
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 2)
+                            break;
+                        message.platformPolicy = $root.waproto.PlatformPolicy.decode(reader, reader.size(), $undefined, _depth + 1, message.platformPolicy);
+                        message._platformPolicy = "platformPolicy";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes an AmdSevSnpPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.AmdSevSnpPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.AmdSevSnpPolicy & waproto.AmdSevSnpPolicy.$Shape} AmdSevSnpPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        AmdSevSnpPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies an AmdSevSnpPolicy message.
+         * @function verify
+         * @memberof waproto.AmdSevSnpPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        AmdSevSnpPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.vmpl != null && $Object.hasOwnProperty.call(message, "vmpl")) {
+                properties._vmpl = 1;
+                if (!$util.isInteger(message.vmpl))
+                    return "vmpl: integer expected";
+            }
+            if (message.guestPolicy != null && $Object.hasOwnProperty.call(message, "guestPolicy")) {
+                properties._guestPolicy = 1;
+                {
+                    var error = $root.waproto.GuestPolicy.verify(message.guestPolicy, _depth + 1);
+                    if (error)
+                        return "guestPolicy." + error;
+                }
+            }
+            if (message.minimumTcbPolicies != null && $Object.hasOwnProperty.call(message, "minimumTcbPolicies")) {
+                if (!$util.isObject(message.minimumTcbPolicies))
+                    return "minimumTcbPolicies: object expected";
+                var key = $Object.keys(message.minimumTcbPolicies);
+                for (var i = 0; i < key.length; ++i) {
+                    var error = $root.waproto.MinimumTcbPolicy.verify(message.minimumTcbPolicies[key[i]], _depth + 1);
+                    if (error)
+                        return "minimumTcbPolicies." + error;
+                }
+            }
+            if (message.platformPolicy != null && $Object.hasOwnProperty.call(message, "platformPolicy")) {
+                properties._platformPolicy = 1;
+                {
+                    var error = $root.waproto.PlatformPolicy.verify(message.platformPolicy, _depth + 1);
+                    if (error)
+                        return "platformPolicy." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates an AmdSevSnpPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.AmdSevSnpPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.AmdSevSnpPolicy} AmdSevSnpPolicy
+         */
+        AmdSevSnpPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.AmdSevSnpPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.AmdSevSnpPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.AmdSevSnpPolicy();
+            if (object.vmpl != null)
+                message.vmpl = object.vmpl >>> 0;
+            if (object.guestPolicy != null) {
+                if (!$util.isObject(object.guestPolicy))
+                    throw $TypeError(".waproto.AmdSevSnpPolicy.guestPolicy: object expected");
+                message.guestPolicy = $root.waproto.GuestPolicy.fromObject(object.guestPolicy, _depth + 1);
+            }
+            if (object.minimumTcbPolicies) {
+                if (!$util.isObject(object.minimumTcbPolicies))
+                    throw $TypeError(".waproto.AmdSevSnpPolicy.minimumTcbPolicies: object expected");
+                message.minimumTcbPolicies = {};
+                for (var keys = $Object.keys(object.minimumTcbPolicies), i = 0; i < keys.length; ++i) {
+                    if (keys[i] === "__proto__")
+                        $util.makeProp(message.minimumTcbPolicies, keys[i]);
+                    if (!$util.isObject(object.minimumTcbPolicies[keys[i]]))
+                        throw $TypeError(".waproto.AmdSevSnpPolicy.minimumTcbPolicies: object expected");
+                    message.minimumTcbPolicies[keys[i]] = $root.waproto.MinimumTcbPolicy.fromObject(object.minimumTcbPolicies[keys[i]], _depth + 1);
+                }
+            }
+            if (object.platformPolicy != null) {
+                if (!$util.isObject(object.platformPolicy))
+                    throw $TypeError(".waproto.AmdSevSnpPolicy.platformPolicy: object expected");
+                message.platformPolicy = $root.waproto.PlatformPolicy.fromObject(object.platformPolicy, _depth + 1);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an AmdSevSnpPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.AmdSevSnpPolicy
+         * @static
+         * @param {waproto.AmdSevSnpPolicy} message AmdSevSnpPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        AmdSevSnpPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (options.objects || options.defaults)
+                object.minimumTcbPolicies = {};
+            if (message.vmpl != null && $Object.hasOwnProperty.call(message, "vmpl"))
+                object.vmpl = message.vmpl;
+            if (message.guestPolicy != null && $Object.hasOwnProperty.call(message, "guestPolicy"))
+                object.guestPolicy = $root.waproto.GuestPolicy.toObject(message.guestPolicy, options, _depth + 1);
+            var keys2;
+            if (message.minimumTcbPolicies && (keys2 = $Object.keys(message.minimumTcbPolicies)).length) {
+                object.minimumTcbPolicies = {};
+                for (var j = 0; j < keys2.length; ++j) {
+                    if (keys2[j] === "__proto__")
+                        $util.makeProp(object.minimumTcbPolicies, keys2[j]);
+                    object.minimumTcbPolicies[keys2[j]] = $root.waproto.MinimumTcbPolicy.toObject(message.minimumTcbPolicies[keys2[j]], options, _depth + 1);
+                }
+            }
+            if (message.platformPolicy != null && $Object.hasOwnProperty.call(message, "platformPolicy"))
+                object.platformPolicy = $root.waproto.PlatformPolicy.toObject(message.platformPolicy, options, _depth + 1);
+            return object;
+        };
+
+        /**
+         * Converts this AmdSevSnpPolicy to JSON.
+         * @function toJSON
+         * @memberof waproto.AmdSevSnpPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        AmdSevSnpPolicy.prototype.toJSON = function() {
+            return AmdSevSnpPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for AmdSevSnpPolicy
+         * @function getTypeUrl
+         * @memberof waproto.AmdSevSnpPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        AmdSevSnpPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.AmdSevSnpPolicy";
+        };
+
+        return AmdSevSnpPolicy;
+    })();
+
+    waproto.AppraisalPolicy = (function() {
+
+        /**
+         * Properties of an AppraisalPolicy.
+         * @typedef {Object} waproto.AppraisalPolicy.$Properties
+         * @property {Array.<waproto.TeePlatformTcb.$Properties>|null} [tcbs] AppraisalPolicy tcbs
+         * @property {Object.<string,waproto.ArtifactPolicy.$Properties>|null} [artifactPolicies] AppraisalPolicy artifactPolicies
+         * @property {boolean|null} [allowUnknownArtifacts] AppraisalPolicy allowUnknownArtifacts
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of an AppraisalPolicy.
+         * @memberof waproto
+         * @interface IAppraisalPolicy
+         * @augments waproto.AppraisalPolicy.$Properties
+         * @deprecated Use waproto.AppraisalPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of an AppraisalPolicy.
+         * @typedef {{
+         *   tcbs?: Array.<waproto.TeePlatformTcb.$Shape>|null;
+         *   artifactPolicies?: Object.<string,waproto.ArtifactPolicy.$Shape>|null;
+         *   allowUnknownArtifacts?: boolean|null;
+         *   $unknowns?: Array.<Uint8Array>;
+         * }} waproto.AppraisalPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new AppraisalPolicy.
+         * @memberof waproto
+         * @classdesc Represents an AppraisalPolicy.
+         * @constructor
+         * @param {waproto.AppraisalPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var AppraisalPolicy = function (properties) {
+            this.tcbs = [];
+            this.artifactPolicies = {};
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * AppraisalPolicy tcbs.
+         * @member {Array.<waproto.TeePlatformTcb.$Properties>} tcbs
+         * @memberof waproto.AppraisalPolicy
+         * @instance
+         */
+        AppraisalPolicy.prototype.tcbs = $util.emptyArray;
+
+        /**
+         * AppraisalPolicy artifactPolicies.
+         * @member {Object.<string,waproto.ArtifactPolicy.$Properties>} artifactPolicies
+         * @memberof waproto.AppraisalPolicy
+         * @instance
+         */
+        AppraisalPolicy.prototype.artifactPolicies = $util.emptyObject;
+
+        /**
+         * AppraisalPolicy allowUnknownArtifacts.
+         * @member {boolean|null|undefined} allowUnknownArtifacts
+         * @memberof waproto.AppraisalPolicy
+         * @instance
+         */
+        AppraisalPolicy.prototype.allowUnknownArtifacts = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(AppraisalPolicy.prototype, "_allowUnknownArtifacts", {
+            get: $util.oneOfGetter($oneOfFields = ["allowUnknownArtifacts"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new AppraisalPolicy instance using the specified properties.
+         * @function create
+         * @memberof waproto.AppraisalPolicy
+         * @static
+         * @param {waproto.AppraisalPolicy.$Properties=} [properties] Properties to set
+         * @returns {waproto.AppraisalPolicy} AppraisalPolicy instance
+         * @type {{
+         *   (properties: waproto.AppraisalPolicy.$Shape): waproto.AppraisalPolicy & waproto.AppraisalPolicy.$Shape;
+         *   (properties?: waproto.AppraisalPolicy.$Properties): waproto.AppraisalPolicy;
+         * }}
+         */
+        AppraisalPolicy.create = function(properties) {
+            return new AppraisalPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified AppraisalPolicy message. Does not implicitly {@link waproto.AppraisalPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.AppraisalPolicy
+         * @static
+         * @param {waproto.AppraisalPolicy.$Properties} message AppraisalPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        AppraisalPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.tcbs != null && message.tcbs.length)
+                for (var i = 0; i < message.tcbs.length; ++i)
+                    $root.waproto.TeePlatformTcb.encode(message.tcbs[i], writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
+            if (message.artifactPolicies != null && $Object.hasOwnProperty.call(message, "artifactPolicies"))
+                for (var keys = $Object.keys(message.artifactPolicies), i = 0; i < keys.length; ++i) {
+                    writer.uint32(/* id 2, wireType 2 =*/18).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]);
+                    $root.waproto.ArtifactPolicy.encode(message.artifactPolicies[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim().ldelim();
+                }
+            if (message.allowUnknownArtifacts != null && $Object.hasOwnProperty.call(message, "allowUnknownArtifacts"))
+                writer.uint32(/* id 3, wireType 0 =*/24).bool(message.allowUnknownArtifacts);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified AppraisalPolicy message, length delimited. Does not implicitly {@link waproto.AppraisalPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.AppraisalPolicy
+         * @static
+         * @param {waproto.AppraisalPolicy.$Properties} message AppraisalPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        AppraisalPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes an AppraisalPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.AppraisalPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.AppraisalPolicy & waproto.AppraisalPolicy.$Shape} AppraisalPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        AppraisalPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message, key, value;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.AppraisalPolicy();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        if (!(message.tcbs && message.tcbs.length))
+                            message.tcbs = [];
+                        message.tcbs.push($root.waproto.TeePlatformTcb.decode(reader, reader.size(), $undefined, _depth + 1));
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        if (message.artifactPolicies === $util.emptyObject)
+                            message.artifactPolicies = {};
+                        var end2 = reader.size() + reader.pos;
+                        if (end2 > reader.len)
+                            throw $RangeError("index out of range");
+                        reader.len = end2;
+                        key = "";
+                        value = null;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.tag();
+                            wireType = tag2 & 7;
+                            switch (tag2 >>>= 3) {
+                            case 1:
+                                if (wireType !== 2)
+                                    break;
+                                key = reader.stringVerify();
+                                continue;
+                            case 2:
+                                if (wireType !== 2)
+                                    break;
+                                value = $root.waproto.ArtifactPolicy.decode(reader, reader.size(), $undefined, _depth + 1, value);
+                                continue;
+                            }
+                            reader.skipType(wireType, _depth, tag2);
+                        }
+                        if (reader.pos !== end2)
+                            throw $RangeError("index out of range");
+                        reader.len = end;
+                        if (key === "__proto__")
+                            $util.makeProp(message.artifactPolicies, key);
+                        message.artifactPolicies[key] = value || new $root.waproto.ArtifactPolicy();
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 0)
+                            break;
+                        message.allowUnknownArtifacts = reader.bool();
+                        message._allowUnknownArtifacts = "allowUnknownArtifacts";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes an AppraisalPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.AppraisalPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.AppraisalPolicy & waproto.AppraisalPolicy.$Shape} AppraisalPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        AppraisalPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies an AppraisalPolicy message.
+         * @function verify
+         * @memberof waproto.AppraisalPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        AppraisalPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.tcbs != null && $Object.hasOwnProperty.call(message, "tcbs")) {
+                if (!$Array.isArray(message.tcbs))
+                    return "tcbs: array expected";
+                for (var i = 0; i < message.tcbs.length; ++i) {
+                    var error = $root.waproto.TeePlatformTcb.verify(message.tcbs[i], _depth + 1);
+                    if (error)
+                        return "tcbs." + error;
+                }
+            }
+            if (message.artifactPolicies != null && $Object.hasOwnProperty.call(message, "artifactPolicies")) {
+                if (!$util.isObject(message.artifactPolicies))
+                    return "artifactPolicies: object expected";
+                var key = $Object.keys(message.artifactPolicies);
+                for (var i = 0; i < key.length; ++i) {
+                    var error = $root.waproto.ArtifactPolicy.verify(message.artifactPolicies[key[i]], _depth + 1);
+                    if (error)
+                        return "artifactPolicies." + error;
+                }
+            }
+            if (message.allowUnknownArtifacts != null && $Object.hasOwnProperty.call(message, "allowUnknownArtifacts")) {
+                properties._allowUnknownArtifacts = 1;
+                if (typeof message.allowUnknownArtifacts !== "boolean")
+                    return "allowUnknownArtifacts: boolean expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates an AppraisalPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.AppraisalPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.AppraisalPolicy} AppraisalPolicy
+         */
+        AppraisalPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.AppraisalPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.AppraisalPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.AppraisalPolicy();
+            if (object.tcbs) {
+                if (!$Array.isArray(object.tcbs))
+                    throw $TypeError(".waproto.AppraisalPolicy.tcbs: array expected");
+                message.tcbs = $Array(object.tcbs.length);
+                for (var i = 0; i < object.tcbs.length; ++i) {
+                    if (!$util.isObject(object.tcbs[i]))
+                        throw $TypeError(".waproto.AppraisalPolicy.tcbs: object expected");
+                    message.tcbs[i] = $root.waproto.TeePlatformTcb.fromObject(object.tcbs[i], _depth + 1);
+                }
+            }
+            if (object.artifactPolicies) {
+                if (!$util.isObject(object.artifactPolicies))
+                    throw $TypeError(".waproto.AppraisalPolicy.artifactPolicies: object expected");
+                message.artifactPolicies = {};
+                for (var keys = $Object.keys(object.artifactPolicies), i = 0; i < keys.length; ++i) {
+                    if (keys[i] === "__proto__")
+                        $util.makeProp(message.artifactPolicies, keys[i]);
+                    if (!$util.isObject(object.artifactPolicies[keys[i]]))
+                        throw $TypeError(".waproto.AppraisalPolicy.artifactPolicies: object expected");
+                    message.artifactPolicies[keys[i]] = $root.waproto.ArtifactPolicy.fromObject(object.artifactPolicies[keys[i]], _depth + 1);
+                }
+            }
+            if (object.allowUnknownArtifacts != null)
+                message.allowUnknownArtifacts = $Boolean(object.allowUnknownArtifacts);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an AppraisalPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.AppraisalPolicy
+         * @static
+         * @param {waproto.AppraisalPolicy} message AppraisalPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        AppraisalPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.tcbs = [];
+            if (options.objects || options.defaults)
+                object.artifactPolicies = {};
+            if (message.tcbs && message.tcbs.length) {
+                object.tcbs = $Array(message.tcbs.length);
+                for (var j = 0; j < message.tcbs.length; ++j)
+                    object.tcbs[j] = $root.waproto.TeePlatformTcb.toObject(message.tcbs[j], options, _depth + 1);
+            }
+            var keys2;
+            if (message.artifactPolicies && (keys2 = $Object.keys(message.artifactPolicies)).length) {
+                object.artifactPolicies = {};
+                for (var j = 0; j < keys2.length; ++j) {
+                    if (keys2[j] === "__proto__")
+                        $util.makeProp(object.artifactPolicies, keys2[j]);
+                    object.artifactPolicies[keys2[j]] = $root.waproto.ArtifactPolicy.toObject(message.artifactPolicies[keys2[j]], options, _depth + 1);
+                }
+            }
+            if (message.allowUnknownArtifacts != null && $Object.hasOwnProperty.call(message, "allowUnknownArtifacts"))
+                object.allowUnknownArtifacts = message.allowUnknownArtifacts;
+            return object;
+        };
+
+        /**
+         * Converts this AppraisalPolicy to JSON.
+         * @function toJSON
+         * @memberof waproto.AppraisalPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        AppraisalPolicy.prototype.toJSON = function() {
+            return AppraisalPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for AppraisalPolicy
+         * @function getTypeUrl
+         * @memberof waproto.AppraisalPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        AppraisalPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.AppraisalPolicy";
+        };
+
+        return AppraisalPolicy;
+    })();
+
+    waproto.ArtifactPolicy = (function() {
+
+        /**
+         * Properties of an ArtifactPolicy.
+         * @typedef {Object} waproto.ArtifactPolicy.$Properties
+         * @property {Array.<string>|null} [namespaces] ArtifactPolicy namespaces
+         * @property {number|Long|null} [validityTimeS] ArtifactPolicy validityTimeS
+         * @property {boolean|null} [isOptional] ArtifactPolicy isOptional
+         * @property {Uint8Array|null} [validatorCtx] ArtifactPolicy validatorCtx
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of an ArtifactPolicy.
+         * @memberof waproto
+         * @interface IArtifactPolicy
+         * @augments waproto.ArtifactPolicy.$Properties
+         * @deprecated Use waproto.ArtifactPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of an ArtifactPolicy.
+         * @typedef {waproto.ArtifactPolicy.$Properties} waproto.ArtifactPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new ArtifactPolicy.
+         * @memberof waproto
+         * @classdesc Represents an ArtifactPolicy.
+         * @constructor
+         * @param {waproto.ArtifactPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var ArtifactPolicy = function (properties) {
+            this.namespaces = [];
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * ArtifactPolicy namespaces.
+         * @member {Array.<string>} namespaces
+         * @memberof waproto.ArtifactPolicy
+         * @instance
+         */
+        ArtifactPolicy.prototype.namespaces = $util.emptyArray;
+
+        /**
+         * ArtifactPolicy validityTimeS.
+         * @member {number|Long|null|undefined} validityTimeS
+         * @memberof waproto.ArtifactPolicy
+         * @instance
+         */
+        ArtifactPolicy.prototype.validityTimeS = null;
+
+        /**
+         * ArtifactPolicy isOptional.
+         * @member {boolean|null|undefined} isOptional
+         * @memberof waproto.ArtifactPolicy
+         * @instance
+         */
+        ArtifactPolicy.prototype.isOptional = null;
+
+        /**
+         * ArtifactPolicy validatorCtx.
+         * @member {Uint8Array|null|undefined} validatorCtx
+         * @memberof waproto.ArtifactPolicy
+         * @instance
+         */
+        ArtifactPolicy.prototype.validatorCtx = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(ArtifactPolicy.prototype, "_validityTimeS", {
+            get: $util.oneOfGetter($oneOfFields = ["validityTimeS"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(ArtifactPolicy.prototype, "_isOptional", {
+            get: $util.oneOfGetter($oneOfFields = ["isOptional"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(ArtifactPolicy.prototype, "_validatorCtx", {
+            get: $util.oneOfGetter($oneOfFields = ["validatorCtx"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new ArtifactPolicy instance using the specified properties.
+         * @function create
+         * @memberof waproto.ArtifactPolicy
+         * @static
+         * @param {waproto.ArtifactPolicy.$Properties=} [properties] Properties to set
+         * @returns {waproto.ArtifactPolicy} ArtifactPolicy instance
+         * @type {{
+         *   (properties: waproto.ArtifactPolicy.$Shape): waproto.ArtifactPolicy & waproto.ArtifactPolicy.$Shape;
+         *   (properties?: waproto.ArtifactPolicy.$Properties): waproto.ArtifactPolicy;
+         * }}
+         */
+        ArtifactPolicy.create = function(properties) {
+            return new ArtifactPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified ArtifactPolicy message. Does not implicitly {@link waproto.ArtifactPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.ArtifactPolicy
+         * @static
+         * @param {waproto.ArtifactPolicy.$Properties} message ArtifactPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ArtifactPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.namespaces != null && message.namespaces.length)
+                for (var i = 0; i < message.namespaces.length; ++i)
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.namespaces[i]);
+            if (message.validityTimeS != null && $Object.hasOwnProperty.call(message, "validityTimeS"))
+                writer.uint32(/* id 2, wireType 0 =*/16).uint64(message.validityTimeS);
+            if (message.isOptional != null && $Object.hasOwnProperty.call(message, "isOptional"))
+                writer.uint32(/* id 3, wireType 0 =*/24).bool(message.isOptional);
+            if (message.validatorCtx != null && $Object.hasOwnProperty.call(message, "validatorCtx"))
+                writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.validatorCtx);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ArtifactPolicy message, length delimited. Does not implicitly {@link waproto.ArtifactPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.ArtifactPolicy
+         * @static
+         * @param {waproto.ArtifactPolicy.$Properties} message ArtifactPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ArtifactPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes an ArtifactPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.ArtifactPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.ArtifactPolicy & waproto.ArtifactPolicy.$Shape} ArtifactPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ArtifactPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.ArtifactPolicy();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        if (!(message.namespaces && message.namespaces.length))
+                            message.namespaces = [];
+                        message.namespaces.push(reader.stringVerify());
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 0)
+                            break;
+                        message.validityTimeS = reader.uint64();
+                        message._validityTimeS = "validityTimeS";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 0)
+                            break;
+                        message.isOptional = reader.bool();
+                        message._isOptional = "isOptional";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 2)
+                            break;
+                        message.validatorCtx = reader.bytes();
+                        message._validatorCtx = "validatorCtx";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes an ArtifactPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.ArtifactPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.ArtifactPolicy & waproto.ArtifactPolicy.$Shape} ArtifactPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ArtifactPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies an ArtifactPolicy message.
+         * @function verify
+         * @memberof waproto.ArtifactPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ArtifactPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.namespaces != null && $Object.hasOwnProperty.call(message, "namespaces")) {
+                if (!$Array.isArray(message.namespaces))
+                    return "namespaces: array expected";
+                for (var i = 0; i < message.namespaces.length; ++i)
+                    if (!$util.isString(message.namespaces[i]))
+                        return "namespaces: string[] expected";
+            }
+            if (message.validityTimeS != null && $Object.hasOwnProperty.call(message, "validityTimeS")) {
+                properties._validityTimeS = 1;
+                if (!$util.isInteger(message.validityTimeS) && !(message.validityTimeS && $util.isInteger(message.validityTimeS.low) && $util.isInteger(message.validityTimeS.high)))
+                    return "validityTimeS: integer|Long expected";
+            }
+            if (message.isOptional != null && $Object.hasOwnProperty.call(message, "isOptional")) {
+                properties._isOptional = 1;
+                if (typeof message.isOptional !== "boolean")
+                    return "isOptional: boolean expected";
+            }
+            if (message.validatorCtx != null && $Object.hasOwnProperty.call(message, "validatorCtx")) {
+                properties._validatorCtx = 1;
+                if (!(message.validatorCtx && typeof message.validatorCtx.length === "number" || $util.isString(message.validatorCtx)))
+                    return "validatorCtx: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates an ArtifactPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.ArtifactPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.ArtifactPolicy} ArtifactPolicy
+         */
+        ArtifactPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.ArtifactPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.ArtifactPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.ArtifactPolicy();
+            if (object.namespaces) {
+                if (!$Array.isArray(object.namespaces))
+                    throw $TypeError(".waproto.ArtifactPolicy.namespaces: array expected");
+                message.namespaces = $Array(object.namespaces.length);
+                for (var i = 0; i < object.namespaces.length; ++i)
+                    message.namespaces[i] = $String(object.namespaces[i]);
+            }
+            if (object.validityTimeS != null)
+                if ($util.Long)
+                    message.validityTimeS = $util.Long.fromValue(object.validityTimeS, true);
+                else if (typeof object.validityTimeS === "string")
+                    message.validityTimeS = $parseInt(object.validityTimeS, 10);
+                else if (typeof object.validityTimeS === "number")
+                    message.validityTimeS = object.validityTimeS;
+                else if (typeof object.validityTimeS === "object")
+                    message.validityTimeS = new $util.LongBits(object.validityTimeS.low >>> 0, object.validityTimeS.high >>> 0).toNumber(true);
+            if (object.isOptional != null)
+                message.isOptional = $Boolean(object.isOptional);
+            if (object.validatorCtx != null)
+                if (typeof object.validatorCtx === "string")
+                    $util.base64.decode(object.validatorCtx, message.validatorCtx = $util.newBuffer($util.base64.length(object.validatorCtx)), 0);
+                else if (object.validatorCtx.length >= 0)
+                    message.validatorCtx = object.validatorCtx;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an ArtifactPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.ArtifactPolicy
+         * @static
+         * @param {waproto.ArtifactPolicy} message ArtifactPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ArtifactPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.namespaces = [];
+            if (message.namespaces && message.namespaces.length) {
+                object.namespaces = $Array(message.namespaces.length);
+                for (var j = 0; j < message.namespaces.length; ++j)
+                    object.namespaces[j] = message.namespaces[j];
+            }
+            if (message.validityTimeS != null && $Object.hasOwnProperty.call(message, "validityTimeS"))
+                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                    object.validityTimeS = typeof message.validityTimeS === "number" ? $BigInt(message.validityTimeS) : $util.Long.fromBits(message.validityTimeS.low >>> 0, message.validityTimeS.high >>> 0, true).toBigInt();
+                else if (typeof message.validityTimeS === "number")
+                    object.validityTimeS = options.longs === $String ? $String(message.validityTimeS) : message.validityTimeS;
+                else
+                    object.validityTimeS = options.longs === $String ? $util.Long.prototype.toString.call(message.validityTimeS) : options.longs === $Number ? new $util.LongBits(message.validityTimeS.low >>> 0, message.validityTimeS.high >>> 0).toNumber(true) : message.validityTimeS;
+            if (message.isOptional != null && $Object.hasOwnProperty.call(message, "isOptional"))
+                object.isOptional = message.isOptional;
+            if (message.validatorCtx != null && $Object.hasOwnProperty.call(message, "validatorCtx"))
+                object.validatorCtx = options.bytes === $String ? $util.base64.encode(message.validatorCtx, 0, message.validatorCtx.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.validatorCtx) : message.validatorCtx;
+            return object;
+        };
+
+        /**
+         * Converts this ArtifactPolicy to JSON.
+         * @function toJSON
+         * @memberof waproto.ArtifactPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ArtifactPolicy.prototype.toJSON = function() {
+            return ArtifactPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for ArtifactPolicy
+         * @function getTypeUrl
+         * @memberof waproto.ArtifactPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        ArtifactPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.ArtifactPolicy";
+        };
+
+        return ArtifactPolicy;
+    })();
+
     waproto.AskMetaAIAction = (function() {
 
         /**
@@ -124361,6 +125628,387 @@ $root.waproto = (function() {
         return GroupRootKeyShareEntry;
     })();
 
+    waproto.GuestPolicy = (function() {
+
+        /**
+         * Properties of a GuestPolicy.
+         * @typedef {Object} waproto.GuestPolicy.$Properties
+         * @property {boolean|null} [debugAllowed] GuestPolicy debugAllowed
+         * @property {boolean|null} [smtAllowed] GuestPolicy smtAllowed
+         * @property {boolean|null} [migrateMaAllowed] GuestPolicy migrateMaAllowed
+         * @property {boolean|null} [pageSwapDisable] GuestPolicy pageSwapDisable
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a GuestPolicy.
+         * @memberof waproto
+         * @interface IGuestPolicy
+         * @augments waproto.GuestPolicy.$Properties
+         * @deprecated Use waproto.GuestPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of a GuestPolicy.
+         * @typedef {waproto.GuestPolicy.$Properties} waproto.GuestPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new GuestPolicy.
+         * @memberof waproto
+         * @classdesc Represents a GuestPolicy.
+         * @constructor
+         * @param {waproto.GuestPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var GuestPolicy = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * GuestPolicy debugAllowed.
+         * @member {boolean|null|undefined} debugAllowed
+         * @memberof waproto.GuestPolicy
+         * @instance
+         */
+        GuestPolicy.prototype.debugAllowed = null;
+
+        /**
+         * GuestPolicy smtAllowed.
+         * @member {boolean|null|undefined} smtAllowed
+         * @memberof waproto.GuestPolicy
+         * @instance
+         */
+        GuestPolicy.prototype.smtAllowed = null;
+
+        /**
+         * GuestPolicy migrateMaAllowed.
+         * @member {boolean|null|undefined} migrateMaAllowed
+         * @memberof waproto.GuestPolicy
+         * @instance
+         */
+        GuestPolicy.prototype.migrateMaAllowed = null;
+
+        /**
+         * GuestPolicy pageSwapDisable.
+         * @member {boolean|null|undefined} pageSwapDisable
+         * @memberof waproto.GuestPolicy
+         * @instance
+         */
+        GuestPolicy.prototype.pageSwapDisable = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(GuestPolicy.prototype, "_debugAllowed", {
+            get: $util.oneOfGetter($oneOfFields = ["debugAllowed"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(GuestPolicy.prototype, "_smtAllowed", {
+            get: $util.oneOfGetter($oneOfFields = ["smtAllowed"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(GuestPolicy.prototype, "_migrateMaAllowed", {
+            get: $util.oneOfGetter($oneOfFields = ["migrateMaAllowed"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(GuestPolicy.prototype, "_pageSwapDisable", {
+            get: $util.oneOfGetter($oneOfFields = ["pageSwapDisable"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new GuestPolicy instance using the specified properties.
+         * @function create
+         * @memberof waproto.GuestPolicy
+         * @static
+         * @param {waproto.GuestPolicy.$Properties=} [properties] Properties to set
+         * @returns {waproto.GuestPolicy} GuestPolicy instance
+         * @type {{
+         *   (properties: waproto.GuestPolicy.$Shape): waproto.GuestPolicy & waproto.GuestPolicy.$Shape;
+         *   (properties?: waproto.GuestPolicy.$Properties): waproto.GuestPolicy;
+         * }}
+         */
+        GuestPolicy.create = function(properties) {
+            return new GuestPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified GuestPolicy message. Does not implicitly {@link waproto.GuestPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.GuestPolicy
+         * @static
+         * @param {waproto.GuestPolicy.$Properties} message GuestPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GuestPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.debugAllowed != null && $Object.hasOwnProperty.call(message, "debugAllowed"))
+                writer.uint32(/* id 1, wireType 0 =*/8).bool(message.debugAllowed);
+            if (message.smtAllowed != null && $Object.hasOwnProperty.call(message, "smtAllowed"))
+                writer.uint32(/* id 2, wireType 0 =*/16).bool(message.smtAllowed);
+            if (message.migrateMaAllowed != null && $Object.hasOwnProperty.call(message, "migrateMaAllowed"))
+                writer.uint32(/* id 3, wireType 0 =*/24).bool(message.migrateMaAllowed);
+            if (message.pageSwapDisable != null && $Object.hasOwnProperty.call(message, "pageSwapDisable"))
+                writer.uint32(/* id 4, wireType 0 =*/32).bool(message.pageSwapDisable);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GuestPolicy message, length delimited. Does not implicitly {@link waproto.GuestPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.GuestPolicy
+         * @static
+         * @param {waproto.GuestPolicy.$Properties} message GuestPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GuestPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a GuestPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.GuestPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.GuestPolicy & waproto.GuestPolicy.$Shape} GuestPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GuestPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.GuestPolicy();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 0)
+                            break;
+                        message.debugAllowed = reader.bool();
+                        message._debugAllowed = "debugAllowed";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 0)
+                            break;
+                        message.smtAllowed = reader.bool();
+                        message._smtAllowed = "smtAllowed";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 0)
+                            break;
+                        message.migrateMaAllowed = reader.bool();
+                        message._migrateMaAllowed = "migrateMaAllowed";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 0)
+                            break;
+                        message.pageSwapDisable = reader.bool();
+                        message._pageSwapDisable = "pageSwapDisable";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a GuestPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.GuestPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.GuestPolicy & waproto.GuestPolicy.$Shape} GuestPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GuestPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a GuestPolicy message.
+         * @function verify
+         * @memberof waproto.GuestPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GuestPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.debugAllowed != null && $Object.hasOwnProperty.call(message, "debugAllowed")) {
+                properties._debugAllowed = 1;
+                if (typeof message.debugAllowed !== "boolean")
+                    return "debugAllowed: boolean expected";
+            }
+            if (message.smtAllowed != null && $Object.hasOwnProperty.call(message, "smtAllowed")) {
+                properties._smtAllowed = 1;
+                if (typeof message.smtAllowed !== "boolean")
+                    return "smtAllowed: boolean expected";
+            }
+            if (message.migrateMaAllowed != null && $Object.hasOwnProperty.call(message, "migrateMaAllowed")) {
+                properties._migrateMaAllowed = 1;
+                if (typeof message.migrateMaAllowed !== "boolean")
+                    return "migrateMaAllowed: boolean expected";
+            }
+            if (message.pageSwapDisable != null && $Object.hasOwnProperty.call(message, "pageSwapDisable")) {
+                properties._pageSwapDisable = 1;
+                if (typeof message.pageSwapDisable !== "boolean")
+                    return "pageSwapDisable: boolean expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a GuestPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.GuestPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.GuestPolicy} GuestPolicy
+         */
+        GuestPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.GuestPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.GuestPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.GuestPolicy();
+            if (object.debugAllowed != null)
+                message.debugAllowed = $Boolean(object.debugAllowed);
+            if (object.smtAllowed != null)
+                message.smtAllowed = $Boolean(object.smtAllowed);
+            if (object.migrateMaAllowed != null)
+                message.migrateMaAllowed = $Boolean(object.migrateMaAllowed);
+            if (object.pageSwapDisable != null)
+                message.pageSwapDisable = $Boolean(object.pageSwapDisable);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GuestPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.GuestPolicy
+         * @static
+         * @param {waproto.GuestPolicy} message GuestPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GuestPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.debugAllowed != null && $Object.hasOwnProperty.call(message, "debugAllowed"))
+                object.debugAllowed = message.debugAllowed;
+            if (message.smtAllowed != null && $Object.hasOwnProperty.call(message, "smtAllowed"))
+                object.smtAllowed = message.smtAllowed;
+            if (message.migrateMaAllowed != null && $Object.hasOwnProperty.call(message, "migrateMaAllowed"))
+                object.migrateMaAllowed = message.migrateMaAllowed;
+            if (message.pageSwapDisable != null && $Object.hasOwnProperty.call(message, "pageSwapDisable"))
+                object.pageSwapDisable = message.pageSwapDisable;
+            return object;
+        };
+
+        /**
+         * Converts this GuestPolicy to JSON.
+         * @function toJSON
+         * @memberof waproto.GuestPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GuestPolicy.prototype.toJSON = function() {
+            return GuestPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for GuestPolicy
+         * @function getTypeUrl
+         * @memberof waproto.GuestPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        GuestPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.GuestPolicy";
+        };
+
+        return GuestPolicy;
+    })();
+
     waproto.HandshakeMessage = (function() {
 
         /**
@@ -137259,6 +138907,360 @@ $root.waproto = (function() {
         })();
 
         return LimitSharing;
+    })();
+
+    waproto.LocalServiceStream = (function() {
+
+        /**
+         * Properties of a LocalServiceStream.
+         * @typedef {Object} waproto.LocalServiceStream.$Properties
+         * @property {string|null} [streamId] LocalServiceStream streamId
+         * @property {Uint8Array|null} [payloadEgress] LocalServiceStream payloadEgress
+         * @property {Uint8Array|null} [payloadIngress] LocalServiceStream payloadIngress
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a LocalServiceStream.
+         * @memberof waproto
+         * @interface ILocalServiceStream
+         * @augments waproto.LocalServiceStream.$Properties
+         * @deprecated Use waproto.LocalServiceStream.$Properties instead.
+         */
+
+        /**
+         * Shape of a LocalServiceStream.
+         * @typedef {waproto.LocalServiceStream.$Properties} waproto.LocalServiceStream.$Shape
+         */
+
+        /**
+         * Constructs a new LocalServiceStream.
+         * @memberof waproto
+         * @classdesc Represents a LocalServiceStream.
+         * @constructor
+         * @param {waproto.LocalServiceStream.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var LocalServiceStream = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * LocalServiceStream streamId.
+         * @member {string|null|undefined} streamId
+         * @memberof waproto.LocalServiceStream
+         * @instance
+         */
+        LocalServiceStream.prototype.streamId = null;
+
+        /**
+         * LocalServiceStream payloadEgress.
+         * @member {Uint8Array|null|undefined} payloadEgress
+         * @memberof waproto.LocalServiceStream
+         * @instance
+         */
+        LocalServiceStream.prototype.payloadEgress = null;
+
+        /**
+         * LocalServiceStream payloadIngress.
+         * @member {Uint8Array|null|undefined} payloadIngress
+         * @memberof waproto.LocalServiceStream
+         * @instance
+         */
+        LocalServiceStream.prototype.payloadIngress = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(LocalServiceStream.prototype, "_streamId", {
+            get: $util.oneOfGetter($oneOfFields = ["streamId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(LocalServiceStream.prototype, "_payloadEgress", {
+            get: $util.oneOfGetter($oneOfFields = ["payloadEgress"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(LocalServiceStream.prototype, "_payloadIngress", {
+            get: $util.oneOfGetter($oneOfFields = ["payloadIngress"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new LocalServiceStream instance using the specified properties.
+         * @function create
+         * @memberof waproto.LocalServiceStream
+         * @static
+         * @param {waproto.LocalServiceStream.$Properties=} [properties] Properties to set
+         * @returns {waproto.LocalServiceStream} LocalServiceStream instance
+         * @type {{
+         *   (properties: waproto.LocalServiceStream.$Shape): waproto.LocalServiceStream & waproto.LocalServiceStream.$Shape;
+         *   (properties?: waproto.LocalServiceStream.$Properties): waproto.LocalServiceStream;
+         * }}
+         */
+        LocalServiceStream.create = function(properties) {
+            return new LocalServiceStream(properties);
+        };
+
+        /**
+         * Encodes the specified LocalServiceStream message. Does not implicitly {@link waproto.LocalServiceStream.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.LocalServiceStream
+         * @static
+         * @param {waproto.LocalServiceStream.$Properties} message LocalServiceStream message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        LocalServiceStream.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.streamId != null && $Object.hasOwnProperty.call(message, "streamId"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.streamId);
+            if (message.payloadEgress != null && $Object.hasOwnProperty.call(message, "payloadEgress"))
+                writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.payloadEgress);
+            if (message.payloadIngress != null && $Object.hasOwnProperty.call(message, "payloadIngress"))
+                writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.payloadIngress);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified LocalServiceStream message, length delimited. Does not implicitly {@link waproto.LocalServiceStream.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.LocalServiceStream
+         * @static
+         * @param {waproto.LocalServiceStream.$Properties} message LocalServiceStream message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        LocalServiceStream.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a LocalServiceStream message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.LocalServiceStream
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.LocalServiceStream & waproto.LocalServiceStream.$Shape} LocalServiceStream
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        LocalServiceStream.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.LocalServiceStream();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.streamId = reader.stringVerify();
+                        message._streamId = "streamId";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.payloadEgress = reader.bytes();
+                        message._payloadEgress = "payloadEgress";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 2)
+                            break;
+                        message.payloadIngress = reader.bytes();
+                        message._payloadIngress = "payloadIngress";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a LocalServiceStream message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.LocalServiceStream
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.LocalServiceStream & waproto.LocalServiceStream.$Shape} LocalServiceStream
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        LocalServiceStream.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a LocalServiceStream message.
+         * @function verify
+         * @memberof waproto.LocalServiceStream
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        LocalServiceStream.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.streamId != null && $Object.hasOwnProperty.call(message, "streamId")) {
+                properties._streamId = 1;
+                if (!$util.isString(message.streamId))
+                    return "streamId: string expected";
+            }
+            if (message.payloadEgress != null && $Object.hasOwnProperty.call(message, "payloadEgress")) {
+                properties._payloadEgress = 1;
+                if (!(message.payloadEgress && typeof message.payloadEgress.length === "number" || $util.isString(message.payloadEgress)))
+                    return "payloadEgress: buffer expected";
+            }
+            if (message.payloadIngress != null && $Object.hasOwnProperty.call(message, "payloadIngress")) {
+                properties._payloadIngress = 1;
+                if (!(message.payloadIngress && typeof message.payloadIngress.length === "number" || $util.isString(message.payloadIngress)))
+                    return "payloadIngress: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a LocalServiceStream message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.LocalServiceStream
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.LocalServiceStream} LocalServiceStream
+         */
+        LocalServiceStream.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.LocalServiceStream)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.LocalServiceStream: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.LocalServiceStream();
+            if (object.streamId != null)
+                message.streamId = $String(object.streamId);
+            if (object.payloadEgress != null)
+                if (typeof object.payloadEgress === "string")
+                    $util.base64.decode(object.payloadEgress, message.payloadEgress = $util.newBuffer($util.base64.length(object.payloadEgress)), 0);
+                else if (object.payloadEgress.length >= 0)
+                    message.payloadEgress = object.payloadEgress;
+            if (object.payloadIngress != null)
+                if (typeof object.payloadIngress === "string")
+                    $util.base64.decode(object.payloadIngress, message.payloadIngress = $util.newBuffer($util.base64.length(object.payloadIngress)), 0);
+                else if (object.payloadIngress.length >= 0)
+                    message.payloadIngress = object.payloadIngress;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a LocalServiceStream message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.LocalServiceStream
+         * @static
+         * @param {waproto.LocalServiceStream} message LocalServiceStream
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        LocalServiceStream.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.streamId != null && $Object.hasOwnProperty.call(message, "streamId"))
+                object.streamId = message.streamId;
+            if (message.payloadEgress != null && $Object.hasOwnProperty.call(message, "payloadEgress"))
+                object.payloadEgress = options.bytes === $String ? $util.base64.encode(message.payloadEgress, 0, message.payloadEgress.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.payloadEgress) : message.payloadEgress;
+            if (message.payloadIngress != null && $Object.hasOwnProperty.call(message, "payloadIngress"))
+                object.payloadIngress = options.bytes === $String ? $util.base64.encode(message.payloadIngress, 0, message.payloadIngress.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.payloadIngress) : message.payloadIngress;
+            return object;
+        };
+
+        /**
+         * Converts this LocalServiceStream to JSON.
+         * @function toJSON
+         * @memberof waproto.LocalServiceStream
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        LocalServiceStream.prototype.toJSON = function() {
+            return LocalServiceStream.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for LocalServiceStream
+         * @function getTypeUrl
+         * @memberof waproto.LocalServiceStream
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        LocalServiceStream.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.LocalServiceStream";
+        };
+
+        return LocalServiceStream;
     })();
 
     waproto.LocalizedName = (function() {
@@ -236481,6 +238483,420 @@ $root.waproto = (function() {
         return MetadataSnapshotResponse;
     })();
 
+    waproto.MinimumTcbPolicy = (function() {
+
+        /**
+         * Properties of a MinimumTcbPolicy.
+         * @typedef {Object} waproto.MinimumTcbPolicy.$Properties
+         * @property {number|null} [minimumBootLoader] MinimumTcbPolicy minimumBootLoader
+         * @property {number|null} [minimumTee] MinimumTcbPolicy minimumTee
+         * @property {number|null} [minimumSnp] MinimumTcbPolicy minimumSnp
+         * @property {number|null} [minimumMicrocode] MinimumTcbPolicy minimumMicrocode
+         * @property {number|null} [minimumFmc] MinimumTcbPolicy minimumFmc
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a MinimumTcbPolicy.
+         * @memberof waproto
+         * @interface IMinimumTcbPolicy
+         * @augments waproto.MinimumTcbPolicy.$Properties
+         * @deprecated Use waproto.MinimumTcbPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of a MinimumTcbPolicy.
+         * @typedef {waproto.MinimumTcbPolicy.$Properties} waproto.MinimumTcbPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new MinimumTcbPolicy.
+         * @memberof waproto
+         * @classdesc Represents a MinimumTcbPolicy.
+         * @constructor
+         * @param {waproto.MinimumTcbPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var MinimumTcbPolicy = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * MinimumTcbPolicy minimumBootLoader.
+         * @member {number|null|undefined} minimumBootLoader
+         * @memberof waproto.MinimumTcbPolicy
+         * @instance
+         */
+        MinimumTcbPolicy.prototype.minimumBootLoader = null;
+
+        /**
+         * MinimumTcbPolicy minimumTee.
+         * @member {number|null|undefined} minimumTee
+         * @memberof waproto.MinimumTcbPolicy
+         * @instance
+         */
+        MinimumTcbPolicy.prototype.minimumTee = null;
+
+        /**
+         * MinimumTcbPolicy minimumSnp.
+         * @member {number|null|undefined} minimumSnp
+         * @memberof waproto.MinimumTcbPolicy
+         * @instance
+         */
+        MinimumTcbPolicy.prototype.minimumSnp = null;
+
+        /**
+         * MinimumTcbPolicy minimumMicrocode.
+         * @member {number|null|undefined} minimumMicrocode
+         * @memberof waproto.MinimumTcbPolicy
+         * @instance
+         */
+        MinimumTcbPolicy.prototype.minimumMicrocode = null;
+
+        /**
+         * MinimumTcbPolicy minimumFmc.
+         * @member {number|null|undefined} minimumFmc
+         * @memberof waproto.MinimumTcbPolicy
+         * @instance
+         */
+        MinimumTcbPolicy.prototype.minimumFmc = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MinimumTcbPolicy.prototype, "_minimumBootLoader", {
+            get: $util.oneOfGetter($oneOfFields = ["minimumBootLoader"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MinimumTcbPolicy.prototype, "_minimumTee", {
+            get: $util.oneOfGetter($oneOfFields = ["minimumTee"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MinimumTcbPolicy.prototype, "_minimumSnp", {
+            get: $util.oneOfGetter($oneOfFields = ["minimumSnp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MinimumTcbPolicy.prototype, "_minimumMicrocode", {
+            get: $util.oneOfGetter($oneOfFields = ["minimumMicrocode"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MinimumTcbPolicy.prototype, "_minimumFmc", {
+            get: $util.oneOfGetter($oneOfFields = ["minimumFmc"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new MinimumTcbPolicy instance using the specified properties.
+         * @function create
+         * @memberof waproto.MinimumTcbPolicy
+         * @static
+         * @param {waproto.MinimumTcbPolicy.$Properties=} [properties] Properties to set
+         * @returns {waproto.MinimumTcbPolicy} MinimumTcbPolicy instance
+         * @type {{
+         *   (properties: waproto.MinimumTcbPolicy.$Shape): waproto.MinimumTcbPolicy & waproto.MinimumTcbPolicy.$Shape;
+         *   (properties?: waproto.MinimumTcbPolicy.$Properties): waproto.MinimumTcbPolicy;
+         * }}
+         */
+        MinimumTcbPolicy.create = function(properties) {
+            return new MinimumTcbPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified MinimumTcbPolicy message. Does not implicitly {@link waproto.MinimumTcbPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.MinimumTcbPolicy
+         * @static
+         * @param {waproto.MinimumTcbPolicy.$Properties} message MinimumTcbPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        MinimumTcbPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.minimumBootLoader != null && $Object.hasOwnProperty.call(message, "minimumBootLoader"))
+                writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.minimumBootLoader);
+            if (message.minimumTee != null && $Object.hasOwnProperty.call(message, "minimumTee"))
+                writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.minimumTee);
+            if (message.minimumSnp != null && $Object.hasOwnProperty.call(message, "minimumSnp"))
+                writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.minimumSnp);
+            if (message.minimumMicrocode != null && $Object.hasOwnProperty.call(message, "minimumMicrocode"))
+                writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.minimumMicrocode);
+            if (message.minimumFmc != null && $Object.hasOwnProperty.call(message, "minimumFmc"))
+                writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.minimumFmc);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified MinimumTcbPolicy message, length delimited. Does not implicitly {@link waproto.MinimumTcbPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.MinimumTcbPolicy
+         * @static
+         * @param {waproto.MinimumTcbPolicy.$Properties} message MinimumTcbPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        MinimumTcbPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a MinimumTcbPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.MinimumTcbPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.MinimumTcbPolicy & waproto.MinimumTcbPolicy.$Shape} MinimumTcbPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        MinimumTcbPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.MinimumTcbPolicy();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 0)
+                            break;
+                        message.minimumBootLoader = reader.uint32();
+                        message._minimumBootLoader = "minimumBootLoader";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 0)
+                            break;
+                        message.minimumTee = reader.uint32();
+                        message._minimumTee = "minimumTee";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 0)
+                            break;
+                        message.minimumSnp = reader.uint32();
+                        message._minimumSnp = "minimumSnp";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 0)
+                            break;
+                        message.minimumMicrocode = reader.uint32();
+                        message._minimumMicrocode = "minimumMicrocode";
+                        continue;
+                    }
+                case 5: {
+                        if (wireType !== 0)
+                            break;
+                        message.minimumFmc = reader.uint32();
+                        message._minimumFmc = "minimumFmc";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a MinimumTcbPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.MinimumTcbPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.MinimumTcbPolicy & waproto.MinimumTcbPolicy.$Shape} MinimumTcbPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        MinimumTcbPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a MinimumTcbPolicy message.
+         * @function verify
+         * @memberof waproto.MinimumTcbPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        MinimumTcbPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.minimumBootLoader != null && $Object.hasOwnProperty.call(message, "minimumBootLoader")) {
+                properties._minimumBootLoader = 1;
+                if (!$util.isInteger(message.minimumBootLoader))
+                    return "minimumBootLoader: integer expected";
+            }
+            if (message.minimumTee != null && $Object.hasOwnProperty.call(message, "minimumTee")) {
+                properties._minimumTee = 1;
+                if (!$util.isInteger(message.minimumTee))
+                    return "minimumTee: integer expected";
+            }
+            if (message.minimumSnp != null && $Object.hasOwnProperty.call(message, "minimumSnp")) {
+                properties._minimumSnp = 1;
+                if (!$util.isInteger(message.minimumSnp))
+                    return "minimumSnp: integer expected";
+            }
+            if (message.minimumMicrocode != null && $Object.hasOwnProperty.call(message, "minimumMicrocode")) {
+                properties._minimumMicrocode = 1;
+                if (!$util.isInteger(message.minimumMicrocode))
+                    return "minimumMicrocode: integer expected";
+            }
+            if (message.minimumFmc != null && $Object.hasOwnProperty.call(message, "minimumFmc")) {
+                properties._minimumFmc = 1;
+                if (!$util.isInteger(message.minimumFmc))
+                    return "minimumFmc: integer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a MinimumTcbPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.MinimumTcbPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.MinimumTcbPolicy} MinimumTcbPolicy
+         */
+        MinimumTcbPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.MinimumTcbPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.MinimumTcbPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.MinimumTcbPolicy();
+            if (object.minimumBootLoader != null)
+                message.minimumBootLoader = object.minimumBootLoader >>> 0;
+            if (object.minimumTee != null)
+                message.minimumTee = object.minimumTee >>> 0;
+            if (object.minimumSnp != null)
+                message.minimumSnp = object.minimumSnp >>> 0;
+            if (object.minimumMicrocode != null)
+                message.minimumMicrocode = object.minimumMicrocode >>> 0;
+            if (object.minimumFmc != null)
+                message.minimumFmc = object.minimumFmc >>> 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a MinimumTcbPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.MinimumTcbPolicy
+         * @static
+         * @param {waproto.MinimumTcbPolicy} message MinimumTcbPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        MinimumTcbPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.minimumBootLoader != null && $Object.hasOwnProperty.call(message, "minimumBootLoader"))
+                object.minimumBootLoader = message.minimumBootLoader;
+            if (message.minimumTee != null && $Object.hasOwnProperty.call(message, "minimumTee"))
+                object.minimumTee = message.minimumTee;
+            if (message.minimumSnp != null && $Object.hasOwnProperty.call(message, "minimumSnp"))
+                object.minimumSnp = message.minimumSnp;
+            if (message.minimumMicrocode != null && $Object.hasOwnProperty.call(message, "minimumMicrocode"))
+                object.minimumMicrocode = message.minimumMicrocode;
+            if (message.minimumFmc != null && $Object.hasOwnProperty.call(message, "minimumFmc"))
+                object.minimumFmc = message.minimumFmc;
+            return object;
+        };
+
+        /**
+         * Converts this MinimumTcbPolicy to JSON.
+         * @function toJSON
+         * @memberof waproto.MinimumTcbPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        MinimumTcbPolicy.prototype.toJSON = function() {
+            return MinimumTcbPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for MinimumTcbPolicy
+         * @function getTypeUrl
+         * @memberof waproto.MinimumTcbPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        MinimumTcbPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.MinimumTcbPolicy";
+        };
+
+        return MinimumTcbPolicy;
+    })();
+
     waproto.Money = (function() {
 
         /**
@@ -243612,6 +246028,640 @@ $root.waproto = (function() {
         values[valuesById[10002] = "BUSINESS_BROADCAST_ACTION"] = 10002;
         values[valuesById[10003] = "AI_THREAD_DELETE_ACTION"] = 10003;
         return values;
+    })();
+
+    waproto.NodeIdentity = (function() {
+
+        /**
+         * Properties of a NodeIdentity.
+         * @typedef {Object} waproto.NodeIdentity.$Properties
+         * @property {waproto.NodeIdentityType|null} [nodeIdentityType] NodeIdentity nodeIdentityType
+         * @property {Uint8Array|null} [nodeIdentity] NodeIdentity nodeIdentity
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a NodeIdentity.
+         * @memberof waproto
+         * @interface INodeIdentity
+         * @augments waproto.NodeIdentity.$Properties
+         * @deprecated Use waproto.NodeIdentity.$Properties instead.
+         */
+
+        /**
+         * Shape of a NodeIdentity.
+         * @typedef {waproto.NodeIdentity.$Properties} waproto.NodeIdentity.$Shape
+         */
+
+        /**
+         * Constructs a new NodeIdentity.
+         * @memberof waproto
+         * @classdesc Represents a NodeIdentity.
+         * @constructor
+         * @param {waproto.NodeIdentity.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var NodeIdentity = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * NodeIdentity nodeIdentityType.
+         * @member {waproto.NodeIdentityType|null|undefined} nodeIdentityType
+         * @memberof waproto.NodeIdentity
+         * @instance
+         */
+        NodeIdentity.prototype.nodeIdentityType = null;
+
+        /**
+         * NodeIdentity nodeIdentity.
+         * @member {Uint8Array|null|undefined} nodeIdentity
+         * @memberof waproto.NodeIdentity
+         * @instance
+         */
+        NodeIdentity.prototype.nodeIdentity = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(NodeIdentity.prototype, "_nodeIdentityType", {
+            get: $util.oneOfGetter($oneOfFields = ["nodeIdentityType"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(NodeIdentity.prototype, "_nodeIdentity", {
+            get: $util.oneOfGetter($oneOfFields = ["nodeIdentity"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new NodeIdentity instance using the specified properties.
+         * @function create
+         * @memberof waproto.NodeIdentity
+         * @static
+         * @param {waproto.NodeIdentity.$Properties=} [properties] Properties to set
+         * @returns {waproto.NodeIdentity} NodeIdentity instance
+         * @type {{
+         *   (properties: waproto.NodeIdentity.$Shape): waproto.NodeIdentity & waproto.NodeIdentity.$Shape;
+         *   (properties?: waproto.NodeIdentity.$Properties): waproto.NodeIdentity;
+         * }}
+         */
+        NodeIdentity.create = function(properties) {
+            return new NodeIdentity(properties);
+        };
+
+        /**
+         * Encodes the specified NodeIdentity message. Does not implicitly {@link waproto.NodeIdentity.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.NodeIdentity
+         * @static
+         * @param {waproto.NodeIdentity.$Properties} message NodeIdentity message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        NodeIdentity.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.nodeIdentityType != null && $Object.hasOwnProperty.call(message, "nodeIdentityType"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.nodeIdentityType);
+            if (message.nodeIdentity != null && $Object.hasOwnProperty.call(message, "nodeIdentity"))
+                writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.nodeIdentity);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified NodeIdentity message, length delimited. Does not implicitly {@link waproto.NodeIdentity.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.NodeIdentity
+         * @static
+         * @param {waproto.NodeIdentity.$Properties} message NodeIdentity message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        NodeIdentity.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a NodeIdentity message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.NodeIdentity
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.NodeIdentity & waproto.NodeIdentity.$Shape} NodeIdentity
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        NodeIdentity.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message, value;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.NodeIdentity();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 0)
+                            break;
+                        message.nodeIdentityType = reader.int32();
+                        message._nodeIdentityType = "nodeIdentityType";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.nodeIdentity = reader.bytes();
+                        message._nodeIdentity = "nodeIdentity";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a NodeIdentity message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.NodeIdentity
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.NodeIdentity & waproto.NodeIdentity.$Shape} NodeIdentity
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        NodeIdentity.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a NodeIdentity message.
+         * @function verify
+         * @memberof waproto.NodeIdentity
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        NodeIdentity.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.nodeIdentityType != null && $Object.hasOwnProperty.call(message, "nodeIdentityType")) {
+                properties._nodeIdentityType = 1;
+                if (typeof message.nodeIdentityType !== "number" || (message.nodeIdentityType | 0) !== message.nodeIdentityType)
+                    return "nodeIdentityType: enum value expected";
+            }
+            if (message.nodeIdentity != null && $Object.hasOwnProperty.call(message, "nodeIdentity")) {
+                properties._nodeIdentity = 1;
+                if (!(message.nodeIdentity && typeof message.nodeIdentity.length === "number" || $util.isString(message.nodeIdentity)))
+                    return "nodeIdentity: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a NodeIdentity message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.NodeIdentity
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.NodeIdentity} NodeIdentity
+         */
+        NodeIdentity.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.NodeIdentity)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.NodeIdentity: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.NodeIdentity();
+            switch (object.nodeIdentityType) {
+            case "NODE_IDENTITY_TYPE_UNKNOWN":
+            case 0:
+                message.nodeIdentityType = 0;
+                break;
+            case "NODE_IDENTITY_TYPE_VCEK_HASH":
+            case 1:
+                message.nodeIdentityType = 1;
+                break;
+            case "NODE_IDENTITY_TYPE_CHIP_ID":
+            case 2:
+                message.nodeIdentityType = 2;
+                break;
+            default:
+                if (typeof object.nodeIdentityType === "number" && (object.nodeIdentityType | 0) === object.nodeIdentityType)
+                    message.nodeIdentityType = object.nodeIdentityType;
+            }
+            if (object.nodeIdentity != null)
+                if (typeof object.nodeIdentity === "string")
+                    $util.base64.decode(object.nodeIdentity, message.nodeIdentity = $util.newBuffer($util.base64.length(object.nodeIdentity)), 0);
+                else if (object.nodeIdentity.length >= 0)
+                    message.nodeIdentity = object.nodeIdentity;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a NodeIdentity message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.NodeIdentity
+         * @static
+         * @param {waproto.NodeIdentity} message NodeIdentity
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        NodeIdentity.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.nodeIdentityType != null && $Object.hasOwnProperty.call(message, "nodeIdentityType"))
+                object.nodeIdentityType = options.enums === $String ? $root.waproto.NodeIdentityType[message.nodeIdentityType] === $undefined ? message.nodeIdentityType : $root.waproto.NodeIdentityType[message.nodeIdentityType] : message.nodeIdentityType;
+            if (message.nodeIdentity != null && $Object.hasOwnProperty.call(message, "nodeIdentity"))
+                object.nodeIdentity = options.bytes === $String ? $util.base64.encode(message.nodeIdentity, 0, message.nodeIdentity.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.nodeIdentity) : message.nodeIdentity;
+            return object;
+        };
+
+        /**
+         * Converts this NodeIdentity to JSON.
+         * @function toJSON
+         * @memberof waproto.NodeIdentity
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        NodeIdentity.prototype.toJSON = function() {
+            return NodeIdentity.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for NodeIdentity
+         * @function getTypeUrl
+         * @memberof waproto.NodeIdentity
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        NodeIdentity.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.NodeIdentity";
+        };
+
+        return NodeIdentity;
+    })();
+
+    /**
+     * NodeIdentityType enum.
+     * @name waproto.NodeIdentityType
+     * @enum {number}
+     * @property {number} NODE_IDENTITY_TYPE_UNKNOWN=0 NODE_IDENTITY_TYPE_UNKNOWN value
+     * @property {number} NODE_IDENTITY_TYPE_VCEK_HASH=1 NODE_IDENTITY_TYPE_VCEK_HASH value
+     * @property {number} NODE_IDENTITY_TYPE_CHIP_ID=2 NODE_IDENTITY_TYPE_CHIP_ID value
+     */
+    waproto.NodeIdentityType = (function() {
+        var valuesById = $Object.create(null), values = $Object.create(valuesById);
+        values[valuesById[0] = "NODE_IDENTITY_TYPE_UNKNOWN"] = 0;
+        values[valuesById[1] = "NODE_IDENTITY_TYPE_VCEK_HASH"] = 1;
+        values[valuesById[2] = "NODE_IDENTITY_TYPE_CHIP_ID"] = 2;
+        return values;
+    })();
+
+    waproto.NodeToken = (function() {
+
+        /**
+         * Properties of a NodeToken.
+         * @typedef {Object} waproto.NodeToken.$Properties
+         * @property {Uint8Array|null} [nodeToken] NodeToken nodeToken
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a NodeToken.
+         * @memberof waproto
+         * @interface INodeToken
+         * @augments waproto.NodeToken.$Properties
+         * @deprecated Use waproto.NodeToken.$Properties instead.
+         */
+
+        /**
+         * Shape of a NodeToken.
+         * @typedef {waproto.NodeToken.$Properties} waproto.NodeToken.$Shape
+         */
+
+        /**
+         * Constructs a new NodeToken.
+         * @memberof waproto
+         * @classdesc Represents a NodeToken.
+         * @constructor
+         * @param {waproto.NodeToken.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var NodeToken = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * NodeToken nodeToken.
+         * @member {Uint8Array|null|undefined} nodeToken
+         * @memberof waproto.NodeToken
+         * @instance
+         */
+        NodeToken.prototype.nodeToken = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(NodeToken.prototype, "_nodeToken", {
+            get: $util.oneOfGetter($oneOfFields = ["nodeToken"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new NodeToken instance using the specified properties.
+         * @function create
+         * @memberof waproto.NodeToken
+         * @static
+         * @param {waproto.NodeToken.$Properties=} [properties] Properties to set
+         * @returns {waproto.NodeToken} NodeToken instance
+         * @type {{
+         *   (properties: waproto.NodeToken.$Shape): waproto.NodeToken & waproto.NodeToken.$Shape;
+         *   (properties?: waproto.NodeToken.$Properties): waproto.NodeToken;
+         * }}
+         */
+        NodeToken.create = function(properties) {
+            return new NodeToken(properties);
+        };
+
+        /**
+         * Encodes the specified NodeToken message. Does not implicitly {@link waproto.NodeToken.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.NodeToken
+         * @static
+         * @param {waproto.NodeToken.$Properties} message NodeToken message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        NodeToken.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.nodeToken != null && $Object.hasOwnProperty.call(message, "nodeToken"))
+                writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.nodeToken);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified NodeToken message, length delimited. Does not implicitly {@link waproto.NodeToken.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.NodeToken
+         * @static
+         * @param {waproto.NodeToken.$Properties} message NodeToken message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        NodeToken.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a NodeToken message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.NodeToken
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.NodeToken & waproto.NodeToken.$Shape} NodeToken
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        NodeToken.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.NodeToken();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.nodeToken = reader.bytes();
+                        message._nodeToken = "nodeToken";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a NodeToken message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.NodeToken
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.NodeToken & waproto.NodeToken.$Shape} NodeToken
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        NodeToken.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a NodeToken message.
+         * @function verify
+         * @memberof waproto.NodeToken
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        NodeToken.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.nodeToken != null && $Object.hasOwnProperty.call(message, "nodeToken")) {
+                properties._nodeToken = 1;
+                if (!(message.nodeToken && typeof message.nodeToken.length === "number" || $util.isString(message.nodeToken)))
+                    return "nodeToken: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a NodeToken message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.NodeToken
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.NodeToken} NodeToken
+         */
+        NodeToken.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.NodeToken)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.NodeToken: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.NodeToken();
+            if (object.nodeToken != null)
+                if (typeof object.nodeToken === "string")
+                    $util.base64.decode(object.nodeToken, message.nodeToken = $util.newBuffer($util.base64.length(object.nodeToken)), 0);
+                else if (object.nodeToken.length >= 0)
+                    message.nodeToken = object.nodeToken;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a NodeToken message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.NodeToken
+         * @static
+         * @param {waproto.NodeToken} message NodeToken
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        NodeToken.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.nodeToken != null && $Object.hasOwnProperty.call(message, "nodeToken"))
+                object.nodeToken = options.bytes === $String ? $util.base64.encode(message.nodeToken, 0, message.nodeToken.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.nodeToken) : message.nodeToken;
+            return object;
+        };
+
+        /**
+         * Converts this NodeToken to JSON.
+         * @function toJSON
+         * @memberof waproto.NodeToken
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        NodeToken.prototype.toJSON = function() {
+            return NodeToken.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for NodeToken
+         * @function getTypeUrl
+         * @memberof waproto.NodeToken
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        NodeToken.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.NodeToken";
+        };
+
+        return NodeToken;
     })();
 
     waproto.NoiseCertificate = (function() {
@@ -257358,6 +260408,288 @@ $root.waproto = (function() {
         return PinInChat;
     })();
 
+    waproto.PlatformPolicy = (function() {
+
+        /**
+         * Properties of a PlatformPolicy.
+         * @typedef {Object} waproto.PlatformPolicy.$Properties
+         * @property {boolean|null} [aliasCheckComplete] PlatformPolicy aliasCheckComplete
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a PlatformPolicy.
+         * @memberof waproto
+         * @interface IPlatformPolicy
+         * @augments waproto.PlatformPolicy.$Properties
+         * @deprecated Use waproto.PlatformPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of a PlatformPolicy.
+         * @typedef {waproto.PlatformPolicy.$Properties} waproto.PlatformPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new PlatformPolicy.
+         * @memberof waproto
+         * @classdesc Represents a PlatformPolicy.
+         * @constructor
+         * @param {waproto.PlatformPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var PlatformPolicy = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * PlatformPolicy aliasCheckComplete.
+         * @member {boolean|null|undefined} aliasCheckComplete
+         * @memberof waproto.PlatformPolicy
+         * @instance
+         */
+        PlatformPolicy.prototype.aliasCheckComplete = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(PlatformPolicy.prototype, "_aliasCheckComplete", {
+            get: $util.oneOfGetter($oneOfFields = ["aliasCheckComplete"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new PlatformPolicy instance using the specified properties.
+         * @function create
+         * @memberof waproto.PlatformPolicy
+         * @static
+         * @param {waproto.PlatformPolicy.$Properties=} [properties] Properties to set
+         * @returns {waproto.PlatformPolicy} PlatformPolicy instance
+         * @type {{
+         *   (properties: waproto.PlatformPolicy.$Shape): waproto.PlatformPolicy & waproto.PlatformPolicy.$Shape;
+         *   (properties?: waproto.PlatformPolicy.$Properties): waproto.PlatformPolicy;
+         * }}
+         */
+        PlatformPolicy.create = function(properties) {
+            return new PlatformPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified PlatformPolicy message. Does not implicitly {@link waproto.PlatformPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.PlatformPolicy
+         * @static
+         * @param {waproto.PlatformPolicy.$Properties} message PlatformPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PlatformPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.aliasCheckComplete != null && $Object.hasOwnProperty.call(message, "aliasCheckComplete"))
+                writer.uint32(/* id 1, wireType 0 =*/8).bool(message.aliasCheckComplete);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified PlatformPolicy message, length delimited. Does not implicitly {@link waproto.PlatformPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.PlatformPolicy
+         * @static
+         * @param {waproto.PlatformPolicy.$Properties} message PlatformPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PlatformPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a PlatformPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.PlatformPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.PlatformPolicy & waproto.PlatformPolicy.$Shape} PlatformPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PlatformPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.PlatformPolicy();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 0)
+                            break;
+                        message.aliasCheckComplete = reader.bool();
+                        message._aliasCheckComplete = "aliasCheckComplete";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a PlatformPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.PlatformPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.PlatformPolicy & waproto.PlatformPolicy.$Shape} PlatformPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PlatformPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a PlatformPolicy message.
+         * @function verify
+         * @memberof waproto.PlatformPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        PlatformPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.aliasCheckComplete != null && $Object.hasOwnProperty.call(message, "aliasCheckComplete")) {
+                properties._aliasCheckComplete = 1;
+                if (typeof message.aliasCheckComplete !== "boolean")
+                    return "aliasCheckComplete: boolean expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a PlatformPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.PlatformPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.PlatformPolicy} PlatformPolicy
+         */
+        PlatformPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.PlatformPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.PlatformPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.PlatformPolicy();
+            if (object.aliasCheckComplete != null)
+                message.aliasCheckComplete = $Boolean(object.aliasCheckComplete);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a PlatformPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.PlatformPolicy
+         * @static
+         * @param {waproto.PlatformPolicy} message PlatformPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        PlatformPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.aliasCheckComplete != null && $Object.hasOwnProperty.call(message, "aliasCheckComplete"))
+                object.aliasCheckComplete = message.aliasCheckComplete;
+            return object;
+        };
+
+        /**
+         * Converts this PlatformPolicy to JSON.
+         * @function toJSON
+         * @memberof waproto.PlatformPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        PlatformPolicy.prototype.toJSON = function() {
+            return PlatformPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for PlatformPolicy
+         * @function getTypeUrl
+         * @memberof waproto.PlatformPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        PlatformPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.PlatformPolicy";
+        };
+
+        return PlatformPolicy;
+    })();
+
     waproto.Point = (function() {
 
         /**
@@ -257737,6 +261069,483 @@ $root.waproto = (function() {
         };
 
         return Point;
+    })();
+
+    waproto.Policy = (function() {
+
+        /**
+         * Properties of a Policy.
+         * @typedef {Object} waproto.Policy.$Properties
+         * @property {waproto.AmdSevSnpPolicy.$Properties|null} [sevSnpPolicy] Policy sevSnpPolicy
+         * @property {waproto.TransparencyPolicy.$Properties|null} [transparencyPolicy] Policy transparencyPolicy
+         * @property {number|Long|null} [currentTime] Policy currentTime
+         * @property {waproto.TrustedNodePolicy.$Properties|null} [trustedNodePolicy] Policy trustedNodePolicy
+         * @property {boolean|null} [requestTransparencyReport] Policy requestTransparencyReport
+         * @property {boolean|null} [requestTransparencyReportLocalServices] Policy requestTransparencyReportLocalServices
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a Policy.
+         * @memberof waproto
+         * @interface IPolicy
+         * @augments waproto.Policy.$Properties
+         * @deprecated Use waproto.Policy.$Properties instead.
+         */
+
+        /**
+         * Shape of a Policy.
+         * @typedef {waproto.Policy.$Properties} waproto.Policy.$Shape
+         */
+
+        /**
+         * Constructs a new Policy.
+         * @memberof waproto
+         * @classdesc Represents a Policy.
+         * @constructor
+         * @param {waproto.Policy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var Policy = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * Policy sevSnpPolicy.
+         * @member {waproto.AmdSevSnpPolicy.$Properties|null|undefined} sevSnpPolicy
+         * @memberof waproto.Policy
+         * @instance
+         */
+        Policy.prototype.sevSnpPolicy = null;
+
+        /**
+         * Policy transparencyPolicy.
+         * @member {waproto.TransparencyPolicy.$Properties|null|undefined} transparencyPolicy
+         * @memberof waproto.Policy
+         * @instance
+         */
+        Policy.prototype.transparencyPolicy = null;
+
+        /**
+         * Policy currentTime.
+         * @member {number|Long|null|undefined} currentTime
+         * @memberof waproto.Policy
+         * @instance
+         */
+        Policy.prototype.currentTime = null;
+
+        /**
+         * Policy trustedNodePolicy.
+         * @member {waproto.TrustedNodePolicy.$Properties|null|undefined} trustedNodePolicy
+         * @memberof waproto.Policy
+         * @instance
+         */
+        Policy.prototype.trustedNodePolicy = null;
+
+        /**
+         * Policy requestTransparencyReport.
+         * @member {boolean|null|undefined} requestTransparencyReport
+         * @memberof waproto.Policy
+         * @instance
+         */
+        Policy.prototype.requestTransparencyReport = null;
+
+        /**
+         * Policy requestTransparencyReportLocalServices.
+         * @member {boolean|null|undefined} requestTransparencyReportLocalServices
+         * @memberof waproto.Policy
+         * @instance
+         */
+        Policy.prototype.requestTransparencyReportLocalServices = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Policy.prototype, "_sevSnpPolicy", {
+            get: $util.oneOfGetter($oneOfFields = ["sevSnpPolicy"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Policy.prototype, "_transparencyPolicy", {
+            get: $util.oneOfGetter($oneOfFields = ["transparencyPolicy"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Policy.prototype, "_currentTime", {
+            get: $util.oneOfGetter($oneOfFields = ["currentTime"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Policy.prototype, "_trustedNodePolicy", {
+            get: $util.oneOfGetter($oneOfFields = ["trustedNodePolicy"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Policy.prototype, "_requestTransparencyReport", {
+            get: $util.oneOfGetter($oneOfFields = ["requestTransparencyReport"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Policy.prototype, "_requestTransparencyReportLocalServices", {
+            get: $util.oneOfGetter($oneOfFields = ["requestTransparencyReportLocalServices"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new Policy instance using the specified properties.
+         * @function create
+         * @memberof waproto.Policy
+         * @static
+         * @param {waproto.Policy.$Properties=} [properties] Properties to set
+         * @returns {waproto.Policy} Policy instance
+         * @type {{
+         *   (properties: waproto.Policy.$Shape): waproto.Policy & waproto.Policy.$Shape;
+         *   (properties?: waproto.Policy.$Properties): waproto.Policy;
+         * }}
+         */
+        Policy.create = function(properties) {
+            return new Policy(properties);
+        };
+
+        /**
+         * Encodes the specified Policy message. Does not implicitly {@link waproto.Policy.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.Policy
+         * @static
+         * @param {waproto.Policy.$Properties} message Policy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        Policy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.sevSnpPolicy != null && $Object.hasOwnProperty.call(message, "sevSnpPolicy"))
+                $root.waproto.AmdSevSnpPolicy.encode(message.sevSnpPolicy, writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
+            if (message.transparencyPolicy != null && $Object.hasOwnProperty.call(message, "transparencyPolicy"))
+                $root.waproto.TransparencyPolicy.encode(message.transparencyPolicy, writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
+            if (message.currentTime != null && $Object.hasOwnProperty.call(message, "currentTime"))
+                writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.currentTime);
+            if (message.trustedNodePolicy != null && $Object.hasOwnProperty.call(message, "trustedNodePolicy"))
+                $root.waproto.TrustedNodePolicy.encode(message.trustedNodePolicy, writer.uint32(/* id 5, wireType 2 =*/42).fork(), _depth + 1).ldelim();
+            if (message.requestTransparencyReport != null && $Object.hasOwnProperty.call(message, "requestTransparencyReport"))
+                writer.uint32(/* id 6, wireType 0 =*/48).bool(message.requestTransparencyReport);
+            if (message.requestTransparencyReportLocalServices != null && $Object.hasOwnProperty.call(message, "requestTransparencyReportLocalServices"))
+                writer.uint32(/* id 7, wireType 0 =*/56).bool(message.requestTransparencyReportLocalServices);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified Policy message, length delimited. Does not implicitly {@link waproto.Policy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.Policy
+         * @static
+         * @param {waproto.Policy.$Properties} message Policy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        Policy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a Policy message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.Policy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.Policy & waproto.Policy.$Shape} Policy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        Policy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.Policy();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.sevSnpPolicy = $root.waproto.AmdSevSnpPolicy.decode(reader, reader.size(), $undefined, _depth + 1, message.sevSnpPolicy);
+                        message._sevSnpPolicy = "sevSnpPolicy";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.transparencyPolicy = $root.waproto.TransparencyPolicy.decode(reader, reader.size(), $undefined, _depth + 1, message.transparencyPolicy);
+                        message._transparencyPolicy = "transparencyPolicy";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 0)
+                            break;
+                        message.currentTime = reader.uint64();
+                        message._currentTime = "currentTime";
+                        continue;
+                    }
+                case 5: {
+                        if (wireType !== 2)
+                            break;
+                        message.trustedNodePolicy = $root.waproto.TrustedNodePolicy.decode(reader, reader.size(), $undefined, _depth + 1, message.trustedNodePolicy);
+                        message._trustedNodePolicy = "trustedNodePolicy";
+                        continue;
+                    }
+                case 6: {
+                        if (wireType !== 0)
+                            break;
+                        message.requestTransparencyReport = reader.bool();
+                        message._requestTransparencyReport = "requestTransparencyReport";
+                        continue;
+                    }
+                case 7: {
+                        if (wireType !== 0)
+                            break;
+                        message.requestTransparencyReportLocalServices = reader.bool();
+                        message._requestTransparencyReportLocalServices = "requestTransparencyReportLocalServices";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a Policy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.Policy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.Policy & waproto.Policy.$Shape} Policy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        Policy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a Policy message.
+         * @function verify
+         * @memberof waproto.Policy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        Policy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.sevSnpPolicy != null && $Object.hasOwnProperty.call(message, "sevSnpPolicy")) {
+                properties._sevSnpPolicy = 1;
+                {
+                    var error = $root.waproto.AmdSevSnpPolicy.verify(message.sevSnpPolicy, _depth + 1);
+                    if (error)
+                        return "sevSnpPolicy." + error;
+                }
+            }
+            if (message.transparencyPolicy != null && $Object.hasOwnProperty.call(message, "transparencyPolicy")) {
+                properties._transparencyPolicy = 1;
+                {
+                    var error = $root.waproto.TransparencyPolicy.verify(message.transparencyPolicy, _depth + 1);
+                    if (error)
+                        return "transparencyPolicy." + error;
+                }
+            }
+            if (message.currentTime != null && $Object.hasOwnProperty.call(message, "currentTime")) {
+                properties._currentTime = 1;
+                if (!$util.isInteger(message.currentTime) && !(message.currentTime && $util.isInteger(message.currentTime.low) && $util.isInteger(message.currentTime.high)))
+                    return "currentTime: integer|Long expected";
+            }
+            if (message.trustedNodePolicy != null && $Object.hasOwnProperty.call(message, "trustedNodePolicy")) {
+                properties._trustedNodePolicy = 1;
+                {
+                    var error = $root.waproto.TrustedNodePolicy.verify(message.trustedNodePolicy, _depth + 1);
+                    if (error)
+                        return "trustedNodePolicy." + error;
+                }
+            }
+            if (message.requestTransparencyReport != null && $Object.hasOwnProperty.call(message, "requestTransparencyReport")) {
+                properties._requestTransparencyReport = 1;
+                if (typeof message.requestTransparencyReport !== "boolean")
+                    return "requestTransparencyReport: boolean expected";
+            }
+            if (message.requestTransparencyReportLocalServices != null && $Object.hasOwnProperty.call(message, "requestTransparencyReportLocalServices")) {
+                properties._requestTransparencyReportLocalServices = 1;
+                if (typeof message.requestTransparencyReportLocalServices !== "boolean")
+                    return "requestTransparencyReportLocalServices: boolean expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a Policy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.Policy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.Policy} Policy
+         */
+        Policy.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.Policy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.Policy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.Policy();
+            if (object.sevSnpPolicy != null) {
+                if (!$util.isObject(object.sevSnpPolicy))
+                    throw $TypeError(".waproto.Policy.sevSnpPolicy: object expected");
+                message.sevSnpPolicy = $root.waproto.AmdSevSnpPolicy.fromObject(object.sevSnpPolicy, _depth + 1);
+            }
+            if (object.transparencyPolicy != null) {
+                if (!$util.isObject(object.transparencyPolicy))
+                    throw $TypeError(".waproto.Policy.transparencyPolicy: object expected");
+                message.transparencyPolicy = $root.waproto.TransparencyPolicy.fromObject(object.transparencyPolicy, _depth + 1);
+            }
+            if (object.currentTime != null)
+                if ($util.Long)
+                    message.currentTime = $util.Long.fromValue(object.currentTime, true);
+                else if (typeof object.currentTime === "string")
+                    message.currentTime = $parseInt(object.currentTime, 10);
+                else if (typeof object.currentTime === "number")
+                    message.currentTime = object.currentTime;
+                else if (typeof object.currentTime === "object")
+                    message.currentTime = new $util.LongBits(object.currentTime.low >>> 0, object.currentTime.high >>> 0).toNumber(true);
+            if (object.trustedNodePolicy != null) {
+                if (!$util.isObject(object.trustedNodePolicy))
+                    throw $TypeError(".waproto.Policy.trustedNodePolicy: object expected");
+                message.trustedNodePolicy = $root.waproto.TrustedNodePolicy.fromObject(object.trustedNodePolicy, _depth + 1);
+            }
+            if (object.requestTransparencyReport != null)
+                message.requestTransparencyReport = $Boolean(object.requestTransparencyReport);
+            if (object.requestTransparencyReportLocalServices != null)
+                message.requestTransparencyReportLocalServices = $Boolean(object.requestTransparencyReportLocalServices);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a Policy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.Policy
+         * @static
+         * @param {waproto.Policy} message Policy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        Policy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.sevSnpPolicy != null && $Object.hasOwnProperty.call(message, "sevSnpPolicy"))
+                object.sevSnpPolicy = $root.waproto.AmdSevSnpPolicy.toObject(message.sevSnpPolicy, options, _depth + 1);
+            if (message.transparencyPolicy != null && $Object.hasOwnProperty.call(message, "transparencyPolicy"))
+                object.transparencyPolicy = $root.waproto.TransparencyPolicy.toObject(message.transparencyPolicy, options, _depth + 1);
+            if (message.currentTime != null && $Object.hasOwnProperty.call(message, "currentTime"))
+                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                    object.currentTime = typeof message.currentTime === "number" ? $BigInt(message.currentTime) : $util.Long.fromBits(message.currentTime.low >>> 0, message.currentTime.high >>> 0, true).toBigInt();
+                else if (typeof message.currentTime === "number")
+                    object.currentTime = options.longs === $String ? $String(message.currentTime) : message.currentTime;
+                else
+                    object.currentTime = options.longs === $String ? $util.Long.prototype.toString.call(message.currentTime) : options.longs === $Number ? new $util.LongBits(message.currentTime.low >>> 0, message.currentTime.high >>> 0).toNumber(true) : message.currentTime;
+            if (message.trustedNodePolicy != null && $Object.hasOwnProperty.call(message, "trustedNodePolicy"))
+                object.trustedNodePolicy = $root.waproto.TrustedNodePolicy.toObject(message.trustedNodePolicy, options, _depth + 1);
+            if (message.requestTransparencyReport != null && $Object.hasOwnProperty.call(message, "requestTransparencyReport"))
+                object.requestTransparencyReport = message.requestTransparencyReport;
+            if (message.requestTransparencyReportLocalServices != null && $Object.hasOwnProperty.call(message, "requestTransparencyReportLocalServices"))
+                object.requestTransparencyReportLocalServices = message.requestTransparencyReportLocalServices;
+            return object;
+        };
+
+        /**
+         * Converts this Policy to JSON.
+         * @function toJSON
+         * @memberof waproto.Policy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        Policy.prototype.toJSON = function() {
+            return Policy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for Policy
+         * @function getTypeUrl
+         * @memberof waproto.Policy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        Policy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.Policy";
+        };
+
+        return Policy;
     })();
 
     waproto.PollAdditionalMetadata = (function() {
@@ -269500,6 +273309,294 @@ $root.waproto = (function() {
         };
 
         return ReportingTokenInfo;
+    })();
+
+    waproto.RevocationPolicy = (function() {
+
+        /**
+         * Properties of a RevocationPolicy.
+         * @typedef {Object} waproto.RevocationPolicy.$Properties
+         * @property {waproto.TransparencyPolicy.$Properties|null} [transparencyPolicy] RevocationPolicy transparencyPolicy
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a RevocationPolicy.
+         * @memberof waproto
+         * @interface IRevocationPolicy
+         * @augments waproto.RevocationPolicy.$Properties
+         * @deprecated Use waproto.RevocationPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of a RevocationPolicy.
+         * @typedef {waproto.RevocationPolicy.$Properties} waproto.RevocationPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new RevocationPolicy.
+         * @memberof waproto
+         * @classdesc Represents a RevocationPolicy.
+         * @constructor
+         * @param {waproto.RevocationPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var RevocationPolicy = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * RevocationPolicy transparencyPolicy.
+         * @member {waproto.TransparencyPolicy.$Properties|null|undefined} transparencyPolicy
+         * @memberof waproto.RevocationPolicy
+         * @instance
+         */
+        RevocationPolicy.prototype.transparencyPolicy = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(RevocationPolicy.prototype, "_transparencyPolicy", {
+            get: $util.oneOfGetter($oneOfFields = ["transparencyPolicy"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new RevocationPolicy instance using the specified properties.
+         * @function create
+         * @memberof waproto.RevocationPolicy
+         * @static
+         * @param {waproto.RevocationPolicy.$Properties=} [properties] Properties to set
+         * @returns {waproto.RevocationPolicy} RevocationPolicy instance
+         * @type {{
+         *   (properties: waproto.RevocationPolicy.$Shape): waproto.RevocationPolicy & waproto.RevocationPolicy.$Shape;
+         *   (properties?: waproto.RevocationPolicy.$Properties): waproto.RevocationPolicy;
+         * }}
+         */
+        RevocationPolicy.create = function(properties) {
+            return new RevocationPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified RevocationPolicy message. Does not implicitly {@link waproto.RevocationPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.RevocationPolicy
+         * @static
+         * @param {waproto.RevocationPolicy.$Properties} message RevocationPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        RevocationPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.transparencyPolicy != null && $Object.hasOwnProperty.call(message, "transparencyPolicy"))
+                $root.waproto.TransparencyPolicy.encode(message.transparencyPolicy, writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified RevocationPolicy message, length delimited. Does not implicitly {@link waproto.RevocationPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.RevocationPolicy
+         * @static
+         * @param {waproto.RevocationPolicy.$Properties} message RevocationPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        RevocationPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a RevocationPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.RevocationPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.RevocationPolicy & waproto.RevocationPolicy.$Shape} RevocationPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        RevocationPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.RevocationPolicy();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.transparencyPolicy = $root.waproto.TransparencyPolicy.decode(reader, reader.size(), $undefined, _depth + 1, message.transparencyPolicy);
+                        message._transparencyPolicy = "transparencyPolicy";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a RevocationPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.RevocationPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.RevocationPolicy & waproto.RevocationPolicy.$Shape} RevocationPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        RevocationPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a RevocationPolicy message.
+         * @function verify
+         * @memberof waproto.RevocationPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        RevocationPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.transparencyPolicy != null && $Object.hasOwnProperty.call(message, "transparencyPolicy")) {
+                properties._transparencyPolicy = 1;
+                {
+                    var error = $root.waproto.TransparencyPolicy.verify(message.transparencyPolicy, _depth + 1);
+                    if (error)
+                        return "transparencyPolicy." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a RevocationPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.RevocationPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.RevocationPolicy} RevocationPolicy
+         */
+        RevocationPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.RevocationPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.RevocationPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.RevocationPolicy();
+            if (object.transparencyPolicy != null) {
+                if (!$util.isObject(object.transparencyPolicy))
+                    throw $TypeError(".waproto.RevocationPolicy.transparencyPolicy: object expected");
+                message.transparencyPolicy = $root.waproto.TransparencyPolicy.fromObject(object.transparencyPolicy, _depth + 1);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a RevocationPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.RevocationPolicy
+         * @static
+         * @param {waproto.RevocationPolicy} message RevocationPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        RevocationPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.transparencyPolicy != null && $Object.hasOwnProperty.call(message, "transparencyPolicy"))
+                object.transparencyPolicy = $root.waproto.TransparencyPolicy.toObject(message.transparencyPolicy, options, _depth + 1);
+            return object;
+        };
+
+        /**
+         * Converts this RevocationPolicy to JSON.
+         * @function toJSON
+         * @memberof waproto.RevocationPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        RevocationPolicy.prototype.toJSON = function() {
+            return RevocationPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for RevocationPolicy
+         * @function getTypeUrl
+         * @memberof waproto.RevocationPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        RevocationPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.RevocationPolicy";
+        };
+
+        return RevocationPolicy;
     })();
 
     waproto.RotateEpochInput = (function() {
@@ -349647,6 +353744,308 @@ $root.waproto = (function() {
         return TeeLabResponse;
     })();
 
+    waproto.TeePlatformTcb = (function() {
+
+        /**
+         * Properties of a TeePlatformTcb.
+         * @typedef {Object} waproto.TeePlatformTcb.$Properties
+         * @property {waproto.AmdSevSnpPolicy.$Properties|null} [amdSevSnp] TeePlatformTcb amdSevSnp
+         * @property {"amdSevSnp"} [tcb] TeePlatformTcb tcb
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a TeePlatformTcb.
+         * @memberof waproto
+         * @interface ITeePlatformTcb
+         * @augments waproto.TeePlatformTcb.$Properties
+         * @deprecated Use waproto.TeePlatformTcb.$Properties instead.
+         */
+
+        /**
+         * Narrowed shape of a TeePlatformTcb.
+         * @typedef {{
+         *   amdSevSnp?: waproto.AmdSevSnpPolicy.$Shape|null;
+         *   $unknowns?: Array.<Uint8Array>;
+         * } & (
+         *   ({ tcb?: undefined; amdSevSnp?: null }|{ tcb?: "amdSevSnp"; amdSevSnp: waproto.AmdSevSnpPolicy.$Shape })
+         * )} waproto.TeePlatformTcb.$Shape
+         */
+
+        /**
+         * Constructs a new TeePlatformTcb.
+         * @memberof waproto
+         * @classdesc Represents a TeePlatformTcb.
+         * @constructor
+         * @param {waproto.TeePlatformTcb.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var TeePlatformTcb = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * TeePlatformTcb amdSevSnp.
+         * @member {waproto.AmdSevSnpPolicy.$Properties|null|undefined} amdSevSnp
+         * @memberof waproto.TeePlatformTcb
+         * @instance
+         */
+        TeePlatformTcb.prototype.amdSevSnp = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        /**
+         * TeePlatformTcb tcb.
+         * @member {"amdSevSnp"|undefined} tcb
+         * @memberof waproto.TeePlatformTcb
+         * @instance
+         */
+        $Object.defineProperty(TeePlatformTcb.prototype, "tcb", {
+            get: $util.oneOfGetter($oneOfFields = ["amdSevSnp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new TeePlatformTcb instance using the specified properties.
+         * @function create
+         * @memberof waproto.TeePlatformTcb
+         * @static
+         * @param {waproto.TeePlatformTcb.$Properties=} [properties] Properties to set
+         * @returns {waproto.TeePlatformTcb} TeePlatformTcb instance
+         * @type {{
+         *   (properties: waproto.TeePlatformTcb.$Shape): waproto.TeePlatformTcb & waproto.TeePlatformTcb.$Shape;
+         *   (properties?: waproto.TeePlatformTcb.$Properties): waproto.TeePlatformTcb;
+         * }}
+         */
+        TeePlatformTcb.create = function(properties) {
+            return new TeePlatformTcb(properties);
+        };
+
+        /**
+         * Encodes the specified TeePlatformTcb message. Does not implicitly {@link waproto.TeePlatformTcb.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.TeePlatformTcb
+         * @static
+         * @param {waproto.TeePlatformTcb.$Properties} message TeePlatformTcb message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TeePlatformTcb.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.amdSevSnp != null && $Object.hasOwnProperty.call(message, "amdSevSnp"))
+                $root.waproto.AmdSevSnpPolicy.encode(message.amdSevSnp, writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified TeePlatformTcb message, length delimited. Does not implicitly {@link waproto.TeePlatformTcb.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.TeePlatformTcb
+         * @static
+         * @param {waproto.TeePlatformTcb.$Properties} message TeePlatformTcb message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TeePlatformTcb.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a TeePlatformTcb message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.TeePlatformTcb
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.TeePlatformTcb & waproto.TeePlatformTcb.$Shape} TeePlatformTcb
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TeePlatformTcb.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.TeePlatformTcb();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.amdSevSnp = $root.waproto.AmdSevSnpPolicy.decode(reader, reader.size(), $undefined, _depth + 1, message.amdSevSnp);
+                        message.tcb = "amdSevSnp";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a TeePlatformTcb message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.TeePlatformTcb
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.TeePlatformTcb & waproto.TeePlatformTcb.$Shape} TeePlatformTcb
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TeePlatformTcb.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a TeePlatformTcb message.
+         * @function verify
+         * @memberof waproto.TeePlatformTcb
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        TeePlatformTcb.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.amdSevSnp != null && $Object.hasOwnProperty.call(message, "amdSevSnp")) {
+                properties.tcb = 1;
+                {
+                    var error = $root.waproto.AmdSevSnpPolicy.verify(message.amdSevSnp, _depth + 1);
+                    if (error)
+                        return "amdSevSnp." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a TeePlatformTcb message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.TeePlatformTcb
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.TeePlatformTcb} TeePlatformTcb
+         */
+        TeePlatformTcb.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.TeePlatformTcb)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.TeePlatformTcb: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.TeePlatformTcb();
+            if (object.amdSevSnp != null) {
+                if (!$util.isObject(object.amdSevSnp))
+                    throw $TypeError(".waproto.TeePlatformTcb.amdSevSnp: object expected");
+                message.amdSevSnp = $root.waproto.AmdSevSnpPolicy.fromObject(object.amdSevSnp, _depth + 1);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a TeePlatformTcb message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.TeePlatformTcb
+         * @static
+         * @param {waproto.TeePlatformTcb} message TeePlatformTcb
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        TeePlatformTcb.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.amdSevSnp != null && $Object.hasOwnProperty.call(message, "amdSevSnp")) {
+                object.amdSevSnp = $root.waproto.AmdSevSnpPolicy.toObject(message.amdSevSnp, options, _depth + 1);
+                if (options.oneofs)
+                    object.tcb = "amdSevSnp";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this TeePlatformTcb to JSON.
+         * @function toJSON
+         * @memberof waproto.TeePlatformTcb
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        TeePlatformTcb.prototype.toJSON = function() {
+            return TeePlatformTcb.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for TeePlatformTcb
+         * @function getTypeUrl
+         * @memberof waproto.TeePlatformTcb
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        TeePlatformTcb.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.TeePlatformTcb";
+        };
+
+        return TeePlatformTcb;
+    })();
+
     waproto.TemplateButton = (function() {
 
         /**
@@ -352168,6 +356567,1369 @@ $root.waproto = (function() {
         })();
 
         return ThreadID;
+    })();
+
+    waproto.TransparencyPolicy = (function() {
+
+        /**
+         * Properties of a TransparencyPolicy.
+         * @typedef {Object} waproto.TransparencyPolicy.$Properties
+         * @property {Array.<Uint8Array>|null} [trustedKeys] TransparencyPolicy trustedKeys
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a TransparencyPolicy.
+         * @memberof waproto
+         * @interface ITransparencyPolicy
+         * @augments waproto.TransparencyPolicy.$Properties
+         * @deprecated Use waproto.TransparencyPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of a TransparencyPolicy.
+         * @typedef {waproto.TransparencyPolicy.$Properties} waproto.TransparencyPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new TransparencyPolicy.
+         * @memberof waproto
+         * @classdesc Represents a TransparencyPolicy.
+         * @constructor
+         * @param {waproto.TransparencyPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var TransparencyPolicy = function (properties) {
+            this.trustedKeys = [];
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * TransparencyPolicy trustedKeys.
+         * @member {Array.<Uint8Array>} trustedKeys
+         * @memberof waproto.TransparencyPolicy
+         * @instance
+         */
+        TransparencyPolicy.prototype.trustedKeys = $util.emptyArray;
+
+        /**
+         * Creates a new TransparencyPolicy instance using the specified properties.
+         * @function create
+         * @memberof waproto.TransparencyPolicy
+         * @static
+         * @param {waproto.TransparencyPolicy.$Properties=} [properties] Properties to set
+         * @returns {waproto.TransparencyPolicy} TransparencyPolicy instance
+         * @type {{
+         *   (properties: waproto.TransparencyPolicy.$Shape): waproto.TransparencyPolicy & waproto.TransparencyPolicy.$Shape;
+         *   (properties?: waproto.TransparencyPolicy.$Properties): waproto.TransparencyPolicy;
+         * }}
+         */
+        TransparencyPolicy.create = function(properties) {
+            return new TransparencyPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified TransparencyPolicy message. Does not implicitly {@link waproto.TransparencyPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.TransparencyPolicy
+         * @static
+         * @param {waproto.TransparencyPolicy.$Properties} message TransparencyPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TransparencyPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.trustedKeys != null && message.trustedKeys.length)
+                for (var i = 0; i < message.trustedKeys.length; ++i)
+                    writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.trustedKeys[i]);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified TransparencyPolicy message, length delimited. Does not implicitly {@link waproto.TransparencyPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.TransparencyPolicy
+         * @static
+         * @param {waproto.TransparencyPolicy.$Properties} message TransparencyPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TransparencyPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a TransparencyPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.TransparencyPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.TransparencyPolicy & waproto.TransparencyPolicy.$Shape} TransparencyPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TransparencyPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.TransparencyPolicy();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        if (!(message.trustedKeys && message.trustedKeys.length))
+                            message.trustedKeys = [];
+                        message.trustedKeys.push(reader.bytes());
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a TransparencyPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.TransparencyPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.TransparencyPolicy & waproto.TransparencyPolicy.$Shape} TransparencyPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TransparencyPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a TransparencyPolicy message.
+         * @function verify
+         * @memberof waproto.TransparencyPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        TransparencyPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            if (message.trustedKeys != null && $Object.hasOwnProperty.call(message, "trustedKeys")) {
+                if (!$Array.isArray(message.trustedKeys))
+                    return "trustedKeys: array expected";
+                for (var i = 0; i < message.trustedKeys.length; ++i)
+                    if (!(message.trustedKeys[i] && typeof message.trustedKeys[i].length === "number" || $util.isString(message.trustedKeys[i])))
+                        return "trustedKeys: buffer[] expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a TransparencyPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.TransparencyPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.TransparencyPolicy} TransparencyPolicy
+         */
+        TransparencyPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.TransparencyPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.TransparencyPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.TransparencyPolicy();
+            if (object.trustedKeys) {
+                if (!$Array.isArray(object.trustedKeys))
+                    throw $TypeError(".waproto.TransparencyPolicy.trustedKeys: array expected");
+                message.trustedKeys = $Array(object.trustedKeys.length);
+                for (var i = 0; i < object.trustedKeys.length; ++i)
+                    if (typeof object.trustedKeys[i] === "string")
+                        $util.base64.decode(object.trustedKeys[i], message.trustedKeys[i] = $util.newBuffer($util.base64.length(object.trustedKeys[i])), 0);
+                    else if (object.trustedKeys[i].length >= 0)
+                        message.trustedKeys[i] = object.trustedKeys[i];
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a TransparencyPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.TransparencyPolicy
+         * @static
+         * @param {waproto.TransparencyPolicy} message TransparencyPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        TransparencyPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.trustedKeys = [];
+            if (message.trustedKeys && message.trustedKeys.length) {
+                object.trustedKeys = $Array(message.trustedKeys.length);
+                for (var j = 0; j < message.trustedKeys.length; ++j)
+                    object.trustedKeys[j] = options.bytes === $String ? $util.base64.encode(message.trustedKeys[j], 0, message.trustedKeys[j].length) : options.bytes === $Array ? $Array.prototype.slice.call(message.trustedKeys[j]) : message.trustedKeys[j];
+            }
+            return object;
+        };
+
+        /**
+         * Converts this TransparencyPolicy to JSON.
+         * @function toJSON
+         * @memberof waproto.TransparencyPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        TransparencyPolicy.prototype.toJSON = function() {
+            return TransparencyPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for TransparencyPolicy
+         * @function getTypeUrl
+         * @memberof waproto.TransparencyPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        TransparencyPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.TransparencyPolicy";
+        };
+
+        return TransparencyPolicy;
+    })();
+
+    waproto.TransparencyReport = (function() {
+
+        /**
+         * Properties of a TransparencyReport.
+         * @typedef {Object} waproto.TransparencyReport.$Properties
+         * @property {Array.<Uint8Array>|null} [attestationBundles] TransparencyReport attestationBundles
+         * @property {Array.<waproto.LocalServiceStream.$Properties>|null} [localServiceStreams] TransparencyReport localServiceStreams
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a TransparencyReport.
+         * @memberof waproto
+         * @interface ITransparencyReport
+         * @augments waproto.TransparencyReport.$Properties
+         * @deprecated Use waproto.TransparencyReport.$Properties instead.
+         */
+
+        /**
+         * Shape of a TransparencyReport.
+         * @typedef {waproto.TransparencyReport.$Properties} waproto.TransparencyReport.$Shape
+         */
+
+        /**
+         * Constructs a new TransparencyReport.
+         * @memberof waproto
+         * @classdesc Represents a TransparencyReport.
+         * @constructor
+         * @param {waproto.TransparencyReport.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var TransparencyReport = function (properties) {
+            this.attestationBundles = [];
+            this.localServiceStreams = [];
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * TransparencyReport attestationBundles.
+         * @member {Array.<Uint8Array>} attestationBundles
+         * @memberof waproto.TransparencyReport
+         * @instance
+         */
+        TransparencyReport.prototype.attestationBundles = $util.emptyArray;
+
+        /**
+         * TransparencyReport localServiceStreams.
+         * @member {Array.<waproto.LocalServiceStream.$Properties>} localServiceStreams
+         * @memberof waproto.TransparencyReport
+         * @instance
+         */
+        TransparencyReport.prototype.localServiceStreams = $util.emptyArray;
+
+        /**
+         * Creates a new TransparencyReport instance using the specified properties.
+         * @function create
+         * @memberof waproto.TransparencyReport
+         * @static
+         * @param {waproto.TransparencyReport.$Properties=} [properties] Properties to set
+         * @returns {waproto.TransparencyReport} TransparencyReport instance
+         * @type {{
+         *   (properties: waproto.TransparencyReport.$Shape): waproto.TransparencyReport & waproto.TransparencyReport.$Shape;
+         *   (properties?: waproto.TransparencyReport.$Properties): waproto.TransparencyReport;
+         * }}
+         */
+        TransparencyReport.create = function(properties) {
+            return new TransparencyReport(properties);
+        };
+
+        /**
+         * Encodes the specified TransparencyReport message. Does not implicitly {@link waproto.TransparencyReport.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.TransparencyReport
+         * @static
+         * @param {waproto.TransparencyReport.$Properties} message TransparencyReport message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TransparencyReport.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.attestationBundles != null && message.attestationBundles.length)
+                for (var i = 0; i < message.attestationBundles.length; ++i)
+                    writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.attestationBundles[i]);
+            if (message.localServiceStreams != null && message.localServiceStreams.length)
+                for (var i = 0; i < message.localServiceStreams.length; ++i)
+                    $root.waproto.LocalServiceStream.encode(message.localServiceStreams[i], writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified TransparencyReport message, length delimited. Does not implicitly {@link waproto.TransparencyReport.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.TransparencyReport
+         * @static
+         * @param {waproto.TransparencyReport.$Properties} message TransparencyReport message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TransparencyReport.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a TransparencyReport message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.TransparencyReport
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.TransparencyReport & waproto.TransparencyReport.$Shape} TransparencyReport
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TransparencyReport.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.TransparencyReport();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        if (!(message.attestationBundles && message.attestationBundles.length))
+                            message.attestationBundles = [];
+                        message.attestationBundles.push(reader.bytes());
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        if (!(message.localServiceStreams && message.localServiceStreams.length))
+                            message.localServiceStreams = [];
+                        message.localServiceStreams.push($root.waproto.LocalServiceStream.decode(reader, reader.size(), $undefined, _depth + 1));
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a TransparencyReport message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.TransparencyReport
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.TransparencyReport & waproto.TransparencyReport.$Shape} TransparencyReport
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TransparencyReport.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a TransparencyReport message.
+         * @function verify
+         * @memberof waproto.TransparencyReport
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        TransparencyReport.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            if (message.attestationBundles != null && $Object.hasOwnProperty.call(message, "attestationBundles")) {
+                if (!$Array.isArray(message.attestationBundles))
+                    return "attestationBundles: array expected";
+                for (var i = 0; i < message.attestationBundles.length; ++i)
+                    if (!(message.attestationBundles[i] && typeof message.attestationBundles[i].length === "number" || $util.isString(message.attestationBundles[i])))
+                        return "attestationBundles: buffer[] expected";
+            }
+            if (message.localServiceStreams != null && $Object.hasOwnProperty.call(message, "localServiceStreams")) {
+                if (!$Array.isArray(message.localServiceStreams))
+                    return "localServiceStreams: array expected";
+                for (var i = 0; i < message.localServiceStreams.length; ++i) {
+                    var error = $root.waproto.LocalServiceStream.verify(message.localServiceStreams[i], _depth + 1);
+                    if (error)
+                        return "localServiceStreams." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a TransparencyReport message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.TransparencyReport
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.TransparencyReport} TransparencyReport
+         */
+        TransparencyReport.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.TransparencyReport)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.TransparencyReport: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.TransparencyReport();
+            if (object.attestationBundles) {
+                if (!$Array.isArray(object.attestationBundles))
+                    throw $TypeError(".waproto.TransparencyReport.attestationBundles: array expected");
+                message.attestationBundles = $Array(object.attestationBundles.length);
+                for (var i = 0; i < object.attestationBundles.length; ++i)
+                    if (typeof object.attestationBundles[i] === "string")
+                        $util.base64.decode(object.attestationBundles[i], message.attestationBundles[i] = $util.newBuffer($util.base64.length(object.attestationBundles[i])), 0);
+                    else if (object.attestationBundles[i].length >= 0)
+                        message.attestationBundles[i] = object.attestationBundles[i];
+            }
+            if (object.localServiceStreams) {
+                if (!$Array.isArray(object.localServiceStreams))
+                    throw $TypeError(".waproto.TransparencyReport.localServiceStreams: array expected");
+                message.localServiceStreams = $Array(object.localServiceStreams.length);
+                for (var i = 0; i < object.localServiceStreams.length; ++i) {
+                    if (!$util.isObject(object.localServiceStreams[i]))
+                        throw $TypeError(".waproto.TransparencyReport.localServiceStreams: object expected");
+                    message.localServiceStreams[i] = $root.waproto.LocalServiceStream.fromObject(object.localServiceStreams[i], _depth + 1);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a TransparencyReport message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.TransparencyReport
+         * @static
+         * @param {waproto.TransparencyReport} message TransparencyReport
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        TransparencyReport.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (options.arrays || options.defaults) {
+                object.attestationBundles = [];
+                object.localServiceStreams = [];
+            }
+            if (message.attestationBundles && message.attestationBundles.length) {
+                object.attestationBundles = $Array(message.attestationBundles.length);
+                for (var j = 0; j < message.attestationBundles.length; ++j)
+                    object.attestationBundles[j] = options.bytes === $String ? $util.base64.encode(message.attestationBundles[j], 0, message.attestationBundles[j].length) : options.bytes === $Array ? $Array.prototype.slice.call(message.attestationBundles[j]) : message.attestationBundles[j];
+            }
+            if (message.localServiceStreams && message.localServiceStreams.length) {
+                object.localServiceStreams = $Array(message.localServiceStreams.length);
+                for (var j = 0; j < message.localServiceStreams.length; ++j)
+                    object.localServiceStreams[j] = $root.waproto.LocalServiceStream.toObject(message.localServiceStreams[j], options, _depth + 1);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this TransparencyReport to JSON.
+         * @function toJSON
+         * @memberof waproto.TransparencyReport
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        TransparencyReport.prototype.toJSON = function() {
+            return TransparencyReport.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for TransparencyReport
+         * @function getTypeUrl
+         * @memberof waproto.TransparencyReport
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        TransparencyReport.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.TransparencyReport";
+        };
+
+        return TransparencyReport;
+    })();
+
+    waproto.TrustedNode = (function() {
+
+        /**
+         * Properties of a TrustedNode.
+         * @typedef {Object} waproto.TrustedNode.$Properties
+         * @property {string|null} [nodeServiceName] TrustedNode nodeServiceName
+         * @property {waproto.NodeIdentity.$Properties|null} [nodeIdentity] TrustedNode nodeIdentity
+         * @property {waproto.NodeToken.$Properties|null} [nodeToken] TrustedNode nodeToken
+         * @property {Array.<waproto.TrustedNode.$Properties>|null} [trustedNodes] TrustedNode trustedNodes
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a TrustedNode.
+         * @memberof waproto
+         * @interface ITrustedNode
+         * @augments waproto.TrustedNode.$Properties
+         * @deprecated Use waproto.TrustedNode.$Properties instead.
+         */
+
+        /**
+         * Shape of a TrustedNode.
+         * @typedef {waproto.TrustedNode.$Properties} waproto.TrustedNode.$Shape
+         */
+
+        /**
+         * Constructs a new TrustedNode.
+         * @memberof waproto
+         * @classdesc Represents a TrustedNode.
+         * @constructor
+         * @param {waproto.TrustedNode.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var TrustedNode = function (properties) {
+            this.trustedNodes = [];
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * TrustedNode nodeServiceName.
+         * @member {string|null|undefined} nodeServiceName
+         * @memberof waproto.TrustedNode
+         * @instance
+         */
+        TrustedNode.prototype.nodeServiceName = null;
+
+        /**
+         * TrustedNode nodeIdentity.
+         * @member {waproto.NodeIdentity.$Properties|null|undefined} nodeIdentity
+         * @memberof waproto.TrustedNode
+         * @instance
+         */
+        TrustedNode.prototype.nodeIdentity = null;
+
+        /**
+         * TrustedNode nodeToken.
+         * @member {waproto.NodeToken.$Properties|null|undefined} nodeToken
+         * @memberof waproto.TrustedNode
+         * @instance
+         */
+        TrustedNode.prototype.nodeToken = null;
+
+        /**
+         * TrustedNode trustedNodes.
+         * @member {Array.<waproto.TrustedNode.$Properties>} trustedNodes
+         * @memberof waproto.TrustedNode
+         * @instance
+         */
+        TrustedNode.prototype.trustedNodes = $util.emptyArray;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TrustedNode.prototype, "_nodeServiceName", {
+            get: $util.oneOfGetter($oneOfFields = ["nodeServiceName"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TrustedNode.prototype, "_nodeIdentity", {
+            get: $util.oneOfGetter($oneOfFields = ["nodeIdentity"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TrustedNode.prototype, "_nodeToken", {
+            get: $util.oneOfGetter($oneOfFields = ["nodeToken"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new TrustedNode instance using the specified properties.
+         * @function create
+         * @memberof waproto.TrustedNode
+         * @static
+         * @param {waproto.TrustedNode.$Properties=} [properties] Properties to set
+         * @returns {waproto.TrustedNode} TrustedNode instance
+         * @type {{
+         *   (properties: waproto.TrustedNode.$Shape): waproto.TrustedNode & waproto.TrustedNode.$Shape;
+         *   (properties?: waproto.TrustedNode.$Properties): waproto.TrustedNode;
+         * }}
+         */
+        TrustedNode.create = function(properties) {
+            return new TrustedNode(properties);
+        };
+
+        /**
+         * Encodes the specified TrustedNode message. Does not implicitly {@link waproto.TrustedNode.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.TrustedNode
+         * @static
+         * @param {waproto.TrustedNode.$Properties} message TrustedNode message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TrustedNode.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.nodeServiceName != null && $Object.hasOwnProperty.call(message, "nodeServiceName"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.nodeServiceName);
+            if (message.nodeIdentity != null && $Object.hasOwnProperty.call(message, "nodeIdentity"))
+                $root.waproto.NodeIdentity.encode(message.nodeIdentity, writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
+            if (message.nodeToken != null && $Object.hasOwnProperty.call(message, "nodeToken"))
+                $root.waproto.NodeToken.encode(message.nodeToken, writer.uint32(/* id 3, wireType 2 =*/26).fork(), _depth + 1).ldelim();
+            if (message.trustedNodes != null && message.trustedNodes.length)
+                for (var i = 0; i < message.trustedNodes.length; ++i)
+                    $root.waproto.TrustedNode.encode(message.trustedNodes[i], writer.uint32(/* id 4, wireType 2 =*/34).fork(), _depth + 1).ldelim();
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified TrustedNode message, length delimited. Does not implicitly {@link waproto.TrustedNode.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.TrustedNode
+         * @static
+         * @param {waproto.TrustedNode.$Properties} message TrustedNode message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TrustedNode.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a TrustedNode message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.TrustedNode
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.TrustedNode & waproto.TrustedNode.$Shape} TrustedNode
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TrustedNode.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.TrustedNode();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.nodeServiceName = reader.stringVerify();
+                        message._nodeServiceName = "nodeServiceName";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.nodeIdentity = $root.waproto.NodeIdentity.decode(reader, reader.size(), $undefined, _depth + 1, message.nodeIdentity);
+                        message._nodeIdentity = "nodeIdentity";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 2)
+                            break;
+                        message.nodeToken = $root.waproto.NodeToken.decode(reader, reader.size(), $undefined, _depth + 1, message.nodeToken);
+                        message._nodeToken = "nodeToken";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 2)
+                            break;
+                        if (!(message.trustedNodes && message.trustedNodes.length))
+                            message.trustedNodes = [];
+                        message.trustedNodes.push($root.waproto.TrustedNode.decode(reader, reader.size(), $undefined, _depth + 1));
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a TrustedNode message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.TrustedNode
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.TrustedNode & waproto.TrustedNode.$Shape} TrustedNode
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TrustedNode.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a TrustedNode message.
+         * @function verify
+         * @memberof waproto.TrustedNode
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        TrustedNode.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.nodeServiceName != null && $Object.hasOwnProperty.call(message, "nodeServiceName")) {
+                properties._nodeServiceName = 1;
+                if (!$util.isString(message.nodeServiceName))
+                    return "nodeServiceName: string expected";
+            }
+            if (message.nodeIdentity != null && $Object.hasOwnProperty.call(message, "nodeIdentity")) {
+                properties._nodeIdentity = 1;
+                {
+                    var error = $root.waproto.NodeIdentity.verify(message.nodeIdentity, _depth + 1);
+                    if (error)
+                        return "nodeIdentity." + error;
+                }
+            }
+            if (message.nodeToken != null && $Object.hasOwnProperty.call(message, "nodeToken")) {
+                properties._nodeToken = 1;
+                {
+                    var error = $root.waproto.NodeToken.verify(message.nodeToken, _depth + 1);
+                    if (error)
+                        return "nodeToken." + error;
+                }
+            }
+            if (message.trustedNodes != null && $Object.hasOwnProperty.call(message, "trustedNodes")) {
+                if (!$Array.isArray(message.trustedNodes))
+                    return "trustedNodes: array expected";
+                for (var i = 0; i < message.trustedNodes.length; ++i) {
+                    var error = $root.waproto.TrustedNode.verify(message.trustedNodes[i], _depth + 1);
+                    if (error)
+                        return "trustedNodes." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a TrustedNode message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.TrustedNode
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.TrustedNode} TrustedNode
+         */
+        TrustedNode.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.TrustedNode)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.TrustedNode: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.TrustedNode();
+            if (object.nodeServiceName != null)
+                message.nodeServiceName = $String(object.nodeServiceName);
+            if (object.nodeIdentity != null) {
+                if (!$util.isObject(object.nodeIdentity))
+                    throw $TypeError(".waproto.TrustedNode.nodeIdentity: object expected");
+                message.nodeIdentity = $root.waproto.NodeIdentity.fromObject(object.nodeIdentity, _depth + 1);
+            }
+            if (object.nodeToken != null) {
+                if (!$util.isObject(object.nodeToken))
+                    throw $TypeError(".waproto.TrustedNode.nodeToken: object expected");
+                message.nodeToken = $root.waproto.NodeToken.fromObject(object.nodeToken, _depth + 1);
+            }
+            if (object.trustedNodes) {
+                if (!$Array.isArray(object.trustedNodes))
+                    throw $TypeError(".waproto.TrustedNode.trustedNodes: array expected");
+                message.trustedNodes = $Array(object.trustedNodes.length);
+                for (var i = 0; i < object.trustedNodes.length; ++i) {
+                    if (!$util.isObject(object.trustedNodes[i]))
+                        throw $TypeError(".waproto.TrustedNode.trustedNodes: object expected");
+                    message.trustedNodes[i] = $root.waproto.TrustedNode.fromObject(object.trustedNodes[i], _depth + 1);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a TrustedNode message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.TrustedNode
+         * @static
+         * @param {waproto.TrustedNode} message TrustedNode
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        TrustedNode.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.trustedNodes = [];
+            if (message.nodeServiceName != null && $Object.hasOwnProperty.call(message, "nodeServiceName"))
+                object.nodeServiceName = message.nodeServiceName;
+            if (message.nodeIdentity != null && $Object.hasOwnProperty.call(message, "nodeIdentity"))
+                object.nodeIdentity = $root.waproto.NodeIdentity.toObject(message.nodeIdentity, options, _depth + 1);
+            if (message.nodeToken != null && $Object.hasOwnProperty.call(message, "nodeToken"))
+                object.nodeToken = $root.waproto.NodeToken.toObject(message.nodeToken, options, _depth + 1);
+            if (message.trustedNodes && message.trustedNodes.length) {
+                object.trustedNodes = $Array(message.trustedNodes.length);
+                for (var j = 0; j < message.trustedNodes.length; ++j)
+                    object.trustedNodes[j] = $root.waproto.TrustedNode.toObject(message.trustedNodes[j], options, _depth + 1);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this TrustedNode to JSON.
+         * @function toJSON
+         * @memberof waproto.TrustedNode
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        TrustedNode.prototype.toJSON = function() {
+            return TrustedNode.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for TrustedNode
+         * @function getTypeUrl
+         * @memberof waproto.TrustedNode
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        TrustedNode.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.TrustedNode";
+        };
+
+        return TrustedNode;
+    })();
+
+    waproto.TrustedNodePolicy = (function() {
+
+        /**
+         * Properties of a TrustedNodePolicy.
+         * @typedef {Object} waproto.TrustedNodePolicy.$Properties
+         * @property {string|null} [requestName] TrustedNodePolicy requestName
+         * @property {Array.<waproto.TrustedNode.$Properties>|null} [trustedNodes] TrustedNodePolicy trustedNodes
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a TrustedNodePolicy.
+         * @memberof waproto
+         * @interface ITrustedNodePolicy
+         * @augments waproto.TrustedNodePolicy.$Properties
+         * @deprecated Use waproto.TrustedNodePolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of a TrustedNodePolicy.
+         * @typedef {waproto.TrustedNodePolicy.$Properties} waproto.TrustedNodePolicy.$Shape
+         */
+
+        /**
+         * Constructs a new TrustedNodePolicy.
+         * @memberof waproto
+         * @classdesc Represents a TrustedNodePolicy.
+         * @constructor
+         * @param {waproto.TrustedNodePolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var TrustedNodePolicy = function (properties) {
+            this.trustedNodes = [];
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * TrustedNodePolicy requestName.
+         * @member {string|null|undefined} requestName
+         * @memberof waproto.TrustedNodePolicy
+         * @instance
+         */
+        TrustedNodePolicy.prototype.requestName = null;
+
+        /**
+         * TrustedNodePolicy trustedNodes.
+         * @member {Array.<waproto.TrustedNode.$Properties>} trustedNodes
+         * @memberof waproto.TrustedNodePolicy
+         * @instance
+         */
+        TrustedNodePolicy.prototype.trustedNodes = $util.emptyArray;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TrustedNodePolicy.prototype, "_requestName", {
+            get: $util.oneOfGetter($oneOfFields = ["requestName"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new TrustedNodePolicy instance using the specified properties.
+         * @function create
+         * @memberof waproto.TrustedNodePolicy
+         * @static
+         * @param {waproto.TrustedNodePolicy.$Properties=} [properties] Properties to set
+         * @returns {waproto.TrustedNodePolicy} TrustedNodePolicy instance
+         * @type {{
+         *   (properties: waproto.TrustedNodePolicy.$Shape): waproto.TrustedNodePolicy & waproto.TrustedNodePolicy.$Shape;
+         *   (properties?: waproto.TrustedNodePolicy.$Properties): waproto.TrustedNodePolicy;
+         * }}
+         */
+        TrustedNodePolicy.create = function(properties) {
+            return new TrustedNodePolicy(properties);
+        };
+
+        /**
+         * Encodes the specified TrustedNodePolicy message. Does not implicitly {@link waproto.TrustedNodePolicy.verify|verify} messages.
+         * @function encode
+         * @memberof waproto.TrustedNodePolicy
+         * @static
+         * @param {waproto.TrustedNodePolicy.$Properties} message TrustedNodePolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TrustedNodePolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.requestName != null && $Object.hasOwnProperty.call(message, "requestName"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.requestName);
+            if (message.trustedNodes != null && message.trustedNodes.length)
+                for (var i = 0; i < message.trustedNodes.length; ++i)
+                    $root.waproto.TrustedNode.encode(message.trustedNodes[i], writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified TrustedNodePolicy message, length delimited. Does not implicitly {@link waproto.TrustedNodePolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof waproto.TrustedNodePolicy
+         * @static
+         * @param {waproto.TrustedNodePolicy.$Properties} message TrustedNodePolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TrustedNodePolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a TrustedNodePolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof waproto.TrustedNodePolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {waproto.TrustedNodePolicy & waproto.TrustedNodePolicy.$Shape} TrustedNodePolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TrustedNodePolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.waproto.TrustedNodePolicy();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.requestName = reader.stringVerify();
+                        message._requestName = "requestName";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        if (!(message.trustedNodes && message.trustedNodes.length))
+                            message.trustedNodes = [];
+                        message.trustedNodes.push($root.waproto.TrustedNode.decode(reader, reader.size(), $undefined, _depth + 1));
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a TrustedNodePolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof waproto.TrustedNodePolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {waproto.TrustedNodePolicy & waproto.TrustedNodePolicy.$Shape} TrustedNodePolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TrustedNodePolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a TrustedNodePolicy message.
+         * @function verify
+         * @memberof waproto.TrustedNodePolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        TrustedNodePolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.requestName != null && $Object.hasOwnProperty.call(message, "requestName")) {
+                properties._requestName = 1;
+                if (!$util.isString(message.requestName))
+                    return "requestName: string expected";
+            }
+            if (message.trustedNodes != null && $Object.hasOwnProperty.call(message, "trustedNodes")) {
+                if (!$Array.isArray(message.trustedNodes))
+                    return "trustedNodes: array expected";
+                for (var i = 0; i < message.trustedNodes.length; ++i) {
+                    var error = $root.waproto.TrustedNode.verify(message.trustedNodes[i], _depth + 1);
+                    if (error)
+                        return "trustedNodes." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a TrustedNodePolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof waproto.TrustedNodePolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {waproto.TrustedNodePolicy} TrustedNodePolicy
+         */
+        TrustedNodePolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.waproto.TrustedNodePolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".waproto.TrustedNodePolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.waproto.TrustedNodePolicy();
+            if (object.requestName != null)
+                message.requestName = $String(object.requestName);
+            if (object.trustedNodes) {
+                if (!$Array.isArray(object.trustedNodes))
+                    throw $TypeError(".waproto.TrustedNodePolicy.trustedNodes: array expected");
+                message.trustedNodes = $Array(object.trustedNodes.length);
+                for (var i = 0; i < object.trustedNodes.length; ++i) {
+                    if (!$util.isObject(object.trustedNodes[i]))
+                        throw $TypeError(".waproto.TrustedNodePolicy.trustedNodes: object expected");
+                    message.trustedNodes[i] = $root.waproto.TrustedNode.fromObject(object.trustedNodes[i], _depth + 1);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a TrustedNodePolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof waproto.TrustedNodePolicy
+         * @static
+         * @param {waproto.TrustedNodePolicy} message TrustedNodePolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        TrustedNodePolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.trustedNodes = [];
+            if (message.requestName != null && $Object.hasOwnProperty.call(message, "requestName"))
+                object.requestName = message.requestName;
+            if (message.trustedNodes && message.trustedNodes.length) {
+                object.trustedNodes = $Array(message.trustedNodes.length);
+                for (var j = 0; j < message.trustedNodes.length; ++j)
+                    object.trustedNodes[j] = $root.waproto.TrustedNode.toObject(message.trustedNodes[j], options, _depth + 1);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this TrustedNodePolicy to JSON.
+         * @function toJSON
+         * @memberof waproto.TrustedNodePolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        TrustedNodePolicy.prototype.toJSON = function() {
+            return TrustedNodePolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for TrustedNodePolicy
+         * @function getTypeUrl
+         * @memberof waproto.TrustedNodePolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        TrustedNodePolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/waproto.TrustedNodePolicy";
+        };
+
+        return TrustedNodePolicy;
     })();
 
     waproto.UnCountedAssociatedMessageList = (function() {
