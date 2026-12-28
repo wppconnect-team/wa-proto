@@ -389,7 +389,7 @@ async function findAppModules() {
   return result;
 }
 
-async function main() {
+function renderProto(modules, version) {
   const unspecName = (name) =>
     name.endsWith('Spec') ? name.slice(0, -4) : name;
   const unnestName = (name) => name.split('$').slice(-1)[0];
@@ -400,8 +400,6 @@ async function main() {
     //  return renames[name] ?? unnestName(name)
   };
   // The constructor IDs that can be used for enum types
-
-  const modules = await findAppModules();
 
   // find aliases of cross references between the wanted modules
   const modulesInfo = {};
@@ -623,6 +621,19 @@ async function main() {
     });
   }
 
+  const externalNestedEntities = new Map();
+  for (const { identifiers } of Object.values(modulesInfo)) {
+    for (const entity of Object.values(identifiers)) {
+      if (!moduleIndentationMap[entity.name]?.indentation) continue;
+      if (!entity.members && !entity.enumValues?.length) continue;
+      // Only fall back to a definition from another module when it is unique.
+      externalNestedEntities.set(
+        entity.name,
+        externalNestedEntities.has(entity.name) ? null : entity
+      );
+    }
+  }
+
   const decodedProtoMap = {};
   const spaceIndent = ' '.repeat(4);
   for (const mod of modules) {
@@ -706,7 +717,9 @@ async function main() {
       if (members?.size) {
         const sortedMembers = Array.from(members).sort();
         for (const memberName of sortedMembers) {
-          let entity = modInfo.identifiers[memberName];
+          let entity =
+            modInfo.identifiers[memberName] ??
+            externalNestedEntities.get(memberName);
           if (entity) {
             const displayName = entity.name.slice(ident.name.length + 1);
             entity = { ...entity, displayName };
@@ -754,7 +767,7 @@ async function main() {
   const decodedProto = Object.keys(decodedProtoMap).sort();
   const sortedStr = decodedProto.map((d) => decodedProtoMap[d]).join('\n');
 
-  const decodedProtoStr = `syntax = "proto3";\npackage waproto;\n\n/// WhatsApp Version: ${whatsAppVersion}\n\n${sortedStr}`;
+  const decodedProtoStr = `syntax = "proto3";\npackage waproto;\n\n/// WhatsApp Version: ${version}\n\n${sortedStr}`;
   const unknownEntities = [...decodedProtoStr.matchAll(/\/\/ Unknown entity (.+)/g)].map(
     (match) => match[1]
   );
@@ -764,6 +777,12 @@ async function main() {
         unknownEntities.sort().join(', ')
     );
   }
+  return decodedProtoStr;
+}
+
+async function main() {
+  const modules = await findAppModules();
+  const decodedProtoStr = renderProto(modules, whatsAppVersion);
   const destinationPath = 'WAProto.proto';
   await fs.writeFile(destinationPath, decodedProtoStr);
 
@@ -784,5 +803,6 @@ module.exports = {
   downloadAllBundles,
   getNumericEnumValue,
   parseBundleSources,
+  renderProto,
   resolveReferencedModule,
 };
