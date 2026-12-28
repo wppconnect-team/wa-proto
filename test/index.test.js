@@ -8,6 +8,7 @@ const {
   downloadAllBundles,
   getNumericEnumValue,
   parseBundleSources,
+  renderProto,
   resolveReferencedModule,
 } = require('../index');
 
@@ -69,6 +70,26 @@ test('parses bundles independently to avoid declaration collisions', () => {
   ]);
 
   assert.equal(modules.length, 2);
+});
+
+test('renders a nested protobuf enum defined in a separate module', () => {
+  const modules = parseBundleSources([
+    `register('ParentSchema', function (exports) {
+      parent.internalSpec = { label: [1, proto.TYPES.STRING] };
+      exports.RecordSpec = parent;
+    });`,
+    `register('ChildSchema', function (exports) {
+      var kind = { UNKNOWN: 0, FIRST: 1 };
+      usage.internalSpec = { kind: [1, proto.TYPES.ENUM, kind] };
+      exports.Record$Kind = kind;
+      exports.UsageSpec = usage;
+    });`,
+  ]);
+  const schema = renderProto(modules, 'fixture');
+
+  assert.match(schema, /message Record \{[\s\S]*?enum Kind \{[\s\S]*?FIRST = 1;/);
+  assert.equal((schema.match(/enum Kind \{/g) || []).length, 1);
+  assert.match(schema, /Record\.Kind kind = 1;/);
 });
 
 test('extracts enum aliases without treating other call arguments as enum maps', () => {
