@@ -1,6 +1,6 @@
 {
   "name": "@wppconnect/wa-proto",
-  "version": "2.3000.1061035141",
+  "version": "2.3000.1061063115",
   "description": "Protobuf files from WhatsApp WEB",
   "license": "Apache-2.0",
   "repository": {
