@@ -19670,6 +19670,9 @@ export namespace waproto {
             /** NoiseCertificate signature. */
             signature?: (Uint8Array|null);
 
+            /** NoiseCertificate altSignature. */
+            altSignature?: (Uint8Array|null);
+
             /**
              * Creates a new NoiseCertificate instance using the specified properties.
              * @param [properties] Properties to set
@@ -19760,6 +19763,9 @@ export namespace waproto {
                 /** NoiseCertificate signature */
                 signature?: (Uint8Array|null);
 
+                /** NoiseCertificate altSignature */
+                altSignature?: (Uint8Array|null);
+
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
             }
@@ -19800,6 +19806,12 @@ export namespace waproto {
 
                 /** Details notAfter. */
                 notAfter?: (number|Long|null);
+
+                /** Details altKey. */
+                altKey?: (Uint8Array|null);
+
+                /** Details certificateProfile. */
+                certificateProfile?: (waproto.CertChain.NoiseCertificate.Details.CertificateProfile|null);
 
                 /**
                  * Creates a new Details instance using the specified properties.
@@ -19899,6 +19911,12 @@ export namespace waproto {
 
                     /** Details notAfter */
                     notAfter?: (number|Long|null);
+
+                    /** Details altKey */
+                    altKey?: (Uint8Array|null);
+
+                    /** Details certificateProfile */
+                    certificateProfile?: (waproto.CertChain.NoiseCertificate.Details.CertificateProfile|null);
 
                     /** Unknown fields preserved while decoding when enabled */
                     $unknowns?: Uint8Array[];
